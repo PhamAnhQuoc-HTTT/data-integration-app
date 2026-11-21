@@ -192,6 +192,7 @@ export function dateEvidence(value, locale = null) {
  */
 export function normalizeOrderId(value) {
   if (value === null || value === undefined) return null;
+  // oxlint-disable-next-line no-control-regex
   let text = String(value).replace(/[\x00-\x1F\x7F-\x9F\u200B-\u200D\uFEFF]/g, "").trim().replace(/\s+/g, " ");
   return text === "" ? null : text;
 }

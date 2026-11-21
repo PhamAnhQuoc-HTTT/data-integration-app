@@ -1,6 +1,10 @@
 const XLSX = require('xlsx');
 const path = require('path');
-const fs = require('fs');
+
+if (!process.argv.includes('--apply')) {
+  console.error('Refusing to overwrite sample-data/*.xlsx without --apply flag (protects SHA-256 ground-truth manifest).');
+  process.exit(1);
+}
 
 const baseDir = path.join(__dirname, '..');
 

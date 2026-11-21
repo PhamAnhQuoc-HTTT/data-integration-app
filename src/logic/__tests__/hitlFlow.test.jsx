@@ -3,7 +3,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { runPipeline, applyManualDecisions } from '../pipeline';
 import { detectFields } from '../fieldMapping';
-import { getReviewCandidate, reconciliationCounts } from '../reconciliation';
+import { buildHitlSessionAudit, getReviewCandidate, reconciliationCounts } from '../reconciliation';
 import { getExportData } from '../exportData';
 import { HitlWorkbenchTab } from '../../components/tabs/HitlWorkbenchTab';
 
@@ -115,5 +115,76 @@ describe('HITL end-to-end logic and rendered controls', () => {
     expect(reviewed).toContain('2 dòng đã duyệt');
     expect(reviewed).toContain('Đã từ chối');
     expect(reviewed).toContain('Đã chấp thuận');
+  });
+
+  it('builds structured HITL session audit log and controls export button state', () => {
+    const initial = run();
+    const initialMarkup = renderToStaticMarkup(
+      <HitlWorkbenchTab
+        pendingConfirmations={initial.pendingConfirmations}
+        manualConfirmations={new Map()}
+        onManualDecision={() => {}}
+        onExportAuditLog={() => {}}
+        config={initial.runConfig}
+      />,
+    );
+    expect(initialMarkup).toContain('Xuất biên bản phiên HITL (JSON)');
+    expect(initialMarkup).toMatch(/disabled=""[^>]*>.*?Xuất biên bản phiên HITL \(JSON\)/);
+
+    const t0 = 1_700_000_000_000;
+    const decisions = new Map([
+      [2, { decision: 'ACCEPT', revisionCount: 2, decidedAtMs: t0 + 3000, decidedAt: new Date(t0 + 3000).toISOString() }],
+      [3, { decision: 'REJECT', revisionCount: 1, decidedAtMs: t0 + 7000, decidedAt: new Date(t0 + 7000).toISOString() }],
+    ]);
+    const reviewed = applyManualDecisions(initial, decisions);
+    const audit = buildHitlSessionAudit(
+      reviewed.pendingConfirmations,
+      decisions,
+      reviewed.runConfig,
+      { sessionStartedAtMs: t0 },
+    );
+
+    expect(audit.schemaVersion).toBe('hitl-session-audit-v1');
+    expect(audit.methodologyNote).toContain('không thay thế bộ nhãn Ground Truth');
+    expect(audit.summary).toEqual({
+      totalProposals: 3,
+      pendingCount: 1,
+      reviewedCount: 2,
+      acceptedCount: 1,
+      rejectedCount: 1,
+      unlinkedRetainedCount: 4,
+      elapsedSeconds: 7,
+      avgSecondsPerDecision: 3.5,
+    });
+    expect(audit.decisions).toHaveLength(2);
+    expect(audit.decisions[0]).toMatchObject({
+      rowIndex: 2,
+      recordId: reviewed.pendingConfirmations[0].recordId,
+      sourceRow: reviewed.pendingConfirmations[0].__sourceRow,
+      orderId: 'REVIEW',
+      sourceTitle: 'Nhà Giả K',
+      candidateTitle: 'Nhà Giả Kim',
+      decision: 'ACCEPT',
+      revisionCount: 2,
+    });
+    expect(audit.decisions[1]).toMatchObject({
+      rowIndex: 3,
+      recordId: reviewed.pendingConfirmations[1].recordId,
+      sourceRow: reviewed.pendingConfirmations[1].__sourceRow,
+      orderId: 'CANCELLED-REVIEW',
+      decision: 'REJECT',
+      revisionCount: 1,
+    });
+
+    const enabledMarkup = renderToStaticMarkup(
+      <HitlWorkbenchTab
+        pendingConfirmations={reviewed.pendingConfirmations}
+        manualConfirmations={decisions}
+        onManualDecision={() => {}}
+        onExportAuditLog={() => {}}
+        config={reviewed.runConfig}
+      />,
+    );
+    expect(enabledMarkup).not.toMatch(/disabled=""[^>]*>.*?Xuất biên bản phiên HITL \(JSON\)/);
   });
 });

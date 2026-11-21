@@ -1,6 +1,5 @@
 const XLSX = require('xlsx');
 const path = require('path');
-const fs = require('fs');
 
 const baseDir = path.join(__dirname, '..');
 const masterPath = path.join(baseDir, 'sample-data/Danh_Muc_Sach_Master.xlsx');

@@ -1,0 +1,194 @@
+[
+  {
+    "recordId": "[\"POS_simulated.xlsx\",90,null]",
+    "observedTitle": "DUONG VE NGON HEI DENG (BIE MEM)",
+    "mutations": [
+      "title_without_accents",
+      "title_typo"
+    ],
+    "expectedEntityId": "ID:SIM0029",
+    "latentTitle": "Đường về ngọn hải đăng (Bìa mềm)",
+    "hybrid": {
+      "recordId": "[\"POS_simulated.xlsx\",90,null]",
+      "matchStatus": "NEEDS_CONFIRMATION",
+      "linkedEntityId": null
+    },
+    "tokenTitleOnly": {
+      "recordId": "[\"POS_simulated.xlsx\",90,null]",
+      "matchStatus": "MATCHED_FUZZY_HIGH",
+      "linkedEntityId": "ID:SIM0029"
+    },
+    "truthStatus": "KNOWN_BY_CONSTRUCTION"
+  },
+  {
+    "recordId": "[\"POS_simulated.xlsx\",154,null]",
+    "observedTitle": "THE GIOI CUE HINH KHOI (BIE CUNG)",
+    "mutations": [
+      "title_without_accents",
+      "title_typo"
+    ],
+    "expectedEntityId": "ID:SIM0050",
+    "latentTitle": "Thế giới của hình khối (Bìa cứng)",
+    "hybrid": {
+      "recordId": "[\"POS_simulated.xlsx\",154,null]",
+      "matchStatus": "NEEDS_CONFIRMATION",
+      "linkedEntityId": null
+    },
+    "tokenTitleOnly": {
+      "recordId": "[\"POS_simulated.xlsx\",154,null]",
+      "matchStatus": "MATCHED_FUZZY_HIGH",
+      "linkedEntityId": "ID:SIM0050"
+    },
+    "truthStatus": "KNOWN_BY_CONSTRUCTION"
+  },
+  {
+    "recordId": "[\"POS_simulated.xlsx\",175,null]",
+    "observedTitle": "MUE GIO TREN CEO NGUYEN (BIE MEM)",
+    "mutations": [
+      "title_without_accents",
+      "title_typo"
+    ],
+    "expectedEntityId": "ID:SIM0057",
+    "latentTitle": "Mùa gió trên cao nguyên (Bìa mềm)",
+    "hybrid": {
+      "recordId": "[\"POS_simulated.xlsx\",175,null]",
+      "matchStatus": "NEEDS_CONFIRMATION",
+      "linkedEntityId": null
+    },
+    "tokenTitleOnly": {
+      "recordId": "[\"POS_simulated.xlsx\",175,null]",
+      "matchStatus": "MATCHED_FUZZY_HIGH",
+      "linkedEntityId": "ID:SIM0057"
+    },
+    "truthStatus": "KNOWN_BY_CONSTRUCTION"
+  },
+  {
+    "recordId": "[\"Shopee_simulated.xlsx\",90,null]",
+    "observedTitle": "DUONG VE NGON HEI DENG (BIE MEM)",
+    "mutations": [
+      "title_without_accents",
+      "title_typo",
+      "invalid_price"
+    ],
+    "expectedEntityId": "ID:SIM0029",
+    "latentTitle": "Đường về ngọn hải đăng (Bìa mềm)",
+    "hybrid": {
+      "recordId": "[\"Shopee_simulated.xlsx\",90,null]",
+      "matchStatus": "NEEDS_CONFIRMATION",
+      "linkedEntityId": null
+    },
+    "tokenTitleOnly": {
+      "recordId": "[\"Shopee_simulated.xlsx\",90,null]",
+      "matchStatus": "MATCHED_FUZZY_HIGH",
+      "linkedEntityId": "ID:SIM0029"
+    },
+    "truthStatus": "KNOWN_BY_CONSTRUCTION"
+  },
+  {
+    "recordId": "[\"Shopee_simulated.xlsx\",154,null]",
+    "observedTitle": "THE GIOI CUE HINH KHOI (BIE CUNG)",
+    "mutations": [
+      "title_without_accents",
+      "title_typo"
+    ],
+    "expectedEntityId": "ID:SIM0050",
+    "latentTitle": "Thế giới của hình khối (Bìa cứng)",
+    "hybrid": {
+      "recordId": "[\"Shopee_simulated.xlsx\",154,null]",
+      "matchStatus": "NEEDS_CONFIRMATION",
+      "linkedEntityId": null
+    },
+    "tokenTitleOnly": {
+      "recordId": "[\"Shopee_simulated.xlsx\",154,null]",
+      "matchStatus": "MATCHED_FUZZY_HIGH",
+      "linkedEntityId": "ID:SIM0050"
+    },
+    "truthStatus": "KNOWN_BY_CONSTRUCTION"
+  },
+  {
+    "recordId": "[\"Shopee_simulated.xlsx\",175,null]",
+    "observedTitle": "MUE GIO TREN CEO NGUYEN (BIE MEM)",
+    "mutations": [
+      "title_without_accents",
+      "title_typo"
+    ],
+    "expectedEntityId": "ID:SIM0057",
+    "latentTitle": "Mùa gió trên cao nguyên (Bìa mềm)",
+    "hybrid": {
+      "recordId": "[\"Shopee_simulated.xlsx\",175,null]",
+      "matchStatus": "NEEDS_CONFIRMATION",
+      "linkedEntityId": null
+    },
+    "tokenTitleOnly": {
+      "recordId": "[\"Shopee_simulated.xlsx\",175,null]",
+      "matchStatus": "MATCHED_FUZZY_HIGH",
+      "linkedEntityId": "ID:SIM0057"
+    },
+    "truthStatus": "KNOWN_BY_CONSTRUCTION"
+  },
+  {
+    "recordId": "[\"Lazada_simulated.xlsx\",90,null]",
+    "observedTitle": "DUONG VE NGON HEI DENG (BIE MEM)",
+    "mutations": [
+      "title_without_accents",
+      "title_typo"
+    ],
+    "expectedEntityId": "ID:SIM0029",
+    "latentTitle": "Đường về ngọn hải đăng (Bìa mềm)",
+    "hybrid": {
+      "recordId": "[\"Lazada_simulated.xlsx\",90,null]",
+      "matchStatus": "NEEDS_CONFIRMATION",
+      "linkedEntityId": null
+    },
+    "tokenTitleOnly": {
+      "recordId": "[\"Lazada_simulated.xlsx\",90,null]",
+      "matchStatus": "MATCHED_FUZZY_HIGH",
+      "linkedEntityId": "ID:SIM0029"
+    },
+    "truthStatus": "KNOWN_BY_CONSTRUCTION"
+  },
+  {
+    "recordId": "[\"Lazada_simulated.xlsx\",154,null]",
+    "observedTitle": "THE GIOI CUE HINH KHOI (BIE CUNG)",
+    "mutations": [
+      "title_without_accents",
+      "title_typo",
+      "invalid_date"
+    ],
+    "expectedEntityId": "ID:SIM0050",
+    "latentTitle": "Thế giới của hình khối (Bìa cứng)",
+    "hybrid": {
+      "recordId": "[\"Lazada_simulated.xlsx\",154,null]",
+      "matchStatus": "NEEDS_CONFIRMATION",
+      "linkedEntityId": null
+    },
+    "tokenTitleOnly": {
+      "recordId": "[\"Lazada_simulated.xlsx\",154,null]",
+      "matchStatus": "MATCHED_FUZZY_HIGH",
+      "linkedEntityId": "ID:SIM0050"
+    },
+    "truthStatus": "KNOWN_BY_CONSTRUCTION"
+  },
+  {
+    "recordId": "[\"Lazada_simulated.xlsx\",175,null]",
+    "observedTitle": "MUE GIO TREN CEO NGUYEN (BIE MEM)",
+    "mutations": [
+      "title_without_accents",
+      "title_typo",
+      "missing_price"
+    ],
+    "expectedEntityId": "ID:SIM0057",
+    "latentTitle": "Mùa gió trên cao nguyên (Bìa mềm)",
+    "hybrid": {
+      "recordId": "[\"Lazada_simulated.xlsx\",175,null]",
+      "matchStatus": "NEEDS_CONFIRMATION",
+      "linkedEntityId": null
+    },
+    "tokenTitleOnly": {
+      "recordId": "[\"Lazada_simulated.xlsx\",175,null]",
+      "matchStatus": "MATCHED_FUZZY_HIGH",
+      "linkedEntityId": "ID:SIM0057"
+    },
+    "truthStatus": "KNOWN_BY_CONSTRUCTION"
+  }
+]

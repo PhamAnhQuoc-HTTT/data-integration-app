@@ -1,5 +1,5 @@
 import React from "react";
-import { CheckCircle2, Sparkles, Check, X } from "lucide-react";
+import { CheckCircle2, Sparkles, Check, X, Download } from "lucide-react";
 import { SeverityBadge, MatchScoreBadge } from "../common/Badge";
 import { normalizeNumber } from "../../logic/normalize";
 import { getReviewCandidate, reconciliationCounts } from "../../logic/reconciliation";
@@ -16,14 +16,25 @@ function SourceRecord({ item }) {
   );
 }
 
-export function HitlWorkbenchTab({ pendingConfirmations, manualConfirmations, onManualDecision, config }) {
+export function HitlWorkbenchTab({ pendingConfirmations, manualConfirmations, onManualDecision, onExportAuditLog, config }) {
   const proposals = pendingConfirmations.filter(getReviewCandidate);
   const unlinked = pendingConfirmations.filter(item => !getReviewCandidate(item));
   const counts = reconciliationCounts(pendingConfirmations, manualConfirmations);
   return (
     <div className="space-y-4">
       <div className="bg-amber-50/60 border border-amber-200 rounded-xl p-4">
-        <h3 className="text-sm font-bold text-amber-950 flex items-center gap-2"><Sparkles size={17} />Đối soát liên kết sách</h3>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-bold text-amber-950 flex items-center gap-2"><Sparkles size={17} />Đối soát liên kết sách</h3>
+          <button
+            type="button"
+            onClick={() => onExportAuditLog?.()}
+            disabled={!onExportAuditLog || counts.reviewed === 0}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-amber-300 bg-white text-amber-900 hover:bg-amber-100/70 disabled:opacity-50 disabled:cursor-not-allowed transition cursor-pointer"
+          >
+            <Download size={14} />
+            <span>Xuất biên bản phiên HITL (JSON)</span>
+          </button>
+        </div>
         <p className="text-xs text-amber-900 mt-2">Có {counts.pending} dòng cần duyệt, {counts.reviewed} dòng đã duyệt và {counts.unlinked} dòng chưa có liên kết. Số đếm theo dòng dữ liệu, không phải số đầu sách.</p>
         <p className="text-xs text-slate-600 mt-1">Chỉ đề xuất ghép chưa chắc chắn mới cần chấp thuận hoặc từ chối. Ngưỡng lần chạy: {config.fuzzyConfirmThreshold}% – {config.fuzzyHighThreshold}%. Điểm cao vẫn cần duyệt nếu có ứng viên cạnh tranh chênh không quá 5 điểm hoặc thiếu thông tin phân biệt tập, ấn bản, kiểu bìa hay ngôn ngữ.</p>
         <p className="text-xs text-slate-600 mt-1">Điểm tương đồng văn bản không phải độ chính xác liên kết. Màu thể hiện trạng thái chờ duyệt, đã chấp thuận hoặc đã từ chối.</p>

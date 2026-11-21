@@ -9,6 +9,7 @@ import {
   HelpCircle,
 } from "lucide-react";
 
+// oxlint-disable-next-line react/only-export-components
 export function formatVND(n) {
   return n == null || !Number.isFinite(Number(n)) ? "—" : Math.round(n).toLocaleString("vi-VN") + " ₫";
 }

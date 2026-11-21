@@ -10,7 +10,14 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "audit:gt": "node scripts/auditGroundTruth.mjs",
-    "evaluate:research": "node scripts/evaluateResearch.mjs"
+    "gt:compare": "node scripts/adjudicateGroundTruth.mjs",
+    "gt:export-excel": "node scripts/gtExcelHelper.mjs export",
+    "gt:import-excel": "node scripts/gtExcelHelper.mjs import",
+    "evaluate:research": "node scripts/evaluateResearch.mjs",
+    "evaluate:challenge": "node scripts/runChallengeBenchmark.mjs",
+    "paper:pilot": "node scripts/runPaperPilot.mjs",
+    "paper:review-packets": "node scripts/createPaperReviewPackets.mjs",
+    "docs:word": "python scripts/build_kltn_docx.py"
   },
   "dependencies": {
     "lucide-react": "^1.31.0",
