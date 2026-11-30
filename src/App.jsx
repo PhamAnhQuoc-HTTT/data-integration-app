@@ -1,7 +1,6 @@
 import React, { useCallback, useRef, useState } from "react";
 import * as XLSX from "xlsx";
 import {
-  ArrowRight,
   AlertTriangle,
   BarChart3,
   ListChecks,
@@ -21,6 +20,7 @@ import { STRATEGY_LABELS, sourceIndexAfterRemoval, validateUiConfig } from "./lo
 
 // Components
 import { ErrorBoundary } from "./components/common/ErrorBoundary";
+import { HelpTip } from "./components/common/HelpTip";
 import { Header } from "./components/layout/Header";
 import { PipelineProgress } from "./components/layout/PipelineProgress";
 import { OrdersDropzone } from "./components/upload/OrdersDropzone";
@@ -360,49 +360,43 @@ export default function App() {
             {uploadNotice && <p role="status" className="text-xs text-slate-700 p-3 bg-blue-50 border border-blue-100 rounded-lg break-words">{uploadNotice}</p>}
             {/* Action Button & Status Help */}
             <div className="bg-white border border-slate-200 rounded-xl p-4 text-xs space-y-2">
-              <label className="block font-semibold rounded-lg focus-within:ring-2 focus-within:ring-indigo-500">Crosswalk mã sách (tùy chọn, dùng với danh mục hoặc nguồn chuẩn)
-                <span className="block mt-2"><span className="inline-flex px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 cursor-pointer">{crosswalkFileName ? 'Chọn tệp Crosswalk khác' : 'Chọn tệp Crosswalk'}</span></span>
-                <input type="file" accept=".csv,.xlsx,.xls" disabled={pendingUploads > 0} className="sr-only" onChange={async e => {
-                  const f = e.target.files?.[0];
-                  e.target.value = '';
-                  if (!f) return;
-                  setPendingUploads(count => count + 1);
-                  try {
-                    const parsed = await parseToFileState(f);
-                    setCrosswalk(parseCrosswalk(parsed.headers, parsed.dataRows));
-                    setCrosswalkFileName(f.name);
-                    setParseError('');
-                  } catch (error) { setParseError(error.message); }
-                  finally { setPendingUploads(count => count - 1); }
-                }} />
-              </label>
-              <p>Cột internal_code và standard_code; thêm source (tên tệp đơn hàng) nếu mã nội bộ khác nhau giữa các nguồn. Trong mỗi nguồn, một mã chỉ được trỏ đến một mã chuẩn đã có trong danh mục.</p>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <label className="font-semibold rounded-lg focus-within:ring-2 focus-within:ring-indigo-500">
+                  <span>Crosswalk mã sách (tùy chọn)</span>
+                  <span className="block mt-2"><span className="inline-flex px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 cursor-pointer">{crosswalkFileName ? 'Chọn tệp Crosswalk khác' : 'Chọn tệp Crosswalk'}</span></span>
+                  <input type="file" accept=".csv,.xlsx,.xls" disabled={pendingUploads > 0} className="sr-only" onChange={async e => {
+                    const f = e.target.files?.[0];
+                    e.target.value = '';
+                    if (!f) return;
+                    setPendingUploads(count => count + 1);
+                    try {
+                      const parsed = await parseToFileState(f);
+                      setCrosswalk(parseCrosswalk(parsed.headers, parsed.dataRows));
+                      setCrosswalkFileName(f.name);
+                      setParseError('');
+                    } catch (error) { setParseError(error.message); }
+                    finally { setPendingUploads(count => count - 1); }
+                  }} />
+                </label>
+                <HelpTip text="Dùng với danh mục hoặc nguồn chuẩn. Cột internal_code và standard_code; thêm source (tên tệp đơn hàng) nếu mã nội bộ khác nhau giữa các nguồn. Trong mỗi nguồn, một mã chỉ được trỏ đến một mã chuẩn đã có trong danh mục." />
+                <HelpTip text="Lưu ý về dữ liệu và cách tính: Giá bìa không thay thế giá bán. Giá trị báo cáo chưa trừ phí sàn và phí vận chuyển. Bảng ngang theo chi nhánh được giữ để đối soát, không tính doanh thu khi chưa xác định nghiệp vụ. Shopee dùng giá ưu đãi theo đơn vị; Lazada/TikTok dùng tổng tiền sản phẩm sau giảm giá khi có cột này. Trạng thái hoàn tiền được xét cùng trạng thái giao hàng." />
+              </div>
               {crosswalkFileName && <p className="break-words text-indigo-700">Đã nạp: {crosswalkFileName} · {crosswalk.length} ánh xạ. <button type="button" disabled={pendingUploads > 0} onClick={() => { setCrosswalk([]); setCrosswalkFileName(''); }} className="text-rose-700 underline disabled:opacity-50 disabled:cursor-not-allowed">Xóa Crosswalk</button></p>}
               {configurationError && <div role="alert" className="text-amber-800 bg-amber-50 rounded-lg p-3">
                 {configurationError} <button type="button" onClick={() => setShowConfigModal(true)} className="underline font-semibold">Mở cấu hình</button>
               </div>}
-              <p className="text-slate-600">Giá bìa không thay thế giá bán. Giá trị báo cáo chưa trừ phí sàn và phí vận chuyển.</p>
-              <details className="text-slate-600">
-                <summary className="cursor-pointer font-semibold text-slate-700">Lưu ý về dữ liệu và cách tính</summary>
-                <div className="mt-2 space-y-2">
-                  <p>Bảng ngang theo chi nhánh được giữ để đối soát, không tính doanh thu khi chưa xác định nghiệp vụ.</p>
-                  <p>Shopee dùng giá ưu đãi theo đơn vị; Lazada/TikTok dùng tổng tiền sản phẩm sau giảm giá khi có cột này. Trạng thái hoàn tiền được xét cùng trạng thái giao hàng.</p>
-                </div>
-              </details>
             </div>
             <div className="pt-4 flex flex-col items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => { if (readyToProcess) processAll(); }}
                 disabled={!readyToProcess}
-                className={`inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-sm font-bold transition shadow-sm cursor-pointer ${
-                  readyToProcess
-                    ? "bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-200"
-                    : "bg-slate-200 text-slate-400 cursor-not-allowed"
-                }`}
+                className={`inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-sm font-bold transition shadow-sm cursor-pointer ${readyToProcess
+                  ? "bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-200"
+                  : "bg-slate-200 text-slate-400 cursor-not-allowed"
+                  }`}
               >
-                <span>Khởi Chạy Pipeline Tích Hợp & Kiểm Toán</span>
-                <ArrowRight size={17} />
+                <span>Bắt đầu</span>
               </button>
 
               <div className="text-xs text-center text-slate-500">
@@ -520,11 +514,10 @@ export default function App() {
                     type="button"
                     onClick={() => setActiveTab(t.key)}
                     aria-pressed={isActive}
-                    className={`inline-flex shrink-0 items-center gap-2 px-4 py-2.5 text-xs font-bold transition border-b-2 whitespace-nowrap cursor-pointer ${
-                      isActive
-                        ? "border-indigo-600 text-indigo-600 bg-white"
-                        : "border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300"
-                    }`}
+                    className={`inline-flex shrink-0 items-center gap-2 px-4 py-2.5 text-xs font-bold transition border-b-2 whitespace-nowrap cursor-pointer ${isActive
+                      ? "border-indigo-600 text-indigo-600 bg-white"
+                      : "border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300"
+                      }`}
                   >
                     <Icon size={15} />
                     <span>{t.label}</span>

@@ -2,6 +2,7 @@ import React, { useCallback } from "react";
 import { UploadCloud, CheckCircle2, Trash2, Package } from "lucide-react";
 import { MappingDetails } from "./MappingDetails";
 import { FIELD_LABELS } from "../../logic/fieldMapping";
+import { HelpTip } from "../common/HelpTip";
 
 export function CatalogDropzone({
   fileState,
@@ -35,16 +36,14 @@ export function CatalogDropzone({
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2 flex-wrap">
-            <h3 className="text-sm font-bold text-slate-900 leading-tight">
-              Danh Mục Sản Phẩm Gốc (Master Catalog)
+            <h3 className="text-sm font-bold text-slate-900 leading-tight flex items-center gap-1.5">
+              <span>Danh Mục Sản Phẩm Gốc (Master Catalog)</span>
+              <HelpTip text="Dữ liệu sản phẩm chuẩn (Mã SKU, Tên chuẩn, Giá niêm yết). Không có danh mục: dùng chiến lược đã chọn trong Gói cấu hình." />
             </h3>
             <span className="text-[11px] font-mono font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">
               {fileState ? "Đã đọc tệp" : "Tùy chọn"}
             </span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-0.5">
-            Dữ liệu sản phẩm chuẩn (Mã SKU, Tên chuẩn, Giá niêm yết)
-          </p>
         </div>
       </div>
 
@@ -70,9 +69,6 @@ export function CatalogDropzone({
             <div>
               <span className="text-xs font-semibold text-slate-800 block">
                 Kéo thả hoặc nhấn để chọn Danh mục chuẩn
-              </span>
-              <span className="text-[11px] font-mono text-slate-400 mt-0.5 block">
-                Không có danh mục: dùng chiến lược đã chọn trong Gói cấu hình
               </span>
             </div>
           <input
@@ -133,7 +129,8 @@ export function CatalogDropzone({
 
           <div className="mt-3 p-2 rounded bg-emerald-50/50 border border-emerald-100 text-[11px] text-emerald-800 flex items-center gap-1.5">
             <CheckCircle2 size={13} className="text-emerald-600 flex-shrink-0" />
-            <span>Đối chiếu theo danh mục: <strong>Mã → Crosswalk → Tên</strong>.</span>
+            <span>Đã liên kết Master Catalog</span>
+            <HelpTip text="Đối chiếu theo danh mục: Mã → Crosswalk → Tên." />
           </div>
         </div>
       )}

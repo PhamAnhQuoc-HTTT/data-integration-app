@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import { SlidersHorizontal, X, Check, ChevronDown, Cpu } from 'lucide-react';
 import { PRESETS, PresetSelector } from '../upload/PresetSelector';
 import { createConfigDraft, STRATEGY_LABELS, validateUiConfig } from '../../logic/uiConfig';
+import { HelpTip } from '../common/HelpTip';
 
 export function AdvancedConfigModal({
   onClose, onApply, activePresetId, config, selectedStrategy, masterSourceIndex,
@@ -35,8 +36,10 @@ export function AdvancedConfigModal({
           <div className="flex items-start gap-2.5 min-w-0">
             <SlidersHorizontal size={20} className="text-indigo-600 shrink-0 mt-0.5" />
             <div>
-              <h2 id="config-title" className="text-base font-bold text-slate-900">Cấu hình tích hợp & kiểm toán</h2>
-              <p id="config-description" className="text-xs text-slate-500 mt-1">Chọn gói cấu hình hoặc tùy chỉnh. Thay đổi chỉ được lưu khi nhấn Áp dụng.</p>
+              <h2 id="config-title" className="text-base font-bold text-slate-900 flex items-center gap-1.5">
+                <span>Cấu hình tích hợp & kiểm toán</span>
+                <HelpTip id="config-description" text="Chọn gói cấu hình hoặc tùy chỉnh. Thay đổi chỉ được lưu khi nhấn Áp dụng." />
+              </h2>
             </div>
           </div>
           <button type="button" onClick={onClose} aria-label="Hủy và đóng cấu hình" className="p-2 rounded-lg hover:bg-slate-100 text-slate-500 shrink-0"><X size={18} /></button>
@@ -57,21 +60,28 @@ export function AdvancedConfigModal({
               {parameters.map(parameter => (
                 <div key={parameter.field}>
                   <div className="flex justify-between items-start gap-2 text-xs mb-2">
-                    <label htmlFor={parameter.field} className="font-semibold text-slate-800">{parameter.label}</label>
+                    <label htmlFor={parameter.field} className="font-semibold text-slate-800 inline-flex items-center gap-1.5">
+                      <span>{parameter.label}</span>
+                      <HelpTip id={parameter.field + '-help'} text={parameter.help} />
+                    </label>
                     <output htmlFor={parameter.field} className="font-mono text-indigo-700 font-bold">{draft.config[parameter.field]}%</output>
                   </div>
                   <input id={parameter.field} type="range" min={parameter.min} max={parameter.max} value={draft.config[parameter.field]}
                     aria-describedby={parameter.field + '-help'} onChange={event => changeParam(parameter.field, Number(event.target.value))} className="w-full accent-indigo-600" />
-                  <p id={parameter.field + '-help'} className="text-[11px] text-slate-500 mt-1">{parameter.help}</p>
                 </div>
               ))}
             </div>
           </details>
 
           <section aria-labelledby="strategy-title" className="space-y-2">
-            <h3 id="strategy-title" className="text-xs font-bold text-slate-800">Chiến lược khi không có danh mục chuẩn</h3>
-            {hasCatalog ? <p className="text-xs text-emerald-800 bg-emerald-50 border border-emerald-100 rounded-lg p-3">Đã nạp danh mục: sử dụng đối chiếu 3 tầng Mã → Crosswalk → Tên. Các lựa chọn bên dưới chỉ có hiệu lực khi bỏ danh mục.</p>
-              : <p className="text-xs text-slate-500">Chọn cách đối chiếu giữa các tệp đơn hàng. Gói nghiệp vụ chỉ điều chỉnh ngưỡng, không tự đổi chiến lược.</p>}
+            <h3 id="strategy-title" className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <span>Chiến lược khi không có danh mục chuẩn</span>
+              <HelpTip
+                text={hasCatalog
+                  ? "Đã nạp danh mục: sử dụng đối chiếu 3 tầng Mã → Crosswalk → Tên. Các lựa chọn bên dưới chỉ có hiệu lực khi bỏ danh mục."
+                  : "Chọn cách đối chiếu giữa các tệp đơn hàng. Gói nghiệp vụ chỉ điều chỉnh ngưỡng, không tự đổi chiến lược."}
+              />
+            </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2" role="group" aria-labelledby="strategy-title">
               {Object.entries(STRATEGY_LABELS).map(([id, label]) => (
                 <button key={id} type="button" disabled={hasCatalog} aria-pressed={draft.selectedStrategy === id}

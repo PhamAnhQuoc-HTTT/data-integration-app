@@ -69,7 +69,7 @@ const runReviewCase = async () => {
   await render(<App />);
   await uploadCsv('#bsi-file-orders', 'Shopee_test.csv', orders);
   await uploadCsv('#bsi-file-catalog', 'Danh_muc_test.csv', catalog);
-  await click(button('Khởi Chạy Pipeline'));
+  await click(button('Bắt đầu'));
   expect(document.body.textContent).toContain('Tích Hợp Hoàn Tất: 1 dòng dữ liệu');
   await click(button('HITL ('));
   expect(document.body.textContent).toContain('1 dòng cần duyệt');
@@ -160,7 +160,7 @@ describe('Upload batch and safe reset', () => {
   it('reads UTF-8 CSV without BOM and preserves long order IDs as text', async () => {
     await render(<App />);
     await uploadBatch([csvFile('Shopee.csv', orders.replace('TEST-1', '580220600000000901'), false)]);
-    await click(button('Khởi Chạy Pipeline'));
+    await click(button('Bắt đầu'));
     await click(button('Bảng Dữ Liệu Tích Hợp'));
     expect(document.body.textContent).toContain('Nhà Giả K');
     expect(document.body.textContent).toContain('580220600000000901');
@@ -178,10 +178,10 @@ describe('Upload batch and safe reset', () => {
       input.dispatchEvent(new Event('change', { bubbles: true }));
     });
     expect(input.disabled).toBe(true);
-    expect(button('Khởi Chạy Pipeline').disabled).toBe(true);
+    expect(button('Bắt đầu').disabled).toBe(true);
     expect(document.body.textContent).toContain('Đang đọc tệp');
     await act(async () => finish(bytes));
-    expect(button('Khởi Chạy Pipeline').disabled).toBe(false);
+    expect(button('Bắt đầu').disabled).toBe(false);
   });
   it('Cancel/Escape retains the result and HITL decisions; confirms explicitly before reset', async () => {
     await runReviewCase();
@@ -234,7 +234,7 @@ describe('Ten-source UI and exported results', () => {
       input.dispatchEvent(new Event('change', { bubbles: true }));
     });
     const runSpy = vi.spyOn(pipeline, 'runPipeline');
-    await click(button('Khởi Chạy Pipeline'));
+    await click(button('Bắt đầu'));
     const result = runSpy.mock.results.at(-1).value;
     expect(result.integrated).toHaveLength(266);
     expect(new Set(result.integrated.map(row => row.recordId)).size).toBe(266);
@@ -278,7 +278,7 @@ describe('Ten-source UI and exported results', () => {
     await uploadCsv('input[type="file"]:not(#bsi-file-catalog)', 'crosswalk.csv', 'internal_code,standard_code\nLOCAL,9780306406157');
     expect(document.body.textContent).toContain('crosswalk.csv');
     const runSpy = vi.spyOn(pipeline, 'runPipeline');
-    await click(button('Khởi Chạy Pipeline'));
+    await click(button('Bắt đầu'));
     expect(document.body.textContent).toContain('Tích Hợp Hoàn Tất: 20 dòng dữ liệu');
     expect(document.body.textContent).toContain('20/20');
     const result = runSpy.mock.results.at(-1).value;
@@ -344,7 +344,7 @@ describe('Inventory UI', () => {
       Object.defineProperty(input, 'files', { configurable: true, value: [workbookFile('Danh_Muc_Sach_Master_Chuan_Hoa_inventory.xlsx')] });
       input.dispatchEvent(new Event('change', { bubbles: true }));
     });
-    await click(button('Khởi Chạy Pipeline'));
+    await click(button('Bắt đầu'));
     expect(document.body.textContent).toContain('Tích Hợp Hoàn Tất: 266 dòng');
     expect(document.body.textContent).toContain('255/266');
     await click(button('HITL ('));
@@ -367,7 +367,7 @@ describe('Inventory UI', () => {
     await render(<App />);
     await uploadCsv('#bsi-file-orders', 'Shopee.csv', orders.replace('Order ID,', 'Date,Order ID,').replace('TEST-1,', '10/10/2026,TEST-1,'));
     await uploadCsv('#bsi-file-catalog', 'Master.csv', catalog.replace('Giá chuẩn', 'Giá chuẩn,Tồn kho').replace('Kim,100000', 'Kim,100000,10'));
-    await click(button('Khởi Chạy Pipeline'));
+    await click(button('Bắt đầu'));
     await click(button('Tồn kho master'));
     expect(document.body.textContent).toContain('SL giảm: 0');
     expect(button('Xuất master &').disabled).toBe(true);
@@ -383,7 +383,7 @@ describe('Inventory UI', () => {
   it('does not invent inventory from an order-generated catalog', async () => {
     await render(<App />);
     await uploadCsv('#bsi-file-orders', 'Shopee.csv', orders);
-    await click(button('Khởi Chạy Pipeline'));
+    await click(button('Bắt đầu'));
     await click(button('Tồn kho master'));
     expect(document.body.textContent).toContain('Danh mục tổng hợp từ đơn hàng không cung cấp tồn kho');
     expect(button('Xuất master &')).toBeUndefined();
@@ -486,13 +486,13 @@ describe('Configuration UI interactions', () => {
     await uploadCsv('#bsi-file-orders', 'Shopee.csv', orders);
     await uploadCsv('input[type="file"]:not(#bsi-file-orders):not(#bsi-file-catalog)', 'crosswalk.csv',
       'internal_code,standard_code\nLOCAL,9780306406157');
-    expect(button('Khởi Chạy Pipeline').disabled).toBe(true);
+    expect(button('Bắt đầu').disabled).toBe(true);
     expect(document.body.textContent).toContain('Crosswalk cần');
     expect(document.body.textContent).toContain('crosswalk.csv');
     await openConfig();
     await click(button('Chọn một tệp đơn hàng'));
     await click(button('Áp dụng cấu hình'));
-    expect(button('Khởi Chạy Pipeline').disabled).toBe(false);
+    expect(button('Bắt đầu').disabled).toBe(false);
   });
   it('keeps existing results and HITL decisions when opening and cancelling rerun configuration', async () => {
     await runReviewCase();

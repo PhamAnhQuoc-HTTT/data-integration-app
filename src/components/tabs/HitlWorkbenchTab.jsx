@@ -1,6 +1,7 @@
 import React from "react";
 import { CheckCircle2, Sparkles, Check, X } from "lucide-react";
 import { SeverityBadge, MatchScoreBadge } from "../common/Badge";
+import { HelpTip } from "../common/HelpTip";
 import { normalizeNumber } from "../../logic/normalize";
 import { getReviewCandidate, reconciliationCounts } from "../../logic/reconciliation";
 
@@ -23,10 +24,14 @@ export function HitlWorkbenchTab({ pendingConfirmations, manualConfirmations, on
   return (
     <div className="space-y-4">
       <div className="bg-amber-50/60 border border-amber-200 rounded-xl p-4">
-        <h3 className="text-sm font-bold text-amber-950 flex items-center gap-2"><Sparkles size={17} />Đối soát liên kết sách</h3>
-        <p className="text-xs text-amber-900 mt-2">Có {counts.pending} dòng cần duyệt, {counts.reviewed} dòng đã duyệt và {counts.unlinked} dòng chưa có liên kết. Số đếm theo dòng dữ liệu, không phải số đầu sách.</p>
-        <p className="text-xs text-slate-600 mt-1">Chỉ đề xuất ghép chưa chắc chắn mới cần chấp thuận hoặc từ chối. Ngưỡng lần chạy: {config.fuzzyConfirmThreshold}% – {config.fuzzyHighThreshold}%. Điểm cao vẫn cần duyệt nếu có ứng viên cạnh tranh chênh không quá 5 điểm hoặc thiếu thông tin phân biệt tập, ấn bản, kiểu bìa hay ngôn ngữ.</p>
-        <p className="text-xs text-slate-600 mt-1">Điểm tương đồng văn bản không phải độ chính xác liên kết. Màu thể hiện trạng thái chờ duyệt, đã chấp thuận hoặc đã từ chối.</p>
+        <h3 className="text-sm font-bold text-amber-950 flex items-center gap-2">
+          <Sparkles size={17} />
+          <span>Đối soát liên kết sách</span>
+          <HelpTip
+            text={`Chỉ đề xuất ghép chưa chắc chắn mới cần chấp thuận hoặc từ chối. Ngưỡng lần chạy: ${config.fuzzyConfirmThreshold}% – ${config.fuzzyHighThreshold}%. Điểm cao vẫn cần duyệt nếu có ứng viên cạnh tranh chênh không quá 5 điểm hoặc thiếu thông tin phân biệt tập, ấn bản, kiểu bìa hay ngôn ngữ. Điểm tương đồng văn bản không phải độ chính xác liên kết. Màu thể hiện trạng thái chờ duyệt, đã chấp thuận hoặc đã từ chối.`}
+          />
+        </h3>
+        <p className="text-xs text-amber-900 mt-2">Có {counts.pending} dòng cần duyệt, {counts.reviewed} dòng đã duyệt và {counts.unlinked} dòng chưa có liên kết. <HelpTip text="Số đếm theo dòng dữ liệu, không phải số đầu sách." /></p>
       </div>
 
       <section className="space-y-3" aria-label="Đề xuất cần xác nhận">
@@ -64,12 +69,18 @@ export function HitlWorkbenchTab({ pendingConfirmations, manualConfirmations, on
       </section>
 
       {unlinked.length > 0 && <section className="space-y-3" aria-label="Dữ liệu giữ riêng">
-        <h3 className="font-semibold text-sm text-slate-800">Chưa có liên kết — giữ nguyên dữ liệu ({unlinked.length} dòng)</h3>
-        <p className="text-xs text-slate-600">Chưa xác lập được liên kết với nguồn khác hoặc danh mục đối chiếu. Trường hợp này không tự chứng minh dữ liệu sai và không có đề xuất ghép để duyệt. Có thể bổ sung danh mục hoặc kiểm tra lại nguồn rồi chạy lại.</p>
+        <h3 className="font-semibold text-sm text-slate-800 flex items-center gap-1.5">
+          <span>Chưa có liên kết — giữ nguyên dữ liệu ({unlinked.length} dòng)</span>
+          <HelpTip text="Chưa xác lập được liên kết với nguồn khác hoặc danh mục đối chiếu. Trường hợp này không tự chứng minh dữ liệu sai và không có đề xuất ghép để duyệt. Có thể bổ sung danh mục hoặc kiểm tra lại nguồn rồi chạy lại." />
+        </h3>
         {unlinked.map(item => <div key={item.rowIndex} className="bg-white border border-slate-200 rounded-xl p-4 space-y-2">
           <SourceRecord item={item} />
-          <p className="text-xs text-slate-600">Được giữ riêng trong dữ liệu tích hợp; chưa xác lập liên kết.</p>
-          {item.matchReason === 'VARIANT_CONFLICT' && <p className="text-xs text-amber-800">Có mã hoặc ứng viên trong danh mục nhưng thông tin tập, ấn bản, kiểu bìa, ngôn ngữ hoặc Combo không tương thích. Cần kiểm tra metadata; nếu là Combo, chỉ tách khi có danh sách thành phần, số lượng và quy tắc phân bổ giá.</p>}
+          <p className="text-xs text-slate-600 inline-flex items-center gap-1.5">
+            <span>Được giữ riêng trong dữ liệu tích hợp; chưa xác lập liên kết.</span>
+            {item.matchReason === 'VARIANT_CONFLICT' && (
+              <HelpTip text="Xung đột biến thể/Combo: Có mã hoặc ứng viên trong danh mục nhưng thông tin tập, ấn bản, kiểu bìa, ngôn ngữ hoặc Combo không tương thích. Cần kiểm tra metadata; nếu là Combo, chỉ tách khi có danh sách thành phần, số lượng và quy tắc phân bổ giá." />
+            )}
+          </p>
         </div>)}
       </section>}
     </div>

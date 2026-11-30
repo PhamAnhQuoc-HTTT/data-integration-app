@@ -1,6 +1,7 @@
 import { MappingDetails } from "./MappingDetails";
 import React, { useCallback } from "react";
 import { UploadCloud, CheckCircle2, Trash2, ShoppingCart, Store } from "lucide-react";
+import { HelpTip } from "../common/HelpTip";
 
 export function OrdersDropzone({
   files,
@@ -34,19 +35,14 @@ export function OrdersDropzone({
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2 flex-wrap">
-            <h3 className="text-sm font-bold text-slate-900 leading-tight">
-              Tệp Đơn Hàng Đa Nguồn (Multi-source)
+            <h3 className="text-sm font-bold text-slate-900 leading-tight flex items-center gap-1.5">
+              <span>Tệp Đơn Hàng Đa Nguồn (Multi-source)</span>
+              <HelpTip text="Dữ liệu bán hàng từ POS quầy, Shopee, TikTok Shop, Lazada... Có thể nạp nhiều tệp cùng kênh. Danh mục và Crosswalk được tải riêng, không tính vào giới hạn này." />
             </h3>
             <span className="text-[11px] font-mono font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
               {files.length}/{maxFiles} tệp
             </span>
           </div>
-          <p className="text-[12px] text-slate-500 mt-0.5">
-            Dữ liệu bán hàng từ POS quầy, Shopee, TikTok Shop, Lazada...
-          </p>
-          <p className="text-[11px] text-slate-500 mt-1">
-            Có thể nạp nhiều tệp cùng kênh. Danh mục và Crosswalk được tải riêng, không tính vào giới hạn này.
-          </p>
         </div>
       </div>
 

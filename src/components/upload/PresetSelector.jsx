@@ -1,5 +1,6 @@
 import React from "react";
 import { Target, Shield, Zap, CheckCircle2 } from "lucide-react";
+import { HelpTip } from "../common/HelpTip";
 
 export const PRESETS = {
   balanced: {
@@ -96,8 +97,10 @@ export function PresetSelector({ activePresetId, onSelectPreset }) {
                   {p.badge}
                 </span>
               </span>
-              <span className="block font-bold text-xs text-slate-900 mb-1">{p.name}</span>
-              <span className="block text-[11.5px] text-slate-500 leading-relaxed">{p.shortDesc}</span>
+              <span className="font-bold text-xs text-slate-900 mb-1 flex items-center gap-1.5">
+                <span>{p.name}</span>
+                <HelpTip asSpan text={`${p.shortDesc} ${p.detail} Phù hợp: ${p.suitableFor}`} />
+              </span>
               <span className="block text-[10.5px] text-slate-600 mt-2">Duyệt từ {p.config.fuzzyConfirmThreshold}% · Tự động từ {p.config.fuzzyHighThreshold}% · Lệch giá &gt; {p.config.priceDeviationThreshold}%</span>
             </span>
 

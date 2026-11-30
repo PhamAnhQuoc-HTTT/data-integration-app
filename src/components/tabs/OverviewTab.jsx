@@ -13,6 +13,7 @@ import {
 import { TrendingUp, ShoppingBag } from "lucide-react";
 import { compactVND } from "../../logic/uiPresentation";
 import { formatVND } from "../dashboard/MetricStatCards";
+import { HelpTip } from "../common/HelpTip";
 
 export function OverviewTab({ revenueByChannel = [], topProducts = [] }) {
   const PALETTE = ["#4F46E5", "#059669", "#D97706", "#2563EB", "#7C3AED", "#E11D48"];
@@ -81,8 +82,9 @@ export function OverviewTab({ revenueByChannel = [], topProducts = [] }) {
             <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
               <ShoppingBag size={15} />
             </div>
-            <h3 className="text-sm font-bold text-slate-900">
-              Sản phẩm bán nhiều — giao dịch đủ điều kiện
+            <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+              <span>Sản phẩm bán nhiều — giao dịch đủ điều kiện</span>
+              <HelpTip text="Nhóm theo thực thể đã liên kết; dòng chưa liên kết giữ riêng theo nguồn, không mặc định đã quy chuẩn. Tên đầy đủ hiển thị khi xem chi tiết biểu đồ." />
             </h3>
           </div>
           <span className="text-[11px] font-mono text-slate-400">Số lượng bán</span>
@@ -123,7 +125,6 @@ export function OverviewTab({ revenueByChannel = [], topProducts = [] }) {
             <Bar dataKey="soLuong" name="Số lượng" radius={[0, 6, 6, 0]} fill="#059669" />
           </BarChart>
         </ResponsiveContainer>}
-        <p className="text-[11px] text-slate-500 mt-3">Nhóm theo thực thể đã liên kết; dòng chưa liên kết giữ riêng theo nguồn, không mặc định đã quy chuẩn. Tên đầy đủ hiển thị khi xem chi tiết biểu đồ.</p>
       </div>
     </div>
   );
