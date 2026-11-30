@@ -37,8 +37,8 @@ export function CatalogDropzone({
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2 flex-wrap">
             <h3 className="text-sm font-bold text-slate-900 leading-tight flex items-center gap-1.5">
-              <span>Danh Mục Sản Phẩm Gốc (Master Catalog)</span>
-              <HelpTip text="Dữ liệu sản phẩm chuẩn (Mã SKU, Tên chuẩn, Giá niêm yết). Không có danh mục: dùng chiến lược đã chọn trong Gói cấu hình." />
+              <span>Danh Mục Sản Phẩm Gốc</span>
+              <HelpTip text="Bảng sản phẩm chuẩn (Mã, Tên, Giá). Nếu bỏ trống, hệ thống ghép theo cách chọn trong Gói cấu hình." />
             </h3>
             <span className="text-[11px] font-mono font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">
               {fileState ? "Đã đọc tệp" : "Tùy chọn"}

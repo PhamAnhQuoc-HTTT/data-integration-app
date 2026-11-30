@@ -67,14 +67,14 @@ export function HitlWorkbenchTab({ pendingConfirmations, manualConfirmations, on
       {unlinked.length > 0 && <section className="space-y-3" aria-label="Dữ liệu giữ riêng">
         <h3 className="font-semibold text-sm text-slate-800 flex items-center gap-1.5">
           <span>Chưa có liên kết — giữ nguyên dữ liệu ({unlinked.length} dòng)</span>
-          <HelpTip text="Chưa xác lập được liên kết với nguồn khác hoặc danh mục đối chiếu. Trường hợp này không tự chứng minh dữ liệu sai và không có đề xuất ghép để duyệt. Có thể bổ sung danh mục hoặc kiểm tra lại nguồn rồi chạy lại." />
+          <HelpTip text="Chưa tìm thấy sản phẩm khớp và chưa có gợi ý để duyệt (không đồng nghĩa dữ liệu sai). Hãy bổ sung danh mục hoặc kiểm tra lại nguồn." />
         </h3>
         {unlinked.map(item => <div key={item.rowIndex} className="bg-white border border-slate-200 rounded-xl p-4 space-y-2">
           <SourceRecord item={item} />
           <p className="text-xs text-slate-600 inline-flex items-center gap-1.5">
             <span>Được giữ riêng trong dữ liệu tích hợp; chưa xác lập liên kết.</span>
             {item.matchReason === 'VARIANT_CONFLICT' && (
-              <HelpTip text="Xung đột biến thể/Combo: Có mã hoặc ứng viên trong danh mục nhưng thông tin tập, ấn bản, kiểu bìa, ngôn ngữ hoặc Combo không tương thích. Cần kiểm tra metadata; nếu là Combo, chỉ tách khi có danh sách thành phần, số lượng và quy tắc phân bổ giá." />
+              <HelpTip text="Trùng tên/mã nhưng khác tập, ấn bản, kiểu bìa hoặc Combo. Cần kiểm tra lại; chỉ tách Combo khi có đủ thành phần và quy tắc chia giá." />
             )}
           </p>
         </div>)}

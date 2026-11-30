@@ -1,0 +1,1662 @@
+{
+  "asOf": "2026-10-10",
+  "sourceHashes": [
+    {
+      "fileName": "Danh_Muc_Sach_Master_Chuan_Hoa_inventory.xlsx",
+      "sha256": "3a88336cd353a29573950e2bb37401072615c0c39385c908765ccb3b42f72d86",
+      "rows": 57,
+      "columns": 9
+    },
+    {
+      "fileName": "Don_Hang_Lazada_final.xlsx",
+      "sha256": "619350a798e7e27fbd1b98c62e25bc20b2d4a706169b02073422787bfc42872c",
+      "rows": 33,
+      "columns": 34
+    },
+    {
+      "fileName": "Don_Hang_POS_final.xlsx",
+      "sha256": "0ad6e7739af0697a415f53271e26d249c3ea125d4cef8c71d22e015e9c4f3288",
+      "rows": 100,
+      "columns": 10
+    },
+    {
+      "fileName": "Don_Hang_Shopee_final.xlsx",
+      "sha256": "2b20ea3065d995059ecb566c434127e674a55bcf32d7fd4bb791bf7a08f18fec",
+      "rows": 100,
+      "columns": 44
+    },
+    {
+      "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+      "sha256": "62d67b3dfedeaa2f57116c0e16d2411157810f0f5bb9cf2d235f462d9c9551cb",
+      "rows": 33,
+      "columns": 38
+    }
+  ],
+  "expected": {
+    "totalRows": 266,
+    "catalogRows": 57,
+    "dispositions": {
+      "INCLUDED": 211,
+      "CANCELLED": 35,
+      "INVALID_VALUE": 7,
+      "UNCONFIRMED_STATUS": 13
+    },
+    "matchStatuses": {
+      "MATCHED_EXACT": 255,
+      "UNRESOLVED": 11
+    },
+    "channels": [
+      {
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "rows": 33,
+        "uniqueOrders": 31,
+        "eligible": 27,
+        "eligibleAmount": 3380120
+      },
+      {
+        "fileName": "Don_Hang_POS_final.xlsx",
+        "rows": 100,
+        "uniqueOrders": 93,
+        "eligible": 95,
+        "eligibleAmount": 9021099
+      },
+      {
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "rows": 100,
+        "uniqueOrders": 93,
+        "eligible": 63,
+        "eligibleAmount": 10689572
+      },
+      {
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "rows": 33,
+        "uniqueOrders": 31,
+        "eligible": 26,
+        "eligibleAmount": 3553969
+      }
+    ],
+    "rawValue": 34266412,
+    "eligibleValue": 26644760,
+    "excludedValue": 7621652,
+    "cancelledValue": 5711312,
+    "pendingStatusValue": 1910340,
+    "ambiguousDates": 16,
+    "invalidDates": 11,
+    "identityNeedsOwnerReview": 133,
+    "checksumPolicy": "Mock identifiers are retained; no correctness claim based on checksum.",
+    "limitations": "Contract oracle only. NOT approved Ground Truth; ambiguous dates, edition granularity, duplicate identity and refund semantics await Huy/Quoc review."
+  },
+  "actual": {
+    "stats": {
+      "totalRows": 266,
+      "catalogSize": 57,
+      "matchedCount": 255
+    },
+    "revenueTotal": 26644760,
+    "revenueByChannel": [
+      {
+        "kenh": "Shopee",
+        "doanhThu": 10689572
+      },
+      {
+        "kenh": "POS",
+        "doanhThu": 9021099
+      },
+      {
+        "kenh": "TikTok Shop",
+        "doanhThu": 3553969
+      },
+      {
+        "kenh": "Lazada",
+        "doanhThu": 3380120
+      }
+    ],
+    "resolutionStats": {
+      "totalRows": 266,
+      "fuzzyComparisons": 0,
+      "exactOnlyMatchesCount": 255,
+      "exactMatchRate": 96,
+      "multiTierMatchesCount": 255,
+      "multiTierMatchRate": 96,
+      "multiTierTotalLinked": 255,
+      "multiTierTotalLinkedRate": 96,
+      "improvementRate": 0,
+      "breakdown": {
+        "tier1_exact": 255,
+        "tier2_crosswalk": 0,
+        "tier3_fuzzy_high": 0,
+        "tier3_fuzzy_confirm": 0,
+        "unresolved": 11
+      }
+    },
+    "governanceAudit": {
+      "rawRevenueTotal": 34266412,
+      "cleanRevenueTotal": 26644760,
+      "cancelledRevenuePrevented": 5711312,
+      "revenueDiscrepancyPrevented": 7621652,
+      "unconfirmedRevenue": 1910340,
+      "duplicateReviewRevenue": 0,
+      "duplicateRevenueDiscrepancy": 245640,
+      "excludedRowsCount": 55,
+      "rawUniqueTitlesCount": 55,
+      "cleanUniqueProductsCount": 64,
+      "productFragmentationReduced": 0
+    },
+    "normStats": {
+      "idCount": 8,
+      "orderIdCount": 8,
+      "productIdCount": 0,
+      "textCount": 86,
+      "numberCount": 0,
+      "dateCount": 255,
+      "channelCount": 0,
+      "statusCount": 173,
+      "structureCount": 0,
+      "encodingFixedCount": 0
+    },
+    "issuesSummary": [
+      {
+        "group": "value",
+        "severity": "FLAGGED_ONLY",
+        "count": 336,
+        "groupLabel": "💰 Lỗi Giá Trị / Số Tiền"
+      },
+      {
+        "group": "schema",
+        "severity": "AUTO_FIXED",
+        "count": 213,
+        "groupLabel": "⚠️ Lỗi Cấu Trúc Dữ Liệu"
+      },
+      {
+        "group": "temporal",
+        "severity": "FLAGGED_ONLY",
+        "count": 54,
+        "groupLabel": "📅 Lỗi Ngày Tháng"
+      },
+      {
+        "group": "semantic",
+        "severity": "FLAGGED_ONLY",
+        "count": 20,
+        "groupLabel": "🔍 Lỗi Ý Nghĩa Dữ Liệu"
+      },
+      {
+        "group": "entity",
+        "severity": "FLAGGED_ONLY",
+        "count": 11,
+        "groupLabel": "🏷️ Lỗi Tên Sản Phẩm / Mã Hàng"
+      },
+      {
+        "group": "semantic",
+        "severity": "AUTO_FIXED",
+        "count": 8,
+        "groupLabel": "🔍 Lỗi Ý Nghĩa Dữ Liệu"
+      },
+      {
+        "group": "schema",
+        "severity": "FLAGGED_ONLY",
+        "count": 2,
+        "groupLabel": "⚠️ Lỗi Cấu Trúc Dữ Liệu"
+      },
+      {
+        "group": "technical",
+        "severity": "NEEDS_CONFIRMATION",
+        "count": 1,
+        "groupLabel": "🔧 Lỗi Kỹ Thuật"
+      }
+    ],
+    "issuesCount": 645,
+    "hitl": {
+      "pending": 0,
+      "reviewed": 0,
+      "unlinked": 11
+    }
+  },
+  "mappings": [
+    {
+      "fileName": "Danh_Muc_Sach_Master_Chuan_Hoa_inventory.xlsx",
+      "columns": 9,
+      "mapping": {
+        "ma_don": null,
+        "ma_dinh_danh": "ISBN-13",
+        "ten_sp": "Tên sản phẩm",
+        "ngay": null,
+        "trang_thai": null,
+        "gia": null,
+        "gia_goc": null,
+        "gia_chuan": "Giá bìa",
+        "phan_loai": null,
+        "hoan_tra": null,
+        "gia_dong": null,
+        "sourceOrderLineId": null,
+        "shopId": null,
+        "sourceSystem": null,
+        "sourceCodeType": null,
+        "ma_ncc": "Mã NCC chuẩn",
+        "ten_ncc": "Tên NCC / Đơn vị phát hành",
+        "tac_gia": null,
+        "thuong_hieu": "NXB cấp phép",
+        "so_luong": "SL",
+        "kenh": null,
+        "danh_muc": null,
+        "gia_bia": "Giá bìa"
+      }
+    },
+    {
+      "fileName": "Don_Hang_Lazada_final.xlsx",
+      "columns": 34,
+      "mapping": {
+        "ma_don": "orderNumber",
+        "ma_dinh_danh": "sellerSku",
+        "ten_sp": "itemName",
+        "ngay": "createTime",
+        "trang_thai": "status",
+        "gia": null,
+        "gia_goc": null,
+        "gia_chuan": null,
+        "phan_loai": "variation",
+        "hoan_tra": null,
+        "gia_dong": "itemSubtotal",
+        "sourceOrderLineId": "orderItemId",
+        "shopId": null,
+        "sourceSystem": null,
+        "sourceCodeType": null,
+        "ma_ncc": null,
+        "ten_ncc": "Vendor",
+        "tac_gia": null,
+        "thuong_hieu": null,
+        "so_luong": "Qty",
+        "kenh": null,
+        "danh_muc": null,
+        "gia_bia": null
+      }
+    },
+    {
+      "fileName": "Don_Hang_POS_final.xlsx",
+      "columns": 10,
+      "mapping": {
+        "ma_don": "Invoice ID",
+        "ma_dinh_danh": "Item Code",
+        "ten_sp": "Item Name",
+        "ngay": "Sale Date",
+        "trang_thai": "Status",
+        "gia": "Unit Price",
+        "gia_goc": null,
+        "gia_chuan": null,
+        "phan_loai": null,
+        "hoan_tra": null,
+        "gia_dong": null,
+        "sourceOrderLineId": null,
+        "shopId": null,
+        "sourceSystem": null,
+        "sourceCodeType": null,
+        "ma_ncc": null,
+        "ten_ncc": null,
+        "tac_gia": null,
+        "thuong_hieu": null,
+        "so_luong": "Quantity",
+        "kenh": null,
+        "danh_muc": null,
+        "gia_bia": null
+      }
+    },
+    {
+      "fileName": "Don_Hang_Shopee_final.xlsx",
+      "columns": 44,
+      "mapping": {
+        "ma_don": "Mã đơn hàng",
+        "ma_dinh_danh": "SKU sản phẩm",
+        "ten_sp": "Tên Sản phẩm",
+        "ngay": "Thời gian đặt hàng",
+        "trang_thai": "Trạng thái đơn hàng",
+        "gia": "Giá ưu đãi",
+        "gia_goc": "Giá gốc",
+        "gia_chuan": null,
+        "phan_loai": "Tên phân loại hàng",
+        "hoan_tra": "Trạng thái Trả hàng/Hoàn tiền",
+        "gia_dong": null,
+        "sourceOrderLineId": null,
+        "shopId": null,
+        "sourceSystem": null,
+        "sourceCodeType": null,
+        "ma_ncc": null,
+        "ten_ncc": null,
+        "tac_gia": null,
+        "thuong_hieu": "Publisher",
+        "so_luong": "Số lượng",
+        "kenh": null,
+        "danh_muc": "SKU phân loại",
+        "gia_bia": null
+      }
+    },
+    {
+      "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+      "columns": 38,
+      "mapping": {
+        "ma_don": "Order ID",
+        "ma_dinh_danh": "Seller SKU",
+        "ten_sp": "Product Name",
+        "ngay": "Created Time",
+        "trang_thai": "Order Status",
+        "gia": null,
+        "gia_goc": "SKU Unit Original Price",
+        "gia_chuan": null,
+        "phan_loai": "Variation",
+        "hoan_tra": "Cancelation/Return Status",
+        "gia_dong": "SKU Subtotal After Discount",
+        "sourceOrderLineId": null,
+        "shopId": null,
+        "sourceSystem": null,
+        "sourceCodeType": null,
+        "ma_ncc": null,
+        "ten_ncc": null,
+        "tac_gia": null,
+        "thuong_hieu": "Publisher",
+        "so_luong": "Quantity",
+        "kenh": null,
+        "danh_muc": null,
+        "gia_bia": null
+      }
+    }
+  ],
+  "mismatches": [],
+  "diagnosis": {
+    "financialConsistency": [
+      {
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "check": "subtotal_equals_unit_times_qty_less_vouchers",
+        "checkedRows": 33,
+        "failures": [
+          {
+            "sourceRow": 10,
+            "actual": 0,
+            "formulaValue": -4400,
+            "delta": 4400
+          },
+          {
+            "sourceRow": 29,
+            "actual": 0,
+            "formulaValue": -6880,
+            "delta": 6880
+          }
+        ]
+      },
+      {
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "check": "paid_price_equals_unit_price",
+        "checkedRows": 33,
+        "failures": []
+      },
+      {
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "check": "product_total_equals_discounted_unit_times_qty",
+        "checkedRows": 100,
+        "failures": []
+      },
+      {
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "check": "discounted_unit_equals_original_less_subsidies",
+        "checkedRows": 100,
+        "failures": []
+      },
+      {
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "check": "payment_equals_product_less_shop_voucher_and_coins_plus_buyer_shipping",
+        "checkedRows": 100,
+        "failures": [
+          {
+            "sourceRow": 38,
+            "actual": 0,
+            "formulaValue": -960,
+            "delta": 960
+          },
+          {
+            "sourceRow": 57,
+            "actual": 0,
+            "formulaValue": -5000,
+            "delta": 5000
+          },
+          {
+            "sourceRow": 65,
+            "actual": 0,
+            "formulaValue": -5000,
+            "delta": 5000
+          }
+        ]
+      },
+      {
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "check": "subtotal_equals_original_unit_times_qty_less_discounts",
+        "checkedRows": 33,
+        "failures": [
+          {
+            "sourceRow": 28,
+            "actual": 0,
+            "formulaValue": -8900,
+            "delta": 8900
+          },
+          {
+            "sourceRow": 30,
+            "actual": 0,
+            "formulaValue": -12800,
+            "delta": 12800
+          }
+        ]
+      },
+      {
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "check": "order_amount_equals_product_plus_original_shipping_plus_tax",
+        "checkedRows": 33,
+        "failures": []
+      }
+    ],
+    "findings": [
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 2,
+        "primary": "9786041200186",
+        "alternate": "9786045200186"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 6,
+        "primary": "9786047200285",
+        "alternate": "9786045200285"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 10,
+        "primary": "9786047200285",
+        "alternate": "9786045200285"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 11,
+        "primary": "9786041200155",
+        "alternate": "9786045200155"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 12,
+        "primary": "9786042005269",
+        "alternate": "9786043950526"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 13,
+        "primary": "9786042001995",
+        "alternate": "9786043950199"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 14,
+        "primary": "9786047200148",
+        "alternate": "9786045200148"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 15,
+        "primary": "9786041200223",
+        "alternate": "9786045200223"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 22,
+        "primary": "9786041200223",
+        "alternate": "9786045200223"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 23,
+        "primary": "9786041000870",
+        "alternate": "9786045200087"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 26,
+        "primary": "9786041273955",
+        "alternate": "9786045200025"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 28,
+        "primary": "9786042004965",
+        "alternate": "9786043950496"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 31,
+        "primary": "9786042003045",
+        "alternate": "9786043950304"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 32,
+        "primary": "9786049500141",
+        "alternate": "9786043950014"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 33,
+        "primary": "9786047200148",
+        "alternate": "9786045200148"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 2,
+        "primary": "9786042005269",
+        "alternate": "9786043950526"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 3,
+        "primary": "9786042005269",
+        "alternate": "9786043950526"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 6,
+        "primary": "9786041200186",
+        "alternate": "9786045200186"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 8,
+        "primary": "9786041000870",
+        "alternate": "9786045200087"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 10,
+        "primary": "9786042003045",
+        "alternate": "9786043950304"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 11,
+        "primary": "9786049500141",
+        "alternate": "9786043950014"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 13,
+        "primary": "9786041273955",
+        "alternate": "9786045200025"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 16,
+        "primary": "9786042003045",
+        "alternate": "9786043950304"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 17,
+        "primary": "9786042003731",
+        "alternate": "9786043950373"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 19,
+        "primary": "9786042005269",
+        "alternate": "9786043950526"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 20,
+        "primary": "9786042004965",
+        "alternate": "9786043950496"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 21,
+        "primary": "9786042005269",
+        "alternate": "9786043950526"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 23,
+        "primary": "9786047200469",
+        "alternate": "9786045200469"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 24,
+        "primary": "9786041000870",
+        "alternate": "9786045200087"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 26,
+        "primary": "9786041000702",
+        "alternate": "9786045200070"
+      },
+      {
+        "kind": "different_identifier_namespaces",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 30,
+        "primary": "9786041200155",
+        "alternate": "9786045200155"
+      },
+      {
+        "kind": "zero_price",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 2,
+        "disposition": "INCLUDED"
+      },
+      {
+        "kind": "ambiguous_date",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 5,
+        "raw": "07/11/2025 10:48",
+        "assumedDate": "2025-11-07"
+      },
+      {
+        "kind": "zero_price",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 12,
+        "disposition": "INCLUDED"
+      },
+      {
+        "kind": "return_stage_not_specified",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 16,
+        "status": "Trả hàng/Hoàn tiền",
+        "refund": "",
+        "disposition": "UNCONFIRMED_STATUS",
+        "value": 168960
+      },
+      {
+        "kind": "zero_price",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 20,
+        "disposition": "INCLUDED"
+      },
+      {
+        "kind": "zero_price",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 24,
+        "disposition": "INCLUDED"
+      },
+      {
+        "kind": "ambiguous_date",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 29,
+        "raw": "07/06/2025 09:29",
+        "assumedDate": "2025-06-07"
+      },
+      {
+        "kind": "zero_price",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 30,
+        "disposition": "INCLUDED"
+      },
+      {
+        "kind": "invalid_date",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 32,
+        "raw": "2025-07-32 09:07:00",
+        "disposition": "UNCONFIRMED_STATUS",
+        "value": 256960
+      },
+      {
+        "kind": "return_stage_not_specified",
+        "fileName": "Don_Hang_Lazada_final.xlsx",
+        "sourceRow": 32,
+        "status": "Trả hàng/Hoàn tiền",
+        "refund": "",
+        "disposition": "UNCONFIRMED_STATUS",
+        "value": 256960
+      },
+      {
+        "kind": "invalid_date",
+        "fileName": "Don_Hang_POS_final.xlsx",
+        "sourceRow": 6,
+        "raw": "2025-07-32 16:34:00",
+        "disposition": "INCLUDED",
+        "value": 99000
+      },
+      {
+        "kind": "invalid_date",
+        "fileName": "Don_Hang_POS_final.xlsx",
+        "sourceRow": 35,
+        "raw": "2025-13-22 10:24:00",
+        "disposition": "INCLUDED",
+        "value": 48000
+      },
+      {
+        "kind": "invalid_date",
+        "fileName": "Don_Hang_POS_final.xlsx",
+        "sourceRow": 41,
+        "raw": "2025-07-32 20:36:00",
+        "disposition": "INCLUDED",
+        "value": 99000
+      },
+      {
+        "kind": "invalid_date",
+        "fileName": "Don_Hang_POS_final.xlsx",
+        "sourceRow": 43,
+        "raw": "2025-13-04 18:03:00",
+        "disposition": "INCLUDED",
+        "value": 115000
+      },
+      {
+        "kind": "invalid_date",
+        "fileName": "Don_Hang_POS_final.xlsx",
+        "sourceRow": 62,
+        "raw": "2025-07-32 20:14:00",
+        "disposition": "INCLUDED",
+        "value": 90000
+      },
+      {
+        "kind": "invalid_date",
+        "fileName": "Don_Hang_POS_final.xlsx",
+        "sourceRow": 80,
+        "raw": "2025-13-06 13:27:00",
+        "disposition": "INCLUDED",
+        "value": 95000
+      },
+      {
+        "kind": "invalid_date",
+        "fileName": "Don_Hang_POS_final.xlsx",
+        "sourceRow": 82,
+        "raw": "2025-07-32 20:37:00",
+        "disposition": "INCLUDED",
+        "value": 55000
+      },
+      {
+        "kind": "invalid_date",
+        "fileName": "Don_Hang_POS_final.xlsx",
+        "sourceRow": 92,
+        "raw": "2025-07-32 16:44:00",
+        "disposition": "INCLUDED",
+        "value": 48000
+      },
+      {
+        "kind": "zero_price",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 8,
+        "disposition": "INCLUDED"
+      },
+      {
+        "kind": "zero_price",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 10,
+        "disposition": "INCLUDED"
+      },
+      {
+        "kind": "return_stage_not_specified",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 12,
+        "status": "Trả hàng/Hoàn tiền",
+        "refund": "Không trả hàng",
+        "disposition": "UNCONFIRMED_STATUS",
+        "value": 549240
+      },
+      {
+        "kind": "zero_price",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 13,
+        "disposition": "INCLUDED"
+      },
+      {
+        "kind": "ambiguous_date",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 14,
+        "raw": "07/09/2025 20:19",
+        "assumedDate": "2025-09-07"
+      },
+      {
+        "kind": "ambiguous_date",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 26,
+        "raw": "07/04/2025 20:09",
+        "assumedDate": "2025-04-07"
+      },
+      {
+        "kind": "ambiguous_date",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 32,
+        "raw": "07/10/2025 15:15",
+        "assumedDate": "2025-10-07"
+      },
+      {
+        "kind": "ambiguous_date",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 41,
+        "raw": "07/12/2025 19:29",
+        "assumedDate": "2025-12-07"
+      },
+      {
+        "kind": "invalid_date",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 42,
+        "raw": "2025-13-21 18:30:00",
+        "disposition": "INCLUDED",
+        "value": 248400
+      },
+      {
+        "kind": "ambiguous_date",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 53,
+        "raw": "07/01/2025 13:58",
+        "assumedDate": "2025-01-07"
+      },
+      {
+        "kind": "zero_price",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 54,
+        "disposition": "INCLUDED"
+      },
+      {
+        "kind": "zero_price",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 55,
+        "disposition": "CANCELLED"
+      },
+      {
+        "kind": "zero_price",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 57,
+        "disposition": "UNCONFIRMED_STATUS"
+      },
+      {
+        "kind": "zero_price",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 65,
+        "disposition": "INCLUDED"
+      },
+      {
+        "kind": "return_stage_not_specified",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 68,
+        "status": "Trả hàng/Hoàn tiền",
+        "refund": "Không trả hàng",
+        "disposition": "UNCONFIRMED_STATUS",
+        "value": 138000
+      },
+      {
+        "kind": "zero_price",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 71,
+        "disposition": "CANCELLED"
+      },
+      {
+        "kind": "zero_price",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 73,
+        "disposition": "UNCONFIRMED_STATUS"
+      },
+      {
+        "kind": "ambiguous_date",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 77,
+        "raw": "07/04/2025 13:10",
+        "assumedDate": "2025-04-07"
+      },
+      {
+        "kind": "ambiguous_date",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 80,
+        "raw": "07/08/2025 19:52",
+        "assumedDate": "2025-08-07"
+      },
+      {
+        "kind": "ambiguous_date",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 83,
+        "raw": "07/01/2025 11:38",
+        "assumedDate": "2025-01-07"
+      },
+      {
+        "kind": "ambiguous_date",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 86,
+        "raw": "07/01/2025 20:22",
+        "assumedDate": "2025-01-07"
+      },
+      {
+        "kind": "invalid_date",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 87,
+        "raw": "2025-07-32 15:02:00",
+        "disposition": "INCLUDED",
+        "value": 182160
+      },
+      {
+        "kind": "ambiguous_date",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 89,
+        "raw": "07/01/2025 11:13",
+        "assumedDate": "2025-01-07"
+      },
+      {
+        "kind": "return_stage_not_specified",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 96,
+        "status": "Trả hàng/Hoàn tiền",
+        "refund": "Đã hoàn tiền",
+        "disposition": "CANCELLED",
+        "value": 183080
+      },
+      {
+        "kind": "ambiguous_date",
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 98,
+        "raw": "07/05/2025 13:08",
+        "assumedDate": "2025-05-07"
+      },
+      {
+        "kind": "ambiguous_date",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 2,
+        "raw": "07/08/2025 13:51",
+        "assumedDate": "2025-08-07"
+      },
+      {
+        "kind": "zero_price",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 7,
+        "disposition": "INCLUDED"
+      },
+      {
+        "kind": "zero_price",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 12,
+        "disposition": "INCLUDED"
+      },
+      {
+        "kind": "ambiguous_date",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 20,
+        "raw": "07/02/2025 14:25",
+        "assumedDate": "2025-02-07"
+      },
+      {
+        "kind": "return_stage_not_specified",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 28,
+        "status": "Trả hàng/Hoàn tiền",
+        "refund": "",
+        "disposition": "INVALID_VALUE",
+        "value": 0
+      },
+      {
+        "kind": "ambiguous_date",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 29,
+        "raw": "07/08/2025 19:40",
+        "assumedDate": "2025-08-07"
+      },
+      {
+        "kind": "zero_price",
+        "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+        "sourceRow": 32,
+        "disposition": "INCLUDED"
+      }
+    ],
+    "findingCounts": {
+      "different_identifier_namespaces": 31,
+      "zero_price": 17,
+      "ambiguous_date": 16,
+      "return_stage_not_specified": 6,
+      "invalid_date": 11
+    },
+    "duplicateSignatures": [
+      {
+        "fileName": "Don_Hang_Shopee_final.xlsx",
+        "sourceRow": 99,
+        "firstRow": 45,
+        "variant": "Phiên bản tiêu chuẩn",
+        "firstVariant": "Phiên bản tiêu chuẩn",
+        "value": 245640,
+        "rawRowsEqual": false
+      }
+    ],
+    "duplicateCandidateValue": 245640,
+    "unusedCatalogIds": [
+      "9786042002367",
+      "9786045200575"
+    ],
+    "identifiersWithMultipleBindingVariants": [
+      {
+        "id": "9786041200186",
+        "title": "Cà Phê Cùng Tony (Bản thường)",
+        "variants": [
+          "Bìa cứng",
+          "Bìa mềm",
+          "Combo"
+        ]
+      },
+      {
+        "id": "9786043950557",
+        "title": "Liệu Có Sai Lầm Khi Tìm Kiếm Cuộc Gặp Gỡ Định Mệnh Trong Dungeon? - Tập 1 (Bản thường)",
+        "variants": [
+          "Standard",
+          "Bìa cứng",
+          "Bìa mềm",
+          "Combo"
+        ]
+      },
+      {
+        "id": "9786045200421",
+        "title": "Đi Tìm Lẽ Sống (Bản thường)",
+        "variants": [
+          "Bìa cứng",
+          "Bìa mềm",
+          "Variant A"
+        ]
+      },
+      {
+        "id": "9786041200155",
+        "title": "Mắt Biếc (Bản thường)",
+        "variants": [
+          "Bìa cứng",
+          "Bìa mềm",
+          "Combo"
+        ]
+      },
+      {
+        "id": "9786047200148",
+        "title": "Tâm Lý Học Đám Đông (Bản thường)",
+        "variants": [
+          "Bìa cứng",
+          "Variant A",
+          "Bìa mềm"
+        ]
+      },
+      {
+        "id": "9786045200032",
+        "title": "Chuyện Con Mèo Dạy Hải Âu Bay (Bản thường)",
+        "variants": [
+          "Bìa cứng",
+          "Bìa mềm"
+        ]
+      },
+      {
+        "id": "9786045200537",
+        "title": "Tắt Đèn (Bản thường)",
+        "variants": [
+          "Variant A",
+          "Bìa mềm",
+          "Bìa cứng",
+          "Standard"
+        ]
+      },
+      {
+        "id": "9786045200315",
+        "title": "Điểm Đến Của Cuộc Đời (Bản thường)",
+        "variants": [
+          "Bìa cứng",
+          "Bìa mềm",
+          "Phiên bản tiêu chuẩn"
+        ]
+      },
+      {
+        "id": "9786045200353",
+        "title": "Bài Học Diệu Kỳ Từ Cây Táo (Bản thường)",
+        "variants": [
+          "Standard",
+          "Phiên bản tiêu chuẩn",
+          "Bìa mềm",
+          "Bìa cứng"
+        ]
+      },
+      {
+        "id": "9786041273955",
+        "title": "Tôi Thấy Hoa Vàng Trên Cỏ Xanh (Bản thường)",
+        "variants": [
+          "Bìa cứng",
+          "Bìa mềm",
+          "Phiên bản tiêu chuẩn",
+          "Standard"
+        ]
+      },
+      {
+        "id": "9786041200339",
+        "title": "Trên Đường Băng (Bản thường)",
+        "variants": [
+          "Bìa cứng",
+          "Bìa mềm"
+        ]
+      },
+      {
+        "id": "9786043950090",
+        "title": "Overlord - Tập 1: Bất Tử Vương (Bản thường)",
+        "variants": [
+          "Phiên bản tiêu chuẩn",
+          "Bìa mềm",
+          "Bìa cứng",
+          "Combo"
+        ]
+      }
+    ],
+    "invalidDateIncludedValue": 1079560,
+    "unlinkedIncludedValue": 1281700
+  },
+  "alternateRuns": [
+    {
+      "resolutionStrategy": "BIPARTITE",
+      "masterSourceIndex": 0,
+      "masterFile": "Don_Hang_Lazada_final.xlsx",
+      "rows": 266,
+      "matched": 211,
+      "revenue": 26644760,
+      "hitl": {
+        "pending": 0,
+        "reviewed": 0,
+        "unlinked": 55
+      },
+      "invalidProductKey": false,
+      "proposalSamples": []
+    },
+    {
+      "resolutionStrategy": "CLUSTERING",
+      "masterSourceIndex": 0,
+      "masterFile": "Don_Hang_Lazada_final.xlsx",
+      "rows": 266,
+      "matched": 234,
+      "revenue": 26644760,
+      "hitl": {
+        "pending": 5,
+        "reviewed": 0,
+        "unlinked": 27
+      },
+      "invalidProductKey": false,
+      "proposalSamples": [
+        {
+          "source": "Don_Hang_Shopee_final.xlsx",
+          "sourceRow": 57,
+          "order": "250719S4HELHW",
+          "title": "Tôi Thấy Hoa Vàng Trên Cỏ Xanh (Bản thường)",
+          "variant": "Phiên bản tiêu chuẩn",
+          "score": 100,
+          "candidateTitle": "Tôi Thấy Hoa Vàng Trên Cỏ Xanh (Bản thường)"
+        },
+        {
+          "source": "Don_Hang_Shopee_final.xlsx",
+          "sourceRow": 60,
+          "order": "250707FKTUT34",
+          "title": "Điểm Đến Của Cuộc Đời (Bản thường)",
+          "variant": "Phiên bản tiêu chuẩn",
+          "score": 100,
+          "candidateTitle": "Điểm Đến Của Cuộc Đời (Bản thường)"
+        },
+        {
+          "source": "Don_Hang_Shopee_final.xlsx",
+          "sourceRow": 96,
+          "order": "250705RSU3BVP",
+          "title": "Điểm Đến Của Cuộc Đời (Bản thường)",
+          "variant": "Phiên bản tiêu chuẩn",
+          "score": 100,
+          "candidateTitle": "Điểm Đến Của Cuộc Đời (Bản thường)"
+        }
+      ]
+    },
+    {
+      "resolutionStrategy": "MASTER_SOURCE",
+      "masterSourceIndex": 0,
+      "masterFile": "Don_Hang_Lazada_final.xlsx",
+      "rows": 266,
+      "matched": 145,
+      "revenue": 26644760,
+      "hitl": {
+        "pending": 3,
+        "reviewed": 0,
+        "unlinked": 118
+      },
+      "invalidProductKey": false,
+      "proposalSamples": [
+        {
+          "source": "Don_Hang_POS_final.xlsx",
+          "sourceRow": 18,
+          "order": "POS-2025-017",
+          "title": "Re:Zero - Bắt Đầu Lại Ở Thế Giới Khác - Tập 1 (Bản thường)",
+          "variant": null,
+          "score": 100,
+          "candidateTitle": "Re:Zero - Bắt Đầu Lại Ở Thế Giới Khác - Tập 1 (Bản thường)",
+          "candidateVariant": "Bìa cứng"
+        },
+        {
+          "source": "Don_Hang_POS_final.xlsx",
+          "sourceRow": 52,
+          "order": "POS-2025-051",
+          "title": "Tâm Lý Học Đám Đông (Bản thường)",
+          "variant": null,
+          "score": 100,
+          "candidateTitle": "Tâm Lý Học Đám Đông (Bản thường)",
+          "candidateVariant": "Bìa cứng"
+        },
+        {
+          "source": "Don_Hang_Shopee_final.xlsx",
+          "sourceRow": 12,
+          "order": "250718JGAQBHA",
+          "title": "Re:Zero - Bắt Đầu Lại Ở Thế Giới Khác - Tập 1 (Bản thường)",
+          "variant": "Phiên bản tiêu chuẩn",
+          "score": 100,
+          "candidateTitle": "Re:Zero - Bắt Đầu Lại Ở Thế Giới Khác - Tập 1 (Bản thường)",
+          "candidateVariant": "Bìa cứng"
+        }
+      ]
+    },
+    {
+      "resolutionStrategy": "MASTER_SOURCE",
+      "masterSourceIndex": 1,
+      "masterFile": "Don_Hang_POS_final.xlsx",
+      "rows": 266,
+      "matched": 227,
+      "revenue": 26644760,
+      "hitl": {
+        "pending": 0,
+        "reviewed": 0,
+        "unlinked": 39
+      },
+      "invalidProductKey": false,
+      "proposalSamples": []
+    },
+    {
+      "resolutionStrategy": "MASTER_SOURCE",
+      "masterSourceIndex": 2,
+      "masterFile": "Don_Hang_Shopee_final.xlsx",
+      "rows": 266,
+      "matched": 170,
+      "revenue": 26644760,
+      "hitl": {
+        "pending": 71,
+        "reviewed": 0,
+        "unlinked": 25
+      },
+      "invalidProductKey": false,
+      "proposalSamples": [
+        {
+          "source": "Don_Hang_Lazada_final.xlsx",
+          "sourceRow": 4,
+          "order": "400000000000274",
+          "title": "Liệu Có Sai Lầm Khi Tìm Kiếm Cuộc Gặp Gỡ Định Mệnh Trong Dungeon? - Tập 1 (Bản thường)",
+          "variant": "Standard",
+          "score": 100,
+          "candidateTitle": "Liệu Có Sai Lầm Khi Tìm Kiếm Cuộc Gặp Gỡ Định Mệnh Trong Dungeon? - Tập 1 (Bản thường)",
+          "candidateVariant": "Bìa cứng"
+        },
+        {
+          "source": "Don_Hang_Lazada_final.xlsx",
+          "sourceRow": 7,
+          "order": "400000000000685",
+          "title": "Khéo Ăn Nói Sẽ Có Được Thiên Hạ (Bản thường)",
+          "variant": "Standard",
+          "score": 100,
+          "candidateTitle": "Khéo Ăn Nói Sẽ Có Được Thiên Hạ (Bản thường)",
+          "candidateVariant": "Bìa mềm"
+        },
+        {
+          "source": "Don_Hang_Lazada_final.xlsx",
+          "sourceRow": 12,
+          "order": "400000000001370",
+          "title": "Spy x Family - Tập 1 (Bản thường)",
+          "variant": "Variant A",
+          "score": 100,
+          "candidateTitle": "Spy x Family - Tập 1 (Bản thường)",
+          "candidateVariant": "Phiên bản tiêu chuẩn"
+        }
+      ]
+    },
+    {
+      "resolutionStrategy": "MASTER_SOURCE",
+      "masterSourceIndex": 3,
+      "masterFile": "Don_Hang_TikTok_Shop_final.xlsx",
+      "rows": 266,
+      "matched": 114,
+      "revenue": 26644760,
+      "hitl": {
+        "pending": 0,
+        "reviewed": 0,
+        "unlinked": 152
+      },
+      "invalidProductKey": false,
+      "proposalSamples": []
+    }
+  ],
+  "qualityMessages": {
+    "Nguồn SOURCE-# không có cột thuong_hieu": 2,
+    "Đã tách phần giờ khỏi trường ngày": 213,
+    "Mã có trong danh mục nhưng biến thể/Combo không tương thích; giữ nguyên dữ liệu nguồn, không tự tách Combo": 11,
+    "Thiếu: giá bán": 4,
+    "Sai định dạng ngày: \"#-#-# #:#:#\"": 11,
+    "Giá lệch -#% so với giá chuẩn (#.#đ)": 78,
+    "Giá lệch #% so với giá chuẩn (#.#đ)": 89,
+    "Giá bán # ở kênh Lazada (#.#đ) chênh #% so với kênh Shopee (#.#đ)": 3,
+    "Giá bán # ở kênh Lazada (#.#đ) chênh #% so với kênh TikTok Shop (#.#đ)": 2,
+    "Giá bán = # — cần xác nhận: miễn phí hay chưa nhập?": 17,
+    "Số lượng = # — cần xác nhận: miễn phí hay chưa nhập?": 7,
+    "Dòng nguồn có trạng thái Đã hủy và giá trị giao dịch; không cộng vào giá trị bán đủ điều kiện": 14,
+    "Dòng nguồn có trạng thái Trả hàng và giá trị giao dịch; không cộng vào giá trị bán đủ điều kiện": 19,
+    "Đã chuẩn hóa trạng thái: Đã giao → Hoàn thành": 1,
+    "Đã chuẩn hóa trạng thái: hoàn thành → Hoàn thành": 1,
+    "Đã chuẩn hóa trạng thái: Trả hàng/Hoàn tiền → Chờ đối soát trả hàng/hoàn tiền": 1,
+    "Đã chuẩn hóa trạng thái: Cancelled → Đã hủy": 1,
+    "Đã chuẩn hóa trạng thái: Hoan thanh → Hoàn thành": 1,
+    "Đã chuẩn hóa trạng thái: Đang vận chuyển → Đang xử lý": 1,
+    "Đã chuẩn hóa trạng thái: Da giao → Hoàn thành": 1,
+    "Đã chuẩn hóa trạng thái: Đã Giao → Hoàn thành": 1,
+    "Nghi trùng mã đơn \"#YCGVYA\"; có thể là nhiều dòng hợp lệ hoặc file xuất chồng lấn. Chưa tự loại tiền.": 1,
+    "mock_isbn_checksum": 103,
+    "Ngày nguồn dùng MM/DD không mơ hồ, khác quy ước DD/MM mặc định; đã đọc đúng cấu trúc, cần kiểm tra quy ước của nguồn.": 26,
+    "Ngày dạng số có thể là DD/MM hoặc MM/DD; đang hiển thị DD/MM, chưa phân bổ kỳ khi thiếu căn cứ nguồn.": 17,
+    "Đã xét trạng thái trả hàng/hoàn tiền (Đã hoàn tiền); trạng thái giao hàng gốc: Đã giao.": 3,
+    "Đã xét trạng thái trả hàng/hoàn tiền (Đã hoàn tiền); trạng thái giao hàng gốc: Đã hủy.": 1,
+    "Đã xét trạng thái trả hàng/hoàn tiền (Đã hoàn tiền); trạng thái giao hàng gốc: Da giao.": 1,
+    "Đã xét trạng thái trả hàng/hoàn tiền (Đã hoàn tiền); trạng thái giao hàng gốc: Đang vận chuyển.": 2,
+    "Đã xét trạng thái trả hàng/hoàn tiền (Đã hoàn tiền); trạng thái giao hàng gốc: hoàn thành.": 3,
+    "Đã xét trạng thái trả hàng/hoàn tiền (Đã hoàn tiền); trạng thái giao hàng gốc: Hoàn thành.": 9,
+    "Đã xét trạng thái trả hàng/hoàn tiền (Đã hoàn tiền); trạng thái giao hàng gốc: Trả hàng/Hoàn tiền.": 1
+  },
+  "normalizationLabelDiagnostic": {
+    "orderIdChanges": 8,
+    "productIdChanges": 0
+  },
+  "unlinked": [
+    {
+      "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+      "sourceRow": 3,
+      "order": "580220600000000900",
+      "id": "9786042005269",
+      "title": "Spy x Family - Tập 1 (Bản thường)",
+      "qty": 2,
+      "price": 189050,
+      "lineAmount": 378100,
+      "status": "Đã hủy",
+      "rawStatus": "Đã hủy",
+      "refund": "Cancelled",
+      "variant": "Combo",
+      "date": "2025-07-22",
+      "rawDate": "2025-07-22 12:58:00",
+      "ambiguousDate": false,
+      "disposition": "CANCELLED",
+      "eligibleAmount": 0,
+      "catalogId": null,
+      "catalogTitle": "Spy x Family - Tập 1 (Bản thường)",
+      "expectedMatchStatus": "UNRESOLVED",
+      "linkReason": "Combo is not represented in the single-book catalog",
+      "identityNeedsOwnerReview": false
+    },
+    {
+      "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+      "sourceRow": 6,
+      "order": "580220600000003600",
+      "id": "9786041200186",
+      "title": "Cà Phê Cùng Tony (Bản thường)",
+      "qty": 3,
+      "price": 130500,
+      "lineAmount": 391500,
+      "status": "Hoàn thành",
+      "rawStatus": "Hoàn thành",
+      "refund": "",
+      "variant": "Combo",
+      "date": "2025-07-03",
+      "rawDate": 45841.37222222222,
+      "ambiguousDate": false,
+      "disposition": "INCLUDED",
+      "eligibleAmount": 391500,
+      "catalogId": null,
+      "catalogTitle": "Cà Phê Cùng Tony (Bản thường)",
+      "expectedMatchStatus": "UNRESOLVED",
+      "linkReason": "Combo is not represented in the single-book catalog",
+      "identityNeedsOwnerReview": false
+    },
+    {
+      "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+      "sourceRow": 9,
+      "order": "580220600000006400",
+      "id": "9786045200049",
+      "title": "Chiếc Th thuyền Ngoài Xa (Bản thường)",
+      "qty": 2,
+      "price": 75050,
+      "lineAmount": 150100,
+      "status": "Đang xử lý",
+      "rawStatus": "Đang vận chuyển",
+      "refund": "",
+      "variant": "Combo",
+      "date": "2025-07-15",
+      "rawDate": "2025-07-15 19:33:00",
+      "ambiguousDate": false,
+      "disposition": "UNCONFIRMED_STATUS",
+      "eligibleAmount": 0,
+      "catalogId": null,
+      "catalogTitle": "Chiếc Th thuyền Ngoài Xa (Bản thường)",
+      "expectedMatchStatus": "UNRESOLVED",
+      "linkReason": "Combo is not represented in the single-book catalog",
+      "identityNeedsOwnerReview": false
+    },
+    {
+      "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+      "sourceRow": 12,
+      "order": "580220600000009100",
+      "id": "9786043950557",
+      "title": "Liệu Có Sai Lầm Khi Tìm Kiếm Cuộc Gặp Gỡ Định Mệnh Trong Dungeon? - Tập 1 (Bản thường)",
+      "qty": 1,
+      "price": 0,
+      "lineAmount": 0,
+      "status": "Hoàn thành",
+      "rawStatus": "Hoàn thành",
+      "refund": "",
+      "variant": "Combo",
+      "date": "2025-07-10",
+      "rawDate": 45848.43333333333,
+      "ambiguousDate": false,
+      "disposition": "INCLUDED",
+      "eligibleAmount": 0,
+      "catalogId": null,
+      "catalogTitle": "Liệu Có Sai Lầm Khi Tìm Kiếm Cuộc Gặp Gỡ Định Mệnh Trong Dungeon? - Tập 1 (Bản thường)",
+      "expectedMatchStatus": "UNRESOLVED",
+      "linkReason": "Combo is not represented in the single-book catalog",
+      "identityNeedsOwnerReview": false
+    },
+    {
+      "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+      "sourceRow": 15,
+      "order": "580220600000011900",
+      "id": "9786043950090",
+      "title": "Overlord - Tập 1: Bất Tử Vương (Bản thường)",
+      "qty": 1,
+      "price": 80100,
+      "lineAmount": 80100,
+      "status": "Hoàn thành",
+      "rawStatus": "hoàn thành",
+      "refund": "",
+      "variant": "Combo",
+      "date": "2025-07-26",
+      "rawDate": 45864.65138888889,
+      "ambiguousDate": false,
+      "disposition": "INCLUDED",
+      "eligibleAmount": 80100,
+      "catalogId": null,
+      "catalogTitle": "Overlord - Tập 1: Bất Tử Vương (Bản thường)",
+      "expectedMatchStatus": "UNRESOLVED",
+      "linkReason": "Combo is not represented in the single-book catalog",
+      "identityNeedsOwnerReview": false
+    },
+    {
+      "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+      "sourceRow": 18,
+      "order": "580220600000014600",
+      "id": "9786045200209",
+      "title": "Kafka Bên Bờ Biển (Bản thường)",
+      "qty": 1,
+      "price": 80100,
+      "lineAmount": 80100,
+      "status": "Hoàn thành",
+      "rawStatus": "Đã giao",
+      "refund": "",
+      "variant": "Combo",
+      "date": "2025-07-27",
+      "rawDate": 45865.74652777778,
+      "ambiguousDate": false,
+      "disposition": "INCLUDED",
+      "eligibleAmount": 80100,
+      "catalogId": null,
+      "catalogTitle": "Kafka Bên Bờ Biển (Bản thường)",
+      "expectedMatchStatus": "UNRESOLVED",
+      "linkReason": "Combo is not represented in the single-book catalog",
+      "identityNeedsOwnerReview": false
+    },
+    {
+      "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+      "sourceRow": 21,
+      "order": "580220600000017300",
+      "id": "9786042005269",
+      "title": "Spy x Family - Tập 1 (Bản thường)",
+      "qty": 1,
+      "price": 46800,
+      "lineAmount": 46800,
+      "status": "Đang xử lý",
+      "rawStatus": "Đang vận chuyển",
+      "refund": "",
+      "variant": "Combo",
+      "date": "2025-07-16",
+      "rawDate": "2025-07-16 14:50:00",
+      "ambiguousDate": false,
+      "disposition": "UNCONFIRMED_STATUS",
+      "eligibleAmount": 0,
+      "catalogId": null,
+      "catalogTitle": "Spy x Family - Tập 1 (Bản thường)",
+      "expectedMatchStatus": "UNRESOLVED",
+      "linkReason": "Combo is not represented in the single-book catalog",
+      "identityNeedsOwnerReview": false
+    },
+    {
+      "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+      "sourceRow": 24,
+      "order": "580220600000020100",
+      "id": "9786041000870",
+      "title": "Nhà Lãnh Đạo Không Chức Danh (Bản thường)",
+      "qty": 1,
+      "price": 89100,
+      "lineAmount": 89100,
+      "status": "Hoàn thành",
+      "rawStatus": "Đã giao",
+      "refund": "",
+      "variant": "Combo",
+      "date": "2025-07-19",
+      "rawDate": 45857.3625,
+      "ambiguousDate": false,
+      "disposition": "INCLUDED",
+      "eligibleAmount": 89100,
+      "catalogId": null,
+      "catalogTitle": "Nhà Lãnh Đạo Không Chức Danh (Bản thường)",
+      "expectedMatchStatus": "UNRESOLVED",
+      "linkReason": "Combo is not represented in the single-book catalog",
+      "identityNeedsOwnerReview": false
+    },
+    {
+      "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+      "sourceRow": 27,
+      "order": "580220600000022800",
+      "id": "9786045200407",
+      "title": "Nhà Giả Kim (Bản thường)",
+      "qty": 3,
+      "price": 83133.33333333333,
+      "lineAmount": 249400,
+      "status": "Hoàn thành",
+      "rawStatus": "hoàn thành",
+      "refund": "",
+      "variant": "Combo",
+      "date": "2025-07-13",
+      "rawDate": 45851.37222222222,
+      "ambiguousDate": false,
+      "disposition": "INCLUDED",
+      "eligibleAmount": 249400,
+      "catalogId": null,
+      "catalogTitle": "Nhà Giả Kim (Bản thường)",
+      "expectedMatchStatus": "UNRESOLVED",
+      "linkReason": "Combo is not represented in the single-book catalog",
+      "identityNeedsOwnerReview": false
+    },
+    {
+      "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+      "sourceRow": 30,
+      "order": "580220600000025500",
+      "id": "9786041200155",
+      "title": "Mắt Biếc (Bản thường)",
+      "qty": 0,
+      "price": null,
+      "lineAmount": 0,
+      "status": "Hoàn thành",
+      "rawStatus": "Đã giao",
+      "refund": "",
+      "variant": "Combo",
+      "date": "2025-07-24",
+      "rawDate": "2025-07-24 11:41:00",
+      "ambiguousDate": false,
+      "disposition": "INVALID_VALUE",
+      "eligibleAmount": 0,
+      "catalogId": null,
+      "catalogTitle": "Mắt Biếc (Bản thường)",
+      "expectedMatchStatus": "UNRESOLVED",
+      "linkReason": "Combo is not represented in the single-book catalog",
+      "identityNeedsOwnerReview": false
+    },
+    {
+      "fileName": "Don_Hang_TikTok_Shop_final.xlsx",
+      "sourceRow": 33,
+      "order": "580220600000003600",
+      "id": "9786045200407",
+      "title": "Nhà Giả Kim (Bản thường)",
+      "qty": 3,
+      "price": 130500,
+      "lineAmount": 391500,
+      "status": "Hoàn thành",
+      "rawStatus": "Hoàn thành",
+      "refund": "",
+      "variant": "Combo",
+      "date": "2025-07-03",
+      "rawDate": 45841.37222222222,
+      "ambiguousDate": false,
+      "disposition": "INCLUDED",
+      "eligibleAmount": 391500,
+      "catalogId": null,
+      "catalogTitle": "Nhà Giả Kim (Bản thường)",
+      "expectedMatchStatus": "UNRESOLVED",
+      "linkReason": "Combo is not represented in the single-book catalog",
+      "identityNeedsOwnerReview": false
+    }
+  ],
+  "metadataGaps": {
+    "catalogSuppliersRetained": 57,
+    "exportedSuppliersPresent": 255,
+    "catalogPriceCopiedToExport": 255
+  },
+  "labelDiagnostics": {
+    "falseMissingCatalogMessages": 0,
+    "falseRevenueRecordedMessages": 0,
+    "crossChannelPriceRowsOnCombo": 0
+  }
+}

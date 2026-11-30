@@ -19,13 +19,13 @@ export function InventoryTab({ result, catalogFile }) {
     <div>
       <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
         <span>Xuất master và tồn sau bán đề xuất</span>
-        <HelpTip text="Giữ nguyên các cột master gốc, thêm số lượng giảm và tồn sau bán. Chỉ giảm đơn hoàn thành đã liên kết, số lượng hợp lệ, có mã đơn và ngày hợp lệ. Không dùng giá hoặc điều kiện doanh thu để suy đoán xuất kho." />
+        <HelpTip text="Giữ nguyên cột master gốc, thêm cột SL giảm và tồn sau bán. Chỉ trừ các đơn hoàn thành đã liên kết, đủ mã đơn, ngày và số lượng hợp lệ." />
       </h3>
     </div>
     <label className="block text-xs font-semibold text-slate-700">
       <span className="inline-flex items-center gap-1.5">
         <span>Cột tồn đầu kỳ trong master</span>
-        <HelpTip text="Nếu master dùng tên 'SL', hãy chọn cột đó sau khi xác nhận đây là tồn đầu kỳ. Không lấy số lượng từ tệp đơn hàng hoặc cột chi nhánh làm tồn." />
+        <HelpTip text="Chọn đúng cột tồn đầu kỳ trong master (ví dụ cột 'SL'). Không chọn cột số lượng bán hay cột chi nhánh." />
       </span>
       <select aria-label="Cột tồn đầu kỳ trong master" value={stockColumn} onChange={event => { setStockColumn(Number(event.target.value)); setAcknowledged(false); setExportError(''); }} className="block mt-2 w-full sm:max-w-md border border-slate-300 rounded-lg p-2 bg-white">
         <option value={-1}>Chọn cột tồn đầu kỳ</option>
@@ -37,7 +37,7 @@ export function InventoryTab({ result, catalogFile }) {
     <label className="flex items-start gap-2 text-xs text-slate-700"><input type="checkbox" checked={acknowledged} onChange={event => setAcknowledged(event.target.checked)} className="mt-0.5 accent-indigo-600" />
       <span className="inline-flex items-center gap-1.5 flex-wrap">
         <span>Tôi xác nhận đây là tồn đầu kỳ chưa trừ các đơn tải lên, các kênh dùng chung tập tồn này và không dùng tồn sau bán để trừ lại cùng bộ đơn.</span>
-        <HelpTip text="Lưu ý: Đây chưa phải tồn kho thực tế — chưa xử lý nhập hàng, điều chuyển, đơn đang vận chuyển hoặc chứng từ hàng hoàn nhập lại. Các dòng chờ đối soát không tự giảm/cộng tồn. Nếu tồn đề xuất âm, giữ giá trị âm để phát hiện sai lệch, không tự đưa về 0." />
+        <HelpTip text="Chưa tính nhập hàng, điều chuyển, hàng đang giao hay hoàn nhập. Dòng chờ đối soát không tự trừ; tồn âm được giữ nguyên để cảnh báo sai lệch." />
       </span>
     </label>
     {proposal && <>

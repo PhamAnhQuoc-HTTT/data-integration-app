@@ -74,7 +74,7 @@ export function Header({
                 type="button"
                 onClick={onExportCsv}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg transition shadow-2xs cursor-pointer"
-                title="Tải file CSV (UTF-8 BOM)"
+                title="Tải file CSV"
               >
                 <Download size={13} />
                 <span>Xuất CSV</span>

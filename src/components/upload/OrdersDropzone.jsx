@@ -36,8 +36,8 @@ export function OrdersDropzone({
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2 flex-wrap">
             <h3 className="text-sm font-bold text-slate-900 leading-tight flex items-center gap-1.5">
-              <span>Tệp Đơn Hàng Đa Nguồn (Multi-source)</span>
-              <HelpTip text="Dữ liệu bán hàng từ POS quầy, Shopee, TikTok Shop, Lazada... Có thể nạp nhiều tệp cùng kênh. Danh mục và Crosswalk được tải riêng, không tính vào giới hạn này." />
+              <span>Tệp Đơn Hàng Đa Nguồn</span>
+              <HelpTip text="Nạp tệp bán hàng từ POS, Shopee, TikTok, Lazada... Có thể nạp nhiều tệp cùng kênh; danh mục và Crosswalk tải riêng." />
             </h3>
             <span className="text-[11px] font-mono font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
               {files.length}/{maxFiles} tệp

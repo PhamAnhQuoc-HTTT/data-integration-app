@@ -427,7 +427,7 @@ describe('Configuration validation', () => {
 describe('Configuration UI interactions', () => {
   it('shows presets only inside the dialog; Cancel discards the draft, Apply commits it', async () => {
     await render(<App />);
-    expect(document.querySelector('[aria-label="Chọn gói cấu hình nghiệp vụ"]')).toBeNull();
+    expect(document.querySelector('[aria-label="Chọn gói cấu hình"]')).toBeNull();
     await openConfig();
     expect(dialog().querySelectorAll('[aria-pressed]')).toHaveLength(6);
     await choosePreset('strict');

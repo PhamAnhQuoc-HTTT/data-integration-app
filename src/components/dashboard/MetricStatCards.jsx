@@ -54,14 +54,13 @@ export function MetricStatCards({
       <div className="bg-white border border-slate-200/90 rounded-xl px-5 sm:px-6 py-4.5 shadow-2xs hover:border-slate-300 hover:shadow-xs transition-all flex flex-col justify-between min-h-[138px]">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[11.5px] font-bold text-slate-500 uppercase tracking-wider">
-            Tỷ Lệ Định Danh (ER)
+            Tỷ Lệ Định Danh
           </span>
           <div
-            className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${
-              isSingleSourceWithoutCatalog
+            className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${isSingleSourceWithoutCatalog
                 ? "bg-slate-100 text-slate-400"
                 : "bg-emerald-50 text-emerald-600"
-            }`}
+              }`}
           >
             {isSingleSourceWithoutCatalog ? <HelpCircle size={17} /> : <CheckCircle2 size={17} />}
           </div>
@@ -70,18 +69,16 @@ export function MetricStatCards({
         <div className="my-auto py-1">
           <div className="flex flex-wrap items-baseline gap-2">
             <span
-              className={`text-2xl sm:text-[26px] font-bold font-mono tracking-tight ${
-                isSingleSourceWithoutCatalog ? "text-slate-500" : "text-emerald-600"
-              }`}
+              className={`text-2xl sm:text-[26px] font-bold font-mono tracking-tight ${isSingleSourceWithoutCatalog ? "text-slate-500" : "text-emerald-600"
+                }`}
             >
               {liveMatchRate}%
             </span>
             <span
-              className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold uppercase ${
-                isSingleSourceWithoutCatalog
+              className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold uppercase ${isSingleSourceWithoutCatalog
                   ? "bg-slate-100 text-slate-600 border border-slate-200"
                   : "bg-emerald-50 text-emerald-700 border border-emerald-100"
-              }`}
+                }`}
             >
               {isSingleSourceWithoutCatalog ? "Chưa có catalog" : "Liên kết"}
             </span>
@@ -119,9 +116,8 @@ export function MetricStatCards({
             Vấn Đề Chất Lượng
           </span>
           <div
-            className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${
-              issuesCount === 0 ? "bg-emerald-50 text-emerald-600" : "bg-amber-50 text-amber-600"
-            }`}
+            className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${issuesCount === 0 ? "bg-emerald-50 text-emerald-600" : "bg-amber-50 text-amber-600"
+              }`}
           >
             {issuesCount === 0 ? <ShieldCheck size={17} /> : <AlertTriangle size={17} />}
           </div>
@@ -130,9 +126,8 @@ export function MetricStatCards({
         <div className="my-auto py-1">
           <div className="flex flex-wrap items-baseline gap-2">
             <span
-              className={`text-2xl sm:text-[26px] font-bold font-mono tracking-tight ${
-                issuesCount === 0 ? "text-emerald-600" : "text-amber-600"
-              }`}
+              className={`text-2xl sm:text-[26px] font-bold font-mono tracking-tight ${issuesCount === 0 ? "text-emerald-600" : "text-amber-600"
+                }`}
             >
               {issuesCount}
             </span>

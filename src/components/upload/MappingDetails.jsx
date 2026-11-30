@@ -24,7 +24,7 @@ export function MappingDetails({ fileState, catalog = false }) {
         <tbody>{fields.map(([field, index]) => <tr key={field} className="border-t border-slate-100"><td className="p-2 font-medium">{FIELD_LABELS[field] || field}</td><td className="p-2 break-words">{headers[index]} <span className="text-slate-400">(cột {index + 1})</span></td></tr>)}</tbody>
       </table>
     </div>
-    {missing.length > 0 && <p className="mt-2 text-amber-800 inline-flex items-center gap-1">Chưa ánh xạ: {missing.map(field => FIELD_LABELS[field] || field).join(', ')} <HelpTip text="Cần kiểm tra nguồn; hệ thống không tự bổ sung giá trị thiếu." /></p>}
-    {mapping.branchColumns?.length > 0 && <p className="mt-2 text-amber-800 inline-flex items-center gap-1">Cột chi nhánh: {mapping.branchColumns.map(branch => headers[branch.colIndex ?? branch.index] || branch.branchName).join(', ')} <HelpTip text="Chưa coi là doanh số hoặc tồn kho." /></p>}
+    {missing.length > 0 && <p className="mt-2 text-amber-800 inline-flex items-center gap-1">Chưa ánh xạ: {missing.map(field => FIELD_LABELS[field] || field).join(', ')} <HelpTip text="Cần kiểm tra tệp nguồn; hệ thống không tự điền giá trị thiếu." /></p>}
+    {mapping.branchColumns?.length > 0 && <p className="mt-2 text-amber-800 inline-flex items-center gap-1">Cột chi nhánh: {mapping.branchColumns.map(branch => headers[branch.colIndex ?? branch.index] || branch.branchName).join(', ')} <HelpTip text="Chưa tính vào doanh số hay tồn kho." /></p>}
   </details>;
 }

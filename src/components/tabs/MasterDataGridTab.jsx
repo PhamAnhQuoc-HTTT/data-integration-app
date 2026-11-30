@@ -90,7 +90,7 @@ export function MasterDataGridTab({
             onClick={onExportCsv}
             aria-label="Xuất dữ liệu CSV"
             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 transition shadow-2xs whitespace-nowrap cursor-pointer"
-            title="Xuất file CSV (UTF-8 BOM)"
+            title="Xuất file CSV"
           >
             <Download size={13} />
             <span className="hidden sm:inline">CSV</span>
@@ -119,7 +119,7 @@ export function MasterDataGridTab({
               <th className="px-3.5 py-2.5 whitespace-nowrap">Mã Đơn</th>
               <th className="px-3.5 py-2.5 whitespace-nowrap">Ngày</th>
               <th className="px-3.5 py-2.5 whitespace-nowrap">Tên Sản Phẩm (Chuẩn Hóa)</th>
-              <th className="px-3.5 py-2.5 whitespace-nowrap">Mã Định Danh (SKU)</th>
+              <th className="px-3.5 py-2.5 whitespace-nowrap">Mã Định Danh</th>
               <th className="px-3.5 py-2.5 whitespace-nowrap">Kênh Bán</th>
               <th className="px-3.5 py-2.5 whitespace-nowrap">Trạng Thái</th>
               <th className="px-3.5 py-2.5 whitespace-nowrap text-right">SL</th>

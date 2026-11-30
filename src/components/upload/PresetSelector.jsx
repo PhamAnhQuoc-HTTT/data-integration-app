@@ -7,12 +7,12 @@ export const PRESETS = {
   balanced: {
     id: "balanced",
     icon: Target,
-    name: "Tiêu Chuẩn (Khuyên dùng)",
-    badge: "Cân bằng",
+    name: "Tiêu Chuẩn",
+    badge: "Khuyên dùng",
     color: "indigo",
-    shortDesc: "Cân bằng giữa độ chính xác và tính tự động cho bán lẻ đa kênh hàng ngày.",
-    detail: "Duyệt ứng viên từ 70%; tự động ghép theo tên từ 90% nếu không xung đột và không có ứng viên cạnh tranh gần điểm. Cảnh báo lệch giá trên 30%.",
-    suitableFor: "Doanh nghiệp bán lẻ đa kênh thông thường.",
+    shortDesc: "Tự ghép hợp lý, cân bằng tốc độ và độ chính xác.",
+    detail:
+      "Phù hợp bán hàng hằng ngày: tự ghép khi giống ≥90%, gợi ý duyệt từ 70%, báo lệch giá >30%.",
     config: {
       fuzzyConfirmThreshold: 70,
       fuzzyHighThreshold: 90,
@@ -24,12 +24,12 @@ export const PRESETS = {
   strict: {
     id: "strict",
     icon: Shield,
-    name: "Nghiêm Ngặt (Kiểm toán / Tài chính)",
-    badge: "Ngưỡng chặt hơn",
+    name: "Nghiêm Ngặt",
+    badge: "Chặt chẽ",
     color: "emerald",
-    shortDesc: "Tăng ngưỡng tự động ghép và cảnh báo lệch giá sớm hơn để hỗ trợ đối soát.",
-    detail: "Duyệt ứng viên từ 85%; tự động ghép theo tên từ 95% khi đủ điều kiện. Cảnh báo lệch giá trên 15%; không bảo đảm độ chính xác nếu chưa đối chiếu Ground Truth.",
-    suitableFor: "Đối soát kế toán, quyết toán tài chính, chốt công nợ.",
+    shortDesc: "Kiểm tra kỹ hơn, hạn chế tối đa ghép nhầm.",
+    detail:
+      "Phù hợp đối soát kế toán: tự ghép khi giống ≥95%, gợi ý duyệt từ 85%, báo lệch giá >15%.",
     config: {
       fuzzyConfirmThreshold: 85,
       fuzzyHighThreshold: 95,
@@ -41,12 +41,12 @@ export const PRESETS = {
   relaxed: {
     id: "relaxed",
     icon: Zap,
-    name: "Tự Động Hóa Cao (TMĐT)",
-    badge: "Nhanh & Tự động",
+    name: "Tự Động Cao",
+    badge: "Nhanh",
     color: "amber",
-    shortDesc: "Dùng ngưỡng tự động ghép thấp hơn; vẫn kiểm tra các liên kết chưa chắc chắn.",
-    detail: "Duyệt ứng viên từ 55%; tự động ghép theo tên từ 80% khi đủ điều kiện. Cảnh báo lệch giá trên 50%. Vẫn kiểm tra xung đột ấn bản và combo.",
-    suitableFor: "Báo cáo nhanh xu hướng thị trường, xử lý khối lượng lớn đơn hàng online.",
+    shortDesc: "Tự ghép nhiều hơn để xử lý nhanh số lượng lớn.",
+    detail:
+      "Phù hợp xử lý nhanh đơn trực tuyến: tự ghép khi giống ≥80%, gợi ý duyệt từ 55%, báo lệch giá >50%.",
     config: {
       fuzzyConfirmThreshold: 55,
       fuzzyHighThreshold: 80,
@@ -59,7 +59,7 @@ export const PRESETS = {
 
 export function PresetSelector({ activePresetId, onSelectPreset }) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-3" role="group" aria-label="Chọn gói cấu hình nghiệp vụ">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-3" role="group" aria-label="Chọn gói cấu hình">
       {Object.entries(PRESETS).map(([key, p]) => {
         const isSelected = activePresetId === key;
         const Icon = p.icon;
@@ -71,14 +71,14 @@ export function PresetSelector({ activePresetId, onSelectPreset }) {
             aria-pressed={isSelected}
             aria-label={p.name}
             onClick={() => onSelectPreset(key)}
-            className={`p-4 rounded-xl border-2 cursor-pointer transition-all flex flex-col justify-between ${
+            className={`p-3.5 rounded-xl border-2 cursor-pointer transition-all flex flex-col justify-between text-left ${
               isSelected
-                ? "border-indigo-600 bg-indigo-50/40 shadow-xs ring-1 ring-indigo-500/20"
-                : "border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50/50"
+                ? "border-indigo-600 bg-indigo-50/50 shadow-xs ring-1 ring-indigo-500/20"
+                : "border-slate-200 hover:border-indigo-300 bg-white hover:bg-slate-50/70"
             }`}
           >
-            <span className="block text-left">
-              <span className="flex items-center justify-between gap-2 mb-2.5">
+            <span className="block w-full">
+              <span className="flex items-center justify-between gap-2 mb-2">
                 <span
                   className={`w-8 h-8 shrink-0 rounded-lg flex items-center justify-center ${
                     isSelected
@@ -89,7 +89,7 @@ export function PresetSelector({ activePresetId, onSelectPreset }) {
                   <Icon size={17} />
                 </span>
                 <span
-                  className={`text-[11px] px-2 py-0.5 rounded font-semibold tracking-wide ${
+                  className={`text-[11px] px-2 py-0.5 rounded-full font-semibold ${
                     isSelected
                       ? "bg-indigo-100 text-indigo-800"
                       : "bg-slate-100 text-slate-600"
@@ -98,19 +98,25 @@ export function PresetSelector({ activePresetId, onSelectPreset }) {
                   {p.badge}
                 </span>
               </span>
-              <span className="font-bold text-xs text-slate-900 mb-1 flex items-center gap-1.5">
+              <span className="font-bold text-sm text-slate-900 flex items-center gap-1.5">
                 <span>{p.name}</span>
-                <HelpTip asSpan text={`${p.shortDesc} ${p.detail} Phù hợp: ${p.suitableFor}`} />
+                <HelpTip asSpan text={p.detail} />
               </span>
-              <span className="block text-[10.5px] text-slate-600 mt-2">Duyệt từ {p.config.fuzzyConfirmThreshold}% · Tự động từ {p.config.fuzzyHighThreshold}% · Lệch giá &gt; {p.config.priceDeviationThreshold}%</span>
+              <span className="block text-xs text-slate-600 mt-1 leading-snug">
+                {p.shortDesc}
+              </span>
             </span>
 
-            {isSelected && (
-              <span className="mt-3 pt-2 border-t border-indigo-100 flex items-center gap-1.5 text-indigo-700 text-xs font-semibold">
-                <CheckCircle2 size={13} />
-                <span>Đang chọn</span>
-              </span>
-            )}
+            <span
+              className={`mt-3 pt-2 border-t flex items-center gap-1.5 text-xs font-semibold ${
+                isSelected
+                  ? "border-indigo-100 text-indigo-700"
+                  : "border-slate-100 text-slate-400"
+              }`}
+            >
+              <CheckCircle2 size={13} />
+              <span>{isSelected ? "Đang chọn" : "Chọn gói này"}</span>
+            </span>
           </button>
         );
       })}

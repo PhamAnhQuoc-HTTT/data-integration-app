@@ -1,7 +1,7 @@
 export const STRATEGY_LABELS = {
-  BIPARTITE: 'Ghép cặp tham lam giữa các nguồn',
-  CLUSTERING: 'Gom cụm theo sản phẩm đại diện',
-  MASTER_SOURCE: 'Chọn một tệp đơn hàng làm nguồn chuẩn',
+  BIPARTITE: 'Ghép cặp tự động giữa các tệp',
+  CLUSTERING: 'Gom nhóm sản phẩm giống nhau',
+  MASTER_SOURCE: 'Chọn một tệp đơn hàng làm chuẩn',
 };
 
 export function createConfigDraft({ activePresetId, config, selectedStrategy, masterSourceIndex }) {

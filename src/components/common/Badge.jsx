@@ -30,14 +30,14 @@ export function SeverityBadge({ severity, className = "" }) {
       return (
         <span className={`${baseClass} bg-emerald-50 text-emerald-800 border-emerald-300`}>
           <Check size={12} className="shrink-0 text-emerald-600" />
-          <span>Đã duyệt khớp (HITL)</span>
+          <span>Đã duyệt khớp</span>
         </span>
       );
     case "REJECTED_USER":
       return (
         <span className={`${baseClass} bg-slate-100 text-slate-700 border-slate-300`}>
           <X size={12} className="shrink-0 text-slate-500" />
-          <span>Từ chối ghép (HITL)</span>
+          <span>Từ chối ghép</span>
         </span>
       );
     case "UNRESOLVED":

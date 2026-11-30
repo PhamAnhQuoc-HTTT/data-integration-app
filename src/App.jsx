@@ -411,8 +411,8 @@ export default function App() {
                     finally { setPendingUploads(count => count - 1); }
                   }} />
                 </label>
-                <HelpTip text="Dùng với danh mục hoặc nguồn chuẩn. Cột internal_code và standard_code; thêm source (tên tệp đơn hàng) nếu mã nội bộ khác nhau giữa các nguồn. Trong mỗi nguồn, một mã chỉ được trỏ đến một mã chuẩn đã có trong danh mục." />
-                <HelpTip text="Lưu ý về dữ liệu và cách tính: Giá bìa không thay thế giá bán. Giá trị báo cáo chưa trừ phí sàn và phí vận chuyển. Bảng ngang theo chi nhánh được giữ để đối soát, không tính doanh thu khi chưa xác định nghiệp vụ. Shopee dùng giá ưu đãi theo đơn vị; Lazada/TikTok dùng tổng tiền sản phẩm sau giảm giá khi có cột này. Trạng thái hoàn tiền được xét cùng trạng thái giao hàng." />
+                <HelpTip text="Dùng cột internal_code và standard_code (thêm source nếu mỗi nguồn có mã riêng). Mỗi mã nguồn chỉ trỏ tới 1 mã chuẩn có trong danh mục." />
+                <HelpTip text="Giá bìa không thay giá bán; doanh thu chưa trừ phí sàn/vận chuyển. Shopee tính theo đơn giá ưu đãi; Lazada/TikTok tính theo tổng tiền sau giảm nếu có. Bảng theo chi nhánh chỉ giữ để đối soát." />
               </div>
               {crosswalkFileName && <p className="break-words text-indigo-700">Đã nạp: {crosswalkFileName} · {crosswalk.length} ánh xạ. <button type="button" disabled={pendingUploads > 0} onClick={() => { setCrosswalk([]); setCrosswalkFileName(''); }} className="text-rose-700 underline disabled:opacity-50 disabled:cursor-not-allowed">Xóa Crosswalk</button></p>}
               {configurationError && <div role="alert" className="text-amber-800 bg-amber-50 rounded-lg p-3">

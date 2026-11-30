@@ -20,12 +20,12 @@ export function AdvancedConfigModal({
   const selectPreset = key => setDraft(previous => ({ ...previous, activePresetId: key, config: { ...PRESETS[key].config } }));
   const changeParam = (field, value) => setDraft(previous => ({ ...previous, activePresetId: 'custom', config: { ...previous.config, [field]: value } }));
   const parameters = [
-    { field: 'fuzzyConfirmThreshold', label: 'Ngưỡng đưa vào duyệt thủ công', min: 40, max: 90,
-      help: 'Ứng viên đạt ngưỡng này nhưng chưa đủ điều kiện tự động ghép sẽ cần người dùng duyệt.' },
-    { field: 'fuzzyHighThreshold', label: 'Ngưỡng tự động ghép theo tên', min: 75, max: 99,
-      help: 'Chỉ tự động ghép khi đạt ngưỡng, không xung đột ấn bản/biến thể và ứng viên thứ hai kém hơn trên 5 điểm. Điểm tương đồng không phải độ chính xác.' },
-    { field: 'priceDeviationThreshold', label: 'Ngưỡng cảnh báo lệch giá', min: 10, max: 60,
-      help: 'So sánh với giá tham chiếu từ danh mục hoặc nguồn đối chiếu; đây là cảnh báo cần kiểm tra, không tự sửa giá bán.' },
+    { field: 'fuzzyConfirmThreshold', label: 'Mức giống nhau để gợi ý kiểm tra', min: 40, max: 90,
+      help: 'Tên giống từ mức này sẽ đưa vào danh sách chờ bạn xác nhận.' },
+    { field: 'fuzzyHighThreshold', label: 'Mức giống nhau để tự động ghép', min: 75, max: 99,
+      help: 'Tự động ghép khi tên giống đạt mức này và không có ứng viên khác cạnh tranh.' },
+    { field: 'priceDeviationThreshold', label: 'Mức lệch giá cần báo', min: 10, max: 60,
+      help: 'Cảnh báo khi giá bán lệch quá mức này so với giá tham chiếu (không tự sửa giá).' },
   ];
 
   const modal = (
@@ -37,8 +37,8 @@ export function AdvancedConfigModal({
             <SlidersHorizontal size={20} className="text-indigo-600 shrink-0 mt-0.5" />
             <div>
               <h2 id="config-title" className="text-base font-bold text-slate-900 flex items-center gap-1.5">
-                <span>Cấu hình tích hợp & kiểm toán</span>
-                <HelpTip id="config-description" text="Chọn gói cấu hình hoặc tùy chỉnh. Thay đổi chỉ được lưu khi nhấn Áp dụng." />
+                <span>Gói cấu hình</span>
+                <HelpTip id="config-description" text="Chọn gói hoặc tự chỉnh thông số, rồi nhấn Áp dụng để lưu." />
               </h2>
             </div>
           </div>
@@ -47,14 +47,14 @@ export function AdvancedConfigModal({
 
         <div className="p-4 sm:p-6 space-y-5 overflow-y-auto min-h-0">
           <section aria-labelledby="preset-title">
-            <h3 id="preset-title" className="text-xs font-bold text-slate-700 mb-2">Gói cấu hình nghiệp vụ</h3>
+            <h3 id="preset-title" className="text-xs font-bold text-slate-700 mb-2">Chọn gói phù hợp</h3>
             <PresetSelector activePresetId={draft.activePresetId} onSelectPreset={selectPreset} />
-            {draft.activePresetId === 'custom' && <p className="text-xs text-indigo-700 mt-2">Đang chọn: Tùy chỉnh tham số riêng.</p>}
+            {draft.activePresetId === 'custom' && <p className="text-xs text-indigo-700 mt-2">Đang dùng: Tùy chỉnh riêng.</p>}
           </section>
 
           <details className="group border border-slate-200 rounded-xl">
             <summary className="p-3.5 cursor-pointer text-xs font-bold text-slate-800 flex items-center gap-2 rounded-xl bg-slate-50">
-              <Cpu size={15} className="text-indigo-600 shrink-0" />Tùy chỉnh tham số kỹ thuật<ChevronDown size={15} className="ml-auto shrink-0 transition-transform group-open:rotate-180" />
+              <Cpu size={15} className="text-indigo-600 shrink-0" />Tùy chỉnh chi tiết<ChevronDown size={15} className="ml-auto shrink-0 transition-transform group-open:rotate-180" />
             </summary>
             <div className="p-4 space-y-4 border-t border-slate-200">
               {parameters.map(parameter => (
@@ -75,11 +75,11 @@ export function AdvancedConfigModal({
 
           <section aria-labelledby="strategy-title" className="space-y-2">
             <h3 id="strategy-title" className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-              <span>Chiến lược khi không có danh mục chuẩn</span>
+              <span>Cách ghép khi chưa có danh mục gốc</span>
               <HelpTip
                 text={hasCatalog
-                  ? "Đã nạp danh mục: sử dụng đối chiếu 3 tầng Mã → Crosswalk → Tên. Các lựa chọn bên dưới chỉ có hiệu lực khi bỏ danh mục."
-                  : "Chọn cách đối chiếu giữa các tệp đơn hàng. Gói nghiệp vụ chỉ điều chỉnh ngưỡng, không tự đổi chiến lược."}
+                  ? "Đã có danh mục gốc. Các lựa chọn bên dưới chỉ có hiệu lực khi bỏ danh mục."
+                  : "Chọn cách ghép sản phẩm giữa các tệp đơn hàng khi chưa có danh mục."}
               />
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2" role="group" aria-labelledby="strategy-title">
@@ -104,7 +104,7 @@ export function AdvancedConfigModal({
             <p>Áp dụng sẽ chạy lại dữ liệu. Đóng hoặc Hủy giữ nguyên kết quả hiện tại.</p>
             {needsResetAcknowledgement && <label className="flex items-start gap-2 mt-2 cursor-pointer">
               <input type="checkbox" checked={acknowledgedReset} onChange={event => setAcknowledgedReset(event.target.checked)} className="mt-0.5 accent-indigo-600" />
-              <span>Tôi đồng ý xóa {manualDecisionCount} quyết định HITL của lần chạy hiện tại để duyệt lại.</span>
+              <span>Tôi đồng ý xóa {manualDecisionCount} quyết định đã duyệt của lần chạy hiện tại để duyệt lại.</span>
             </label>}
           </div>}
         </div>

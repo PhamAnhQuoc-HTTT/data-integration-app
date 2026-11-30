@@ -23,7 +23,7 @@ export function ScientificReportTab({ result }) {
             <div>
               <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
                 <span>Chuẩn Hóa Đa Nguồn & Khắc Phục Xung Đột Định Dạng</span>
-                <HelpTip text="Xử lý tính không đồng nhất về cấu trúc, định dạng và mã hóa dữ liệu đa kênh. Quy chuẩn học thuật — 7 nhóm chuẩn hóa: (1) Mã SKU/Barcode, (2) Unicode NFC & khoảng trắng, (3) Tiền tệ/số học, (4) ISO 8601 Date (gồm Excel serial), (5) Kênh & trạng thái, (6) Unpivot đa chi nhánh, (7) UTF-8 & phát hiện lỗi encoding. Lưu ý: Số liệu dưới đây là thống kê thao tác, không phải độ chính xác so với Ground Truth; ngày slash mặc định DD/MM." />
+                <HelpTip text="Chuẩn hóa 7 nhóm: Mã SKU, chữ Unicode, tiền/số, ngày ISO 8601 (mặc định DD/MM), kênh/trạng thái, tách cột chi nhánh và lỗi UTF-8. Đây là số lượt xử lý, không phải độ chính xác Ground Truth." />
               </h3>
             </div>
           </div>
@@ -54,7 +54,7 @@ export function ScientificReportTab({ result }) {
 
           <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-center">
             <span className="text-[11px] text-slate-500 uppercase font-semibold block mb-0.5">
-              Thời Gian (ISO Date)
+              Thời Gian
             </span>
             <span className="text-xl font-bold font-mono text-indigo-700">
               {norm.dateCount || 0}
@@ -88,7 +88,7 @@ export function ScientificReportTab({ result }) {
             <div>
               <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
                 <span>Thống kê liên kết thực thể</span>
-                <HelpTip text={`${res ? "Đối chiếu 3 tầng so với chỉ ghép mã chính xác, trước duyệt HITL. " : ""}Tỷ lệ liên kết tự động trước duyệt; không tính ứng viên đang chờ. Precision, recall và F1 cần tập dữ liệu có Ground Truth. Kết quả duyệt tay được phản ánh ở KPI và bảng dữ liệu. Liên kết tới bản ghi danh mục không tự chứng minh đúng mọi ấn bản/kiểu bìa. Giữ biến thể nguồn; Combo chưa rõ thành phần không tự tách hoặc ghép thành sách lẻ.`} />
+                <HelpTip text={`${res ? "So sánh đối chiếu 3 tầng với ghép mã chính xác (trước duyệt HITL). " : ""}Chưa tính dòng chờ duyệt; Precision/Recall/F1 cần tập Ground Truth. Combo chưa rõ thành phần không tự tách.`} />
               </h3>
             </div>
           </div>
@@ -118,14 +118,14 @@ export function ScientificReportTab({ result }) {
               {res ? `${res.multiTierMatchRate}%` : `${links.automaticRate}%`}
             </div>
             <span className="text-[11px] text-indigo-600 mt-1 block font-medium">
-              {res ? "Tầng 1 (Mã) + Tầng 2 (Crosswalk) + Tầng 3 (Fuzzy)" : (result.strategyLabel || "Tự động phân giải thực thể")}
+              {res ? "Tầng 1 (Mã) + Tầng 2 + Tầng 3" : (result.strategyLabel || "Tự động phân giải thực thể")}
             </span>
           </div>
 
           {/* Card 3: Improvement Delta */}
           <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 text-center">
             <span className="text-[11px] uppercase font-bold text-emerald-800 block mb-1">
-              Mức Độ Cải Thiện (Delta)
+              Mức Độ Cải Thiện
             </span>
             <div className="text-3xl font-black font-mono text-emerald-600 mt-2">
               {res ? `${res.improvementRate} điểm %` : "Chưa có baseline"}
@@ -148,23 +148,23 @@ export function ScientificReportTab({ result }) {
             </div>
             <div className="flex flex-col sm:flex-row sm:items-start gap-2">
               <span className="shrink-0 w-fit px-2 py-0.5 rounded font-mono font-bold text-[10.5px] bg-indigo-100 text-indigo-800">
-                Tầng 1 (Exact ID):
+                Tầng 1:
               </span>
               <span><strong>{res.breakdown.tier1_exact}</strong> dòng khớp chính xác theo mã SKU/Barcode và điều kiện biến thể.</span>
             </div>
             <div className="flex flex-col sm:flex-row sm:items-start gap-2">
               <span className="shrink-0 w-fit px-2 py-0.5 rounded font-mono font-bold text-[10.5px] bg-blue-100 text-blue-800">
-                Tầng 2 (Crosswalk):
+                Tầng 2:
               </span>
               <span><strong>{res.breakdown.tier2_crosswalk}</strong> dòng khớp qua bảng tra cứu mã tương đương nội bộ.</span>
             </div>
             <div className="flex flex-col sm:flex-row sm:items-start gap-2">
               <span className="shrink-0 w-fit px-2 py-0.5 rounded font-mono font-bold text-[10.5px] bg-teal-100 text-teal-800">
-                Tầng 3 (Fuzzy Token):
+                Tầng 3:
               </span>
               <span>
                 <strong>{res.breakdown.tier3_fuzzy_high}</strong> tự động ghép theo ngưỡng +{" "}
-                <strong>{res.breakdown.tier3_fuzzy_confirm}</strong> chuyển phân hệ xác nhận có giám sát (HITL).
+                <strong>{res.breakdown.tier3_fuzzy_confirm}</strong> chuyển phân hệ xác nhận có giám sát.
               </span>
             </div>
           </div>
@@ -180,8 +180,8 @@ export function ScientificReportTab({ result }) {
             </div>
             <div>
               <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                <span>Kiểm Toán Quản Trị & Đảm Bảo Doanh Thu Thực (Revenue Assurance)</span>
-                <HelpTip text="Đánh giá tác động của kiểm soát chất lượng dữ liệu đối với độ tin cậy của báo cáo doanh thu. Các con số này chưa chứng minh mức giảm sai lệch so với Ground Truth." />
+                <span>Kiểm Toán Quản Trị & Đảm Bảo Doanh Thu Thực</span>
+                <HelpTip text="Thống kê tác động kiểm soát chất lượng lên doanh thu báo cáo; chưa chứng minh mức giảm sai lệch so với Ground Truth." />
               </h3>
             </div>
           </div>
@@ -248,7 +248,7 @@ export function ScientificReportTab({ result }) {
           <span>
             Chờ xác định: <strong>{formatVND(gov.unconfirmedRevenue || 0)}</strong> · Nghi trùng: <strong>{formatVND(gov.duplicateRevenueDiscrepancy || 0)}</strong> · Lặp khóa: <strong>{formatVND(gov.duplicateReviewRevenue || 0)}</strong> · Loại khỏi báo cáo: <strong>{gov.excludedRowsCount || 0} dòng</strong>
           </span>
-          <HelpTip text="Giá trị nghi trùng chưa tự trừ; giá trị lặp khóa dòng đơn cùng hệ thống/shop được giữ chờ đối soát. Các con số này chưa chứng minh mức giảm sai lệch so với Ground Truth." />
+          <HelpTip text="Giá trị nghi trùng chưa tự trừ; dòng lặp khóa cùng kênh được giữ chờ đối soát. Chưa chứng minh sai lệch so với Ground Truth." />
         </p>
       </div>
     </div>

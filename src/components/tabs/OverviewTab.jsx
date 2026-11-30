@@ -84,7 +84,7 @@ export function OverviewTab({ revenueByChannel = [], topProducts = [] }) {
             </div>
             <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
               <span>Sản phẩm bán nhiều — giao dịch đủ điều kiện</span>
-              <HelpTip text="Nhóm theo thực thể đã liên kết; dòng chưa liên kết giữ riêng theo nguồn, không mặc định đã quy chuẩn. Tên đầy đủ hiển thị khi xem chi tiết biểu đồ." />
+              <HelpTip text="Gom theo sản phẩm đã liên kết; dòng chưa liên kết giữ riêng theo nguồn. Rê chuột vào cột để xem tên đầy đủ." />
             </h3>
           </div>
           <span className="text-[11px] font-mono text-slate-400">Số lượng bán</span>
