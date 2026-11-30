@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "paper-blind-review-v1",
+  "protocol": "paper-protocol-v1-DRAFT-2026-10-28",
+  "queryCount": 266,
+  "catalogCount": 57,
+  "approvedLabels": 0,
+  "sourceHashes": [
+    {
+      "file": "sample-data\\Don_Hang_POS.xlsx",
+      "sha256": "0ad6e7739af0697a415f53271e26d249c3ea125d4cef8c71d22e015e9c4f3288"
+    },
+    {
+      "file": "sample-data\\Don_Hang_Shopee.xlsx",
+      "sha256": "2b20ea3065d995059ecb566c434127e674a55bcf32d7fd4bb791bf7a08f18fec"
+    },
+    {
+      "file": "sample-data\\Don_Hang_Lazada.xlsx",
+      "sha256": "619350a798e7e27fbd1b98c62e25bc20b2d4a706169b02073422787bfc42872c"
+    },
+    {
+      "file": "sample-data\\Don_Hang_TikTok_Shop.xlsx",
+      "sha256": "62d67b3dfedeaa2f57116c0e16d2411157810f0f5bb9cf2d235f462d9c9551cb"
+    },
+    {
+      "file": "sample-data\\Danh_Muc_Sach_Master.xlsx",
+      "sha256": "3a88336cd353a29573950e2bb37401072615c0c39385c908765ccb3b42f72d86"
+    }
+  ],
+  "note": "Both packets intentionally omit scenario annotations, predictions and expected links. Human identities/evidence/adjudication remain required."
+}

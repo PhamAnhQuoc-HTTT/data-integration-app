@@ -13,7 +13,7 @@ import {
 import { detectFields } from "./logic/fieldMapping";
 import { runPipeline, applyManualDecisions } from "./logic/pipeline";
 import { parseCrosswalk } from './logic/crosswalk';
-import { reconciliationCounts } from './logic/reconciliation';
+import { buildHitlSessionAudit, reconciliationCounts } from './logic/reconciliation';
 import { getExportData, csvCell } from "./logic/exportData";
 import { getReportTables } from './logic/reportExport';
 import { STRATEGY_LABELS, sourceIndexAfterRemoval, validateUiConfig } from "./logic/uiConfig";
@@ -54,6 +54,7 @@ export default function App() {
   const [showResetModal, setShowResetModal] = useState(false);
   const [uploadNotice, setUploadNotice] = useState("");
   const orderUploadBusy = useRef(false);
+  const hitlSessionStartRef = useRef(null);
   const closeReset = useCallback(() => setShowResetModal(false), []);
 
   // Manual Confirmations (HITL)
@@ -168,6 +169,7 @@ export default function App() {
     setActiveTab("overview");
     setParseError("");
     setManualConfirmations(new Map());
+    hitlSessionStartRef.current = null;
     setIssueGroupFilter("ALL");
     setUploadNotice("");
     setShowResetModal(false);
@@ -200,6 +202,7 @@ export default function App() {
     try {
       const pipelineResult = runPipeline(orderFiles, catalogFile, pipelineOptions);
       setManualConfirmations(new Map());
+      hitlSessionStartRef.current = null;
       setResult({
         ...pipelineResult,
         activePreset: selection.activePresetId !== "custom" ? PRESETS[selection.activePresetId].name : "Tùy chỉnh riêng",
@@ -232,10 +235,54 @@ export default function App() {
   };
 
   const handleManualDecision = (rowIndex, decision, item) => {
+    const prevEntry = manualConfirmations.get(rowIndex);
+    if (prevEntry?.decision === decision) return;
+    const nowMs = Date.now();
+    if (hitlSessionStartRef.current === null) {
+      hitlSessionStartRef.current = nowMs;
+    }
     const next = new Map(manualConfirmations);
-    next.set(rowIndex, { decision, item });
+    next.set(rowIndex, {
+      decision,
+      item,
+      decidedAtMs: nowMs,
+      decidedAt: new Date(nowMs).toISOString(),
+      revisionCount: (prevEntry?.revisionCount || 0) + 1,
+    });
     setManualConfirmations(next);
     setResult(prev => applyManualDecisions(prev, next));
+  };
+
+  const triggerBrowserDownload = (blob, filename) => {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", filename);
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+
+    // Chromium cần thời gian khởi tạo download stream trước khi thu hồi URL
+    setTimeout(() => {
+      if (document.body.contains(link)) {
+        document.body.removeChild(link);
+      }
+      URL.revokeObjectURL(url);
+    }, 3000);
+  };
+
+  const exportHitlAuditLog = () => {
+    if (!result) return;
+    const auditPayload = buildHitlSessionAudit(
+      result.pendingConfirmations,
+      manualConfirmations,
+      result.runConfig,
+      { sessionStartedAtMs: hitlSessionStartRef.current }
+    );
+    const blob = new Blob([JSON.stringify(auditPayload, null, 2)], {
+      type: "application/json;charset=utf-8;",
+    });
+    triggerBrowserDownload(blob, "bien-ban-phien-hitl.json");
   };
 
   const exportSummaryCsv = () => {
@@ -248,21 +295,7 @@ export default function App() {
       .join("\r\n");
 
     const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.setAttribute("download", "du-lieu-tich-hop-ban-hang.csv");
-    link.style.display = "none";
-    document.body.appendChild(link);
-    link.click();
-
-    // Chromium cần thời gian khởi tạo download stream trước khi thu hồi URL
-    setTimeout(() => {
-      if (document.body.contains(link)) {
-        document.body.removeChild(link);
-      }
-      URL.revokeObjectURL(url);
-    }, 3000);
+    triggerBrowserDownload(blob, "du-lieu-tich-hop-ban-hang.csv");
   };
 
   const exportSummaryExcel = () => {
@@ -512,7 +545,12 @@ export default function App() {
                   <button
                     key={t.key}
                     type="button"
-                    onClick={() => setActiveTab(t.key)}
+                    onClick={() => {
+                      if (t.key === "hitl" && hitlSessionStartRef.current === null) {
+                        hitlSessionStartRef.current = Date.now();
+                      }
+                      setActiveTab(t.key);
+                    }}
                     aria-pressed={isActive}
                     className={`inline-flex shrink-0 items-center gap-2 px-4 py-2.5 text-xs font-bold transition border-b-2 whitespace-nowrap cursor-pointer ${isActive
                       ? "border-indigo-600 text-indigo-600 bg-white"
@@ -548,6 +586,7 @@ export default function App() {
                   pendingConfirmations={result.pendingConfirmations}
                   manualConfirmations={manualConfirmations}
                   onManualDecision={handleManualDecision}
+                  onExportAuditLog={exportHitlAuditLog}
                   config={result.runConfig}
                 />
               )}

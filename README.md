@@ -85,6 +85,8 @@ Kết quả script sinh dưới `outputs/research-2026-10-26/`; thư mục này 
 
 ## Các thành phần chính
 
+Các công cụ nghiên cứu paper bổ sung chạy bằng `npm run paper:pilot` và `npm run paper:review-packets`. Pilot mở rộng là **exploratory trên dữ liệu tổng hợp đã xem trước**, chưa phải kết quả xác nhận của paper. Công cụ tạo packet GT giữ trống đáp án cho hai người, lưu bằng chứng Catalog và dừng khi file đã tồn tại để không ghi đè nhãn. Các cờ ablation chỉ dùng trong benchmark, không bật trên giao diện ứng dụng.
+
 | Thành phần | Vai trò |
 | --- | --- |
 | `fieldMapping.js`, `normalize.js` | Nhận diện header, chuẩn hóa giá trị, căn cứ ngày |

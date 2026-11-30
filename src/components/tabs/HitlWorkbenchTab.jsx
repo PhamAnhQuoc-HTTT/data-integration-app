@@ -1,5 +1,5 @@
 import React from "react";
-import { CheckCircle2, Sparkles, Check, X } from "lucide-react";
+import { CheckCircle2, Sparkles, Check, X, Download } from "lucide-react";
 import { SeverityBadge, MatchScoreBadge } from "../common/Badge";
 import { HelpTip } from "../common/HelpTip";
 import { normalizeNumber } from "../../logic/normalize";
@@ -17,21 +17,17 @@ function SourceRecord({ item }) {
   );
 }
 
-export function HitlWorkbenchTab({ pendingConfirmations, manualConfirmations, onManualDecision, config }) {
+export function HitlWorkbenchTab({ pendingConfirmations, manualConfirmations, onManualDecision, onExportAuditLog, config }) {
   const proposals = pendingConfirmations.filter(getReviewCandidate);
   const unlinked = pendingConfirmations.filter(item => !getReviewCandidate(item));
   const counts = reconciliationCounts(pendingConfirmations, manualConfirmations);
   return (
     <div className="space-y-4">
       <div className="bg-amber-50/60 border border-amber-200 rounded-xl p-4">
-        <h3 className="text-sm font-bold text-amber-950 flex items-center gap-2">
-          <Sparkles size={17} />
-          <span>Đối soát liên kết sách</span>
-          <HelpTip
-            text={`Chỉ đề xuất ghép chưa chắc chắn mới cần chấp thuận hoặc từ chối. Ngưỡng lần chạy: ${config.fuzzyConfirmThreshold}% – ${config.fuzzyHighThreshold}%. Điểm cao vẫn cần duyệt nếu có ứng viên cạnh tranh chênh không quá 5 điểm hoặc thiếu thông tin phân biệt tập, ấn bản, kiểu bìa hay ngôn ngữ. Điểm tương đồng văn bản không phải độ chính xác liên kết. Màu thể hiện trạng thái chờ duyệt, đã chấp thuận hoặc đã từ chối.`}
-          />
-        </h3>
-        <p className="text-xs text-amber-900 mt-2">Có {counts.pending} dòng cần duyệt, {counts.reviewed} dòng đã duyệt và {counts.unlinked} dòng chưa có liên kết. <HelpTip text="Số đếm theo dòng dữ liệu, không phải số đầu sách." /></p>
+        <h3 className="text-sm font-bold text-amber-950 flex items-center gap-2"><Sparkles size={17} />Đối soát liên kết sách</h3>
+        <p className="text-xs text-amber-900 mt-2">Có {counts.pending} dòng cần duyệt, {counts.reviewed} dòng đã duyệt và {counts.unlinked} dòng chưa có liên kết. Số đếm theo dòng dữ liệu, không phải số đầu sách.</p>
+        <p className="text-xs text-slate-600 mt-1">Chỉ đề xuất ghép chưa chắc chắn mới cần chấp thuận hoặc từ chối. Ngưỡng lần chạy: {config.fuzzyConfirmThreshold}% – {config.fuzzyHighThreshold}%. Điểm cao vẫn cần duyệt nếu có ứng viên cạnh tranh chênh không quá 5 điểm hoặc thiếu thông tin phân biệt tập, ấn bản, kiểu bìa hay ngôn ngữ.</p>
+        <p className="text-xs text-slate-600 mt-1">Điểm tương đồng văn bản không phải độ chính xác liên kết. Màu thể hiện trạng thái chờ duyệt, đã chấp thuận hoặc đã từ chối.</p>
       </div>
 
       <section className="space-y-3" aria-label="Đề xuất cần xác nhận">

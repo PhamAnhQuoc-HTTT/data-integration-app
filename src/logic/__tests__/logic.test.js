@@ -3,7 +3,6 @@ import { normalizeNumber, normalizeDate, normalizeIdCode, normalizeTextForMatchi
 import { detectFields, buildRows } from "../fieldMapping";
 import { resolveEntities, tokenSortRatio } from "../entityResolution";
 import { runAllChecks, checkDuplicates, checkMissingAttributes, checkCrossChannelPrice, checkNullVsZero, checkCategoricalMismatch, checkEncodingIssues, checkStaleData, checkReferentialIntegrity, checkSynonymConflict, checkStructuralConflict, checkPriceAnomaly, GROUP_LABELS } from "../qualityRules";
-import { extractUniqueEntitiesFromRows, matchBipartiteEntities, synthesizeCanonicalCatalog } from "../bipartiteMatching";
 import { executeClusteringStrategy } from "../strategies/clusteringStrategy";
 import { executeMasterSourceStrategy } from "../strategies/masterSourceStrategy";
 import { executeBipartiteStrategy } from "../strategies/bipartiteStrategy";

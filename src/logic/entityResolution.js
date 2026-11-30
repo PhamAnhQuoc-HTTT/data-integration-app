@@ -66,9 +66,19 @@ export function resolveEntities(
     fuzzyConfirmThreshold = FUZZY_CONFIRM_THRESHOLD,
     masterSource = null,
     matchingMode = 'MULTI_TIER',
+    // Experimental controls only; the app does not expose or enable these.
+    researchAblation = {},
   } = {}
 ) {
   if (!['EXACT_ONLY', 'FUZZY_ONLY', 'MULTI_TIER'].includes(matchingMode)) throw new Error('Chế độ benchmark đối chiếu không hợp lệ.');
+  const ablationKeys = ['disableBookGuards', 'disableIdentityReview', 'ignoreRunnerUp'];
+  if (!researchAblation || typeof researchAblation !== 'object' || Array.isArray(researchAblation)
+    || Object.entries(researchAblation).some(([key, value]) => !ablationKeys.includes(key) || typeof value !== 'boolean')) {
+    throw new Error('Ablation nghiên cứu cần các cờ boolean hợp lệ.');
+  }
+  const { disableBookGuards = false, disableIdentityReview = false, ignoreRunnerUp = false } = researchAblation;
+  const conflicts = (a, b) => !disableBookGuards && bookConflict(a, b);
+  const needsIdentityReview = (a, b) => !disableIdentityReview && bookNeedsReview(a, b);
   catalog = validateCatalog(catalog, { sourceVariants: masterSource !== null });
   const catalogById = new Map();
   catalog.forEach((c) => {
@@ -98,6 +108,7 @@ export function resolveEntities(
   let tier3HighCount = 0;
   let tier3ConfirmCount = 0;
   let unresolvedCount = 0;
+  let fuzzyComparisons = 0;
 
   const resolvedRows = rows.map((row) => {
     const idKey = row[idField] ? String(row[idField]).replace(/[\s-]/g, "").toUpperCase() : null;
@@ -109,12 +120,12 @@ export function resolveEntities(
 
     // Baseline Exact Matching (Để đánh giá so sánh RQ2)
     const selectCandidates = candidates => {
-      const compatible = candidates.filter(c => !bookConflict(row, c));
+      const compatible = candidates.filter(c => !conflicts(row, c));
       if (masterSource && row.__source === masterSource) {
         const own = compatible.filter(c => c.__sourceEntityKey === bookEntityKey(row));
         if (own.length) return own;
       }
-      const variant = bookVariantKey(row);
+      const variant = disableBookGuards ? '' : bookVariantKey(row);
       const specified = variant ? compatible.filter(c => bookVariantKey(c) === variant) : [];
       return specified.length ? specified : compatible;
     };
@@ -122,7 +133,7 @@ export function resolveEntities(
     let catalogIdExists = Boolean(idKey && catalogById.has(idKey));
     let variantConflict = catalogIdExists && !idCandidates.length;
     const idHit = idCandidates.length === 1 ? idCandidates[0] : null;
-    const canExactMatch = Boolean(idHit && (row.sourceCodeType !== 'INTERNAL' || (masterSource && row.__source === masterSource)) && !bookConflict(row, idHit) &&
+    const canExactMatch = Boolean(idHit && (row.sourceCodeType !== 'INTERNAL' || (masterSource && row.__source === masterSource)) && !conflicts(row, idHit) &&
       (!masterSource || row.__source === masterSource || isSharedBookId(idKey)));
     if (canExactMatch) {
       exactOnlyMatchesCount++;
@@ -147,10 +158,10 @@ export function resolveEntities(
       // A crosswalk translates identifier namespaces; still check edition/binding.
       const mappedRow = { ...row, ma_dinh_danh: mappedStandardId };
       const mappedCandidates = catalogById.get(String(mappedStandardId).replace(/[\s-]/g, '').toUpperCase()) || [];
-      const hits = mappedCandidates.filter(c => !bookConflict(mappedRow, c));
+      const hits = mappedCandidates.filter(c => !conflicts(mappedRow, c));
       catalogIdExists = catalogIdExists || mappedCandidates.length > 0;
       variantConflict = variantConflict || (mappedCandidates.length > 0 && hits.length === 0);
-      const variants = bookVariantKey(row) ? hits.filter(c => bookVariantKey(c) === bookVariantKey(row)) : [];
+      const variants = !disableBookGuards && bookVariantKey(row) ? hits.filter(c => bookVariantKey(c) === bookVariantKey(row)) : [];
       const candidates = variants.length ? variants : hits;
       if (candidates.length === 1) {
         const hit = candidates[0];
@@ -172,7 +183,8 @@ export function resolveEntities(
         const fuzzyCandidates = masterSource && row.__source === masterSource
           ? selectCandidates(catalogWithKeys) : catalogWithKeys;
         for (const c of fuzzyCandidates) {
-          if (!c.__matchKey || bookConflict(row, c)) continue;
+          if (!c.__matchKey || conflicts(row, c)) continue;
+          fuzzyComparisons++;
           const s = tokenSortRatio(rowKey, c.__matchKey);
           if (s > bestScore) {
             runnerUpScore = bestScore;
@@ -185,13 +197,13 @@ export function resolveEntities(
         if (best && bestScore >= fuzzyConfirmThreshold) {
           matched = best;
           score = bestScore;
-          if (bestScore >= fuzzyHighThreshold && bestScore - runnerUpScore > 5 && !bookNeedsReview(row, best)) {
+          if (bestScore >= fuzzyHighThreshold && (ignoreRunnerUp || bestScore - runnerUpScore > 5) && !needsIdentityReview(row, best)) {
             status = "MATCHED_FUZZY_HIGH";
             tier = "tier3_fuzzy_high";
             tier3HighCount++;
           } else {
             status = "NEEDS_CONFIRMATION";
-            reviewReason = bestScore - runnerUpScore <= 5 ? 'AMBIGUOUS_CANDIDATES' : bookNeedsReview(row, best) ? 'INCOMPLETE_IDENTITY' : 'FUZZY_REVIEW';
+            reviewReason = !ignoreRunnerUp && bestScore - runnerUpScore <= 5 ? 'AMBIGUOUS_CANDIDATES' : needsIdentityReview(row, best) ? 'INCOMPLETE_IDENTITY' : 'FUZZY_REVIEW';
             tier = "tier3_fuzzy_confirm";
             tier3ConfirmCount++;
           }
@@ -225,6 +237,7 @@ export function resolveEntities(
 
   const stats = {
     totalRows,
+    fuzzyComparisons,
     exactOnlyMatchesCount,
     exactMatchRate: totalRows > 0 ? Math.round((exactOnlyMatchesCount / totalRows) * 100) : 0,
     multiTierMatchesCount,

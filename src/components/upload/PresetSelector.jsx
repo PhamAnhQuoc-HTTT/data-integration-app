@@ -2,6 +2,7 @@ import React from "react";
 import { Target, Shield, Zap, CheckCircle2 } from "lucide-react";
 import { HelpTip } from "../common/HelpTip";
 
+// oxlint-disable-next-line react/only-export-components
 export const PRESETS = {
   balanced: {
     id: "balanced",

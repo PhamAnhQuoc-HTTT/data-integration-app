@@ -1,0 +1,974 @@
+{
+  "sourceFile": "sample-data\\Danh_Muc_Sach_Master.xlsx",
+  "records": [
+    {
+      "canonicalEntityId": "ID:9786049500141",
+      "sourceRow": 2,
+      "observed": {
+        "STT": 1,
+        "Barcode EAN-13": 8935212351225,
+        "ISBN-13": "978-604-9-50014-1",
+        "Tên sản phẩm": "Mãi Mãi Tuổi Hai Mươi (Bản đặc biệt)",
+        "Mã NCC chuẩn": "NCC00010",
+        "Tên NCC / Đơn vị phát hành": "Nhà Xuất Bản Thanh Niên",
+        "NXB cấp phép": "NXB Thanh Niên",
+        "Giá bìa": 135000,
+        "SL": 180
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786041273955",
+      "sourceRow": 3,
+      "observed": {
+        "STT": 2,
+        "Barcode EAN-13": 8934974164500,
+        "ISBN-13": "978-604-1-27395-5",
+        "Tên sản phẩm": "Tôi Thấy Hoa Vàng Trên Cỏ Xanh (Bản thường)",
+        "Mã NCC chuẩn": "NCC00001",
+        "Tên NCC / Đơn vị phát hành": "Công ty TNHH MTV Nhà Xuất Bản Trẻ",
+        "NXB cấp phép": "NXB Trẻ",
+        "Giá bìa": 95000,
+        "SL": 165
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200032",
+      "sourceRow": 4,
+      "observed": {
+        "STT": 3,
+        "Barcode EAN-13": 8935235242920,
+        "ISBN-13": "978-604-5-20003-2",
+        "Tên sản phẩm": "Chuyện Con Mèo Dạy Hải Âu Bay (Bản thường)",
+        "Mã NCC chuẩn": "NCC00002",
+        "Tên NCC / Đơn vị phát hành": "Công ty Cổ phần Văn hóa & TT Nhã Nam",
+        "NXB cấp phép": "NXB Hội Nhà Văn",
+        "Giá bìa": 60000,
+        "SL": 210
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200049",
+      "sourceRow": 5,
+      "observed": {
+        "STT": 4,
+        "Barcode EAN-13": 8935044567123,
+        "ISBN-13": "978-604-5-20004-9",
+        "Tên sản phẩm": "Chiếc Th thuyền Ngoài Xa (Bản thường)",
+        "Mã NCC chuẩn": "NCC00005",
+        "Tên NCC / Đơn vị phát hành": "Nhà Xuất Bản Văn Học",
+        "NXB cấp phép": "NXB Văn Học",
+        "Giá bìa": 48000,
+        "SL": 145
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200056",
+      "sourceRow": 6,
+      "observed": {
+        "STT": 5,
+        "Barcode EAN-13": 8935086854129,
+        "ISBN-13": "978-604-5-20005-6",
+        "Tên sản phẩm": "Người Giàu Có Nhất Thành Babylon (Bản thường)",
+        "Mã NCC chuẩn": "NCC00014",
+        "Tên NCC / Đơn vị phát hành": "Công ty TNHH VH Sáng Tạo First News - Trí Việt",
+        "NXB cấp phép": "NXB Tổng Hợp TP.HCM",
+        "Giá bìa": 79000,
+        "SL": 190
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786042000691",
+      "sourceRow": 7,
+      "observed": {
+        "STT": 6,
+        "Barcode EAN-13": 8935244840834,
+        "ISBN-13": "978-604-2-00069-1",
+        "Tên sản phẩm": "Naruto - Tập 1: Uzumaki Naruto (Bản thường)",
+        "Mã NCC chuẩn": "NCC00007",
+        "Tên NCC / Đơn vị phát hành": "Nhà Xuất Bản Kim Đồng",
+        "NXB cấp phép": "NXB Kim Đồng",
+        "Giá bìa": 25000,
+        "SL": 175
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786041000702",
+      "sourceRow": 8,
+      "observed": {
+        "STT": 7,
+        "Barcode EAN-13": 8934974158912,
+        "ISBN-13": "978-604-1-00070-2",
+        "Tên sản phẩm": "Kinh Tế Học Hài Hước (Bản thường)",
+        "Mã NCC chuẩn": "NCC00001",
+        "Tên NCC / Đơn vị phát hành": "Công ty TNHH MTV Nhà Xuất Bản Trẻ",
+        "NXB cấp phép": "NXB Trẻ",
+        "Giá bìa": 99000,
+        "SL": 220
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786041000870",
+      "sourceRow": 9,
+      "observed": {
+        "STT": 8,
+        "Barcode EAN-13": 8934974159821,
+        "ISBN-13": "978-604-1-00087-0",
+        "Tên sản phẩm": "Nhà Lãnh Đạo Không Chức Danh (Bản thường)",
+        "Mã NCC chuẩn": "NCC00001",
+        "Tên NCC / Đơn vị phát hành": "Công ty TNHH MTV Nhà Xuất Bản Trẻ",
+        "NXB cấp phép": "NXB Trẻ",
+        "Giá bìa": 99000,
+        "SL": 160
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786043950090",
+      "sourceRow": 10,
+      "observed": {
+        "STT": 9,
+        "Barcode EAN-13": 8935250701143,
+        "ISBN-13": "978-604-3-95009-0",
+        "Tên sản phẩm": "Overlord - Tập 1: Bất Tử Vương (Bản thường)",
+        "Mã NCC chuẩn": "NCC00012",
+        "Tên NCC / Đơn vị phát hành": "Công ty Cổ phần Văn hóa và Truyền thông IPM",
+        "NXB cấp phép": "NXB Hà Nội",
+        "Giá bìa": 145000,
+        "SL": 200
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786042001063",
+      "sourceRow": 11,
+      "observed": {
+        "STT": 10,
+        "Barcode EAN-13": 8935244835612,
+        "ISBN-13": "978-604-2-00106-3",
+        "Tên sản phẩm": "Dế Mèn Phiêu Lưu Ký (Bản thường)",
+        "Mã NCC chuẩn": "NCC00007",
+        "Tên NCC / Đơn vị phát hành": "Nhà Xuất Bản Kim Đồng",
+        "NXB cấp phép": "NXB Kim Đồng",
+        "Giá bìa": 55000,
+        "SL": 185
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786042001131",
+      "sourceRow": 12,
+      "observed": {
+        "STT": 11,
+        "Barcode EAN-13": 8935244837890,
+        "ISBN-13": "978-604-2-00113-1",
+        "Tên sản phẩm": "Dragon Ball Super - Tập 2 (Bản thường)",
+        "Mã NCC chuẩn": "NCC00007",
+        "Tên NCC / Đơn vị phát hành": "Nhà Xuất Bản Kim Đồng",
+        "NXB cấp phép": "NXB Kim Đồng",
+        "Giá bìa": 30000,
+        "SL": 170
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200124",
+      "sourceRow": 13,
+      "observed": {
+        "STT": 12,
+        "Barcode EAN-13": 8935235213609,
+        "ISBN-13": "978-604-5-20012-4",
+        "Tên sản phẩm": "Tuổi Trẻ Đáng Giá Bao Nhiêu (Bản thường)",
+        "Mã NCC chuẩn": "NCC00002",
+        "Tên NCC / Đơn vị phát hành": "Công ty Cổ phần Văn hóa & TT Nhã Nam",
+        "NXB cấp phép": "NXB Hội Nhà Văn",
+        "Giá bìa": 90000,
+        "SL": 240
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200131",
+      "sourceRow": 14,
+      "observed": {
+        "STT": 13,
+        "Barcode EAN-13": 8935235231207,
+        "ISBN-13": "978-604-5-20013-1",
+        "Tên sản phẩm": "Hoàng Tử Bé (Bản thường)",
+        "Mã NCC chuẩn": "NCC00002",
+        "Tên NCC / Đơn vị phát hành": "Công ty Cổ phần Văn hóa & TT Nhã Nam",
+        "NXB cấp phép": "NXB Hội Nhà Văn",
+        "Giá bìa": 68000,
+        "SL": 155
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786047200148",
+      "sourceRow": 15,
+      "observed": {
+        "STT": 14,
+        "Barcode EAN-13": 8935279934120,
+        "ISBN-13": "978-604-7-20014-8",
+        "Tên sản phẩm": "Tâm Lý Học Đám Đông (Bản thường)",
+        "Mã NCC chuẩn": "NCC00008",
+        "Tên NCC / Đơn vị phát hành": "Công ty Cổ phần Sách Alpha (Alpha Books)",
+        "NXB cấp phép": "NXB Thế Giới",
+        "Giá bìa": 79000,
+        "SL": 195
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786041200155",
+      "sourceRow": 16,
+      "observed": {
+        "STT": 15,
+        "Barcode EAN-13": 8934974163214,
+        "ISBN-13": "978-604-1-20015-5",
+        "Tên sản phẩm": "Mắt Biếc (Bản thường)",
+        "Mã NCC chuẩn": "NCC00001",
+        "Tên NCC / Đơn vị phát hành": "Công ty TNHH MTV Nhà Xuất Bản Trẻ",
+        "NXB cấp phép": "NXB Trẻ",
+        "Giá bìa": 110000,
+        "SL": 230
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200162",
+      "sourceRow": 17,
+      "observed": {
+        "STT": 16,
+        "Barcode EAN-13": 8935086845612,
+        "ISBN-13": "978-604-5-20016-2",
+        "Tên sản phẩm": "Hạt Giống Tâm Hồn (Bản thường)",
+        "Mã NCC chuẩn": "NCC00014",
+        "Tên NCC / Đơn vị phát hành": "Công ty TNHH VH Sáng Tạo First News - Trí Việt",
+        "NXB cấp phép": "NXB Tổng Hợp TP.HCM",
+        "Giá bìa": 75000,
+        "SL": 145
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786041200179",
+      "sourceRow": 18,
+      "observed": {
+        "STT": 17,
+        "Barcode EAN-13": 8934974151234,
+        "ISBN-13": "978-604-1-20017-9",
+        "Tên sản phẩm": "Cha Giàu Cha Nghèo (Bản thường)",
+        "Mã NCC chuẩn": "NCC00001",
+        "Tên NCC / Đơn vị phát hành": "Công ty TNHH MTV Nhà Xuất Bản Trẻ",
+        "NXB cấp phép": "NXB Trẻ",
+        "Giá bìa": 115000,
+        "SL": 210
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786041200186",
+      "sourceRow": 19,
+      "observed": {
+        "STT": 18,
+        "Barcode EAN-13": 8934974167823,
+        "ISBN-13": "978-604-1-20018-6",
+        "Tên sản phẩm": "Cà Phê Cùng Tony (Bản thường)",
+        "Mã NCC chuẩn": "NCC00001",
+        "Tên NCC / Đơn vị phát hành": "Công ty TNHH MTV Nhà Xuất Bản Trẻ",
+        "NXB cấp phép": "NXB Trẻ",
+        "Giá bìa": 88000,
+        "SL": 175
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786042001995",
+      "sourceRow": 20,
+      "observed": {
+        "STT": 19,
+        "Barcode EAN-13": 8935244849120,
+        "ISBN-13": "978-604-2-00199-5",
+        "Tên sản phẩm": "Thanh Gươm Diệt Quỷ - Demon Slayer - Tập 1 (Bản thường)",
+        "Mã NCC chuẩn": "NCC00007",
+        "Tên NCC / Đơn vị phát hành": "Nhà Xuất Bản Kim Đồng",
+        "NXB cấp phép": "NXB Kim Đồng",
+        "Giá bìa": 25000,
+        "SL": 190
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200209",
+      "sourceRow": 21,
+      "observed": {
+        "STT": 20,
+        "Barcode EAN-13": 8935235229124,
+        "ISBN-13": "978-604-5-20020-9",
+        "Tên sản phẩm": "Kafka Bên Bờ Biển (Bản thường)",
+        "Mã NCC chuẩn": "NCC00002",
+        "Tên NCC / Đơn vị phát hành": "Công ty Cổ phần Văn hóa & TT Nhã Nam",
+        "NXB cấp phép": "NXB Hội Nhà Văn",
+        "Giá bìa": 145000,
+        "SL": 160
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786042002121",
+      "sourceRow": 22,
+      "observed": {
+        "STT": 21,
+        "Barcode EAN-13": 8935244856123,
+        "ISBN-13": "978-604-2-00212-1",
+        "Tên sản phẩm": "One Piece - Tập 100 (Bản thường)",
+        "Mã NCC chuẩn": "NCC00007",
+        "Tên NCC / Đơn vị phát hành": "Nhà Xuất Bản Kim Đồng",
+        "NXB cấp phép": "NXB Kim Đồng",
+        "Giá bìa": 25000,
+        "SL": 225
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786041200223",
+      "sourceRow": 23,
+      "observed": {
+        "STT": 22,
+        "Barcode EAN-13": 8934974178912,
+        "ISBN-13": "978-604-1-20022-3",
+        "Tên sản phẩm": "Chainsaw Man - Tập 1 (Bản thường)",
+        "Mã NCC chuẩn": "NCC00001",
+        "Tên NCC / Đơn vị phát hành": "Công ty TNHH MTV Nhà Xuất Bản Trẻ",
+        "NXB cấp phép": "NXB Trẻ",
+        "Giá bìa": 45000,
+        "SL": 150
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786042002367",
+      "sourceRow": 24,
+      "observed": {
+        "STT": 23,
+        "Barcode EAN-13": 8935244834567,
+        "ISBN-13": "978-604-2-00236-7",
+        "Tên sản phẩm": "One Punch Man - Tập 1 (Bản thường)",
+        "Mã NCC chuẩn": "NCC00007",
+        "Tên NCC / Đơn vị phát hành": "Nhà Xuất Bản Kim Đồng",
+        "NXB cấp phép": "NXB Kim Đồng",
+        "Giá bìa": 30000,
+        "SL": 185
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200247",
+      "sourceRow": 25,
+      "observed": {
+        "STT": 24,
+        "Barcode EAN-13": 8935044561234,
+        "ISBN-13": "978-604-5-20024-7",
+        "Tên sản phẩm": "Lão Hạc (Bản thường)",
+        "Mã NCC chuẩn": "NCC00005",
+        "Tên NCC / Đơn vị phát hành": "Nhà Xuất Bản Văn Học",
+        "NXB cấp phép": "NXB Văn Học",
+        "Giá bìa": 45000,
+        "SL": 205
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200254",
+      "sourceRow": 26,
+      "observed": {
+        "STT": 25,
+        "Barcode EAN-13": 8935044562345,
+        "ISBN-13": "978-604-5-20025-4",
+        "Tên sản phẩm": "Số Đỏ (Bản thường)",
+        "Mã NCC chuẩn": "NCC00005",
+        "Tên NCC / Đơn vị phát hành": "Nhà Xuất Bản Văn Học",
+        "NXB cấp phép": "NXB Văn Học",
+        "Giá bìa": 65000,
+        "SL": 170
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200261",
+      "sourceRow": 27,
+      "observed": {
+        "STT": 26,
+        "Barcode EAN-13": 8935044563456,
+        "ISBN-13": "978-604-5-20026-1",
+        "Tên sản phẩm": "Vợ Nhặt (Bản thường)",
+        "Mã NCC chuẩn": "NCC00005",
+        "Tên NCC / Đơn vị phát hành": "Nhà Xuất Bản Văn Học",
+        "NXB cấp phép": "NXB Văn Học",
+        "Giá bìa": 42000,
+        "SL": 235
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200278",
+      "sourceRow": 28,
+      "observed": {
+        "STT": 27,
+        "Barcode EAN-13": 8936071676344,
+        "ISBN-13": "978-604-5-20027-8",
+        "Tên sản phẩm": "Bố Già (Bản thường)",
+        "Mã NCC chuẩn": "NCC00009",
+        "Tên NCC / Đơn vị phát hành": "Công ty Cổ phần Văn hóa Đông A",
+        "NXB cấp phép": "NXB Văn Học",
+        "Giá bìa": 128000,
+        "SL": 155
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786047200285",
+      "sourceRow": 29,
+      "observed": {
+        "STT": 28,
+        "Barcode EAN-13": 8935279923456,
+        "ISBN-13": "978-604-7-20028-5",
+        "Tên sản phẩm": "Quốc Gia Khởi Nghiệp (Bản thường)",
+        "Mã NCC chuẩn": "NCC00008",
+        "Tên NCC / Đơn vị phát hành": "Công ty Cổ phần Sách Alpha (Alpha Books)",
+        "NXB cấp phép": "NXB Thế Giới",
+        "Giá bìa": 89000,
+        "SL": 200
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200292",
+      "sourceRow": 30,
+      "observed": {
+        "STT": 29,
+        "Barcode EAN-13": 8936186541234,
+        "ISBN-13": "978-604-5-20029-2",
+        "Tên sản phẩm": "Vì Con Gái Tôi Có Thể Đánh Bại Cả Ma Vương - Tập 1 (Bản thường)",
+        "Mã NCC chuẩn": "NCC00004",
+        "Tên NCC / Đơn vị phát hành": "Công ty TNHH Văn hóa & Truyền thông Skybooks",
+        "NXB cấp phép": "NXB Phụ Nữ VN",
+        "Giá bìa": 118000,
+        "SL": 180
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786042003045",
+      "sourceRow": 31,
+      "observed": {
+        "STT": 30,
+        "Barcode EAN-13": 8935244837883,
+        "ISBN-13": "978-604-2-00304-5",
+        "Tên sản phẩm": "Dragon Ball Super - Tập 1 (Tái bản)",
+        "Mã NCC chuẩn": "NCC00007",
+        "Tên NCC / Đơn vị phát hành": "Nhà Xuất Bản Kim Đồng",
+        "NXB cấp phép": "NXB Kim Đồng",
+        "Giá bìa": 30000,
+        "SL": 215
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200315",
+      "sourceRow": 32,
+      "observed": {
+        "STT": 31,
+        "Barcode EAN-13": 8935235234567,
+        "ISBN-13": "978-604-5-20031-5",
+        "Tên sản phẩm": "Điểm Đến Của Cuộc Đời (Bản thường)",
+        "Mã NCC chuẩn": "NCC00002",
+        "Tên NCC / Đơn vị phát hành": "Công ty Cổ phần Văn hóa & TT Nhã Nam",
+        "NXB cấp phép": "NXB Hội Nhà Văn",
+        "Giá bìa": 90000,
+        "SL": 165
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200322",
+      "sourceRow": 33,
+      "observed": {
+        "STT": 32,
+        "Barcode EAN-13": 8936067591234,
+        "ISBN-13": "978-604-5-20032-2",
+        "Tên sản phẩm": "Khéo Ăn Nói Sẽ Có Được Thiên Hạ (Bản thường)",
+        "Mã NCC chuẩn": "NCC00015",
+        "Tên NCC / Đơn vị phát hành": "Công ty Cổ phần Sách Minh Long",
+        "NXB cấp phép": "NXB Văn Học",
+        "Giá bìa": 118000,
+        "SL": 190
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786041200339",
+      "sourceRow": 34,
+      "observed": {
+        "STT": 33,
+        "Barcode EAN-13": 8934974168901,
+        "ISBN-13": "978-604-1-20033-9",
+        "Tên sản phẩm": "Trên Đường Băng (Bản thường)",
+        "Mã NCC chuẩn": "NCC00001",
+        "Tên NCC / Đơn vị phát hành": "Công ty TNHH MTV Nhà Xuất Bản Trẻ",
+        "NXB cấp phép": "NXB Trẻ",
+        "Giá bìa": 90000,
+        "SL": 250
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786041200346",
+      "sourceRow": 35,
+      "observed": {
+        "STT": 34,
+        "Barcode EAN-13": 8934974171234,
+        "ISBN-13": "978-604-1-20034-6",
+        "Tên sản phẩm": "Fire Force - Biệt Đội Lính Cứu Hỏa - Tập 1 (Bản thường)",
+        "Mã NCC chuẩn": "NCC00001",
+        "Tên NCC / Đơn vị phát hành": "Công ty TNHH MTV Nhà Xuất Bản Trẻ",
+        "NXB cấp phép": "NXB Trẻ",
+        "Giá bìa": 35000,
+        "SL": 145
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200353",
+      "sourceRow": 36,
+      "observed": {
+        "STT": 35,
+        "Barcode EAN-13": 8935086847890,
+        "ISBN-13": "978-604-5-20035-3",
+        "Tên sản phẩm": "Bài Học Diệu Kỳ Từ Cây Táo (Bản thường)",
+        "Mã NCC chuẩn": "NCC00014",
+        "Tên NCC / Đơn vị phát hành": "Công ty TNHH VH Sáng Tạo First News - Trí Việt",
+        "NXB cấp phép": "NXB Văn Học",
+        "Giá bìa": 68000,
+        "SL": 220
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200360",
+      "sourceRow": 37,
+      "observed": {
+        "STT": 36,
+        "Barcode EAN-13": 8935235226781,
+        "ISBN-13": "978-604-5-20036-0",
+        "Tên sản phẩm": "Bước Chậm Lại Giữa Thế Gian Vội Vã (Bản thường)",
+        "Mã NCC chuẩn": "NCC00002",
+        "Tên NCC / Đơn vị phát hành": "Công ty Cổ phần Văn hóa & TT Nhã Nam",
+        "NXB cấp phép": "NXB Hội Nhà Văn",
+        "Giá bìa": 79000,
+        "SL": 175
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786042003731",
+      "sourceRow": 38,
+      "observed": {
+        "STT": 37,
+        "Barcode EAN-13": 8935244848901,
+        "ISBN-13": "978-604-2-00373-1",
+        "Tên sản phẩm": "Chú Thuật Hồi Chiến - Jujutsu Kaisen - Tập 1 (Bản thường)",
+        "Mã NCC chuẩn": "NCC00007",
+        "Tên NCC / Đơn vị phát hành": "Nhà Xuất Bản Kim Đồng",
+        "NXB cấp phép": "NXB Kim Đồng",
+        "Giá bìa": 30000,
+        "SL": 205
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200384",
+      "sourceRow": 39,
+      "observed": {
+        "STT": 38,
+        "Barcode EAN-13": 8935086853757,
+        "ISBN-13": "978-604-5-20038-4",
+        "Tên sản phẩm": "Đắc Nhân Tâm (Tái bản 2025)",
+        "Mã NCC chuẩn": "NCC00014",
+        "Tên NCC / Đơn vị phát hành": "Công ty TNHH VH Sáng Tạo First News - Trí Việt",
+        "NXB cấp phép": "NXB Tổng Hợp TP.HCM",
+        "Giá bìa": 86000,
+        "SL": 160
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786041200391",
+      "sourceRow": 40,
+      "observed": {
+        "STT": 39,
+        "Barcode EAN-13": 8934974161234,
+        "ISBN-13": "978-604-1-20039-1",
+        "Tên sản phẩm": "Cho Tôi Xin Một Vé Đi Tuổi Thơ (Bản thường)",
+        "Mã NCC chuẩn": "NCC00001",
+        "Tên NCC / Đơn vị phát hành": "Công ty TNHH MTV Nhà Xuất Bản Trẻ",
+        "NXB cấp phép": "NXB Trẻ",
+        "Giá bìa": 86000,
+        "SL": 230
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200407",
+      "sourceRow": 41,
+      "observed": {
+        "STT": 40,
+        "Barcode EAN-13": 8935235224567,
+        "ISBN-13": "978-604-5-20040-7",
+        "Tên sản phẩm": "Nhà Giả Kim (Bản thường)",
+        "Mã NCC chuẩn": "NCC00002",
+        "Tên NCC / Đơn vị phát hành": "Công ty Cổ phần Văn hóa & TT Nhã Nam",
+        "NXB cấp phép": "NXB Hội Nhà Văn",
+        "Giá bìa": 79000,
+        "SL": 185
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786043950410",
+      "sourceRow": 42,
+      "observed": {
+        "STT": 41,
+        "Barcode EAN-13": 8935250702345,
+        "ISBN-13": "978-604-3-95041-0",
+        "Tên sản phẩm": "Sword Art Online 001 - Aincrad (Bản thường)",
+        "Mã NCC chuẩn": "NCC00012",
+        "Tên NCC / Đơn vị phát hành": "Công ty Cổ phần Văn hóa và Truyền thông IPM",
+        "NXB cấp phép": "NXB Thế Giới",
+        "Giá bìa": 110000,
+        "SL": 155
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200421",
+      "sourceRow": 43,
+      "observed": {
+        "STT": 42,
+        "Barcode EAN-13": 8935086849012,
+        "ISBN-13": "978-604-5-20042-1",
+        "Tên sản phẩm": "Đi Tìm Lẽ Sống (Bản thường)",
+        "Mã NCC chuẩn": "NCC00014",
+        "Tên NCC / Đơn vị phát hành": "Công ty TNHH VH Sáng Tạo First News - Trí Việt",
+        "NXB cấp phép": "NXB Tổng Hợp TP.HCM",
+        "Giá bìa": 78000,
+        "SL": 210
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200438",
+      "sourceRow": 44,
+      "observed": {
+        "STT": 43,
+        "Barcode EAN-13": 8935235221234,
+        "ISBN-13": "978-604-5-20043-8",
+        "Tên sản phẩm": "Totto-chan Bên Cửa Sổ (Bản thường)",
+        "Mã NCC chuẩn": "NCC00002",
+        "Tên NCC / Đơn vị phát hành": "Công ty Cổ phần Văn hóa & TT Nhã Nam",
+        "NXB cấp phép": "NXB Hội Nhà Văn",
+        "Giá bìa": 92000,
+        "SL": 195
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200445",
+      "sourceRow": 45,
+      "observed": {
+        "STT": 44,
+        "Barcode EAN-13": 8935086852345,
+        "ISBN-13": "978-604-5-20044-5",
+        "Tên sản phẩm": "Muôn Kiếp Nhân Sinh (Bản thường)",
+        "Mã NCC chuẩn": "NCC00014",
+        "Tên NCC / Đơn vị phát hành": "Công ty TNHH VH Sáng Tạo First News - Trí Việt",
+        "NXB cấp phép": "NXB Tổng Hợp TP.HCM",
+        "Giá bìa": 150000,
+        "SL": 170
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786043950458",
+      "sourceRow": 46,
+      "observed": {
+        "STT": 45,
+        "Barcode EAN-13": 8935250703456,
+        "ISBN-13": "978-604-3-95045-8",
+        "Tên sản phẩm": "Re:Zero - Bắt Đầu Lại Ở Thế Giới Khác - Tập 1 (Bản thường)",
+        "Mã NCC chuẩn": "NCC00012",
+        "Tên NCC / Đơn vị phát hành": "Công ty Cổ phần Văn hóa và Truyền thông IPM",
+        "NXB cấp phép": "NXB Hà Nội",
+        "Giá bìa": 105000,
+        "SL": 225
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786047200469",
+      "sourceRow": 47,
+      "observed": {
+        "STT": 46,
+        "Barcode EAN-13": 8935279935678,
+        "ISBN-13": "978-604-7-20046-9",
+        "Tên sản phẩm": "Tư Duy Nhanh Và Chậm (Bản thường)",
+        "Mã NCC chuẩn": "NCC00008",
+        "Tên NCC / Đơn vị phát hành": "Công ty Cổ phần Sách Alpha (Alpha Books)",
+        "NXB cấp phép": "NXB Thế Giới",
+        "Giá bìa": 210000,
+        "SL": 150
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200476",
+      "sourceRow": 48,
+      "observed": {
+        "STT": 47,
+        "Barcode EAN-13": 8935086848901,
+        "ISBN-13": "978-604-5-20047-6",
+        "Tên sản phẩm": "Nghĩ Giàu Làm Giàu (Bản thường)",
+        "Mã NCC chuẩn": "NCC00014",
+        "Tên NCC / Đơn vị phát hành": "Công ty TNHH VH Sáng Tạo First News - Trí Việt",
+        "NXB cấp phép": "NXB Tổng Hợp TP.HCM",
+        "Giá bìa": 99000,
+        "SL": 200
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200483",
+      "sourceRow": 49,
+      "observed": {
+        "STT": 48,
+        "Barcode EAN-13": 8935086851234,
+        "ISBN-13": "978-604-5-20048-3",
+        "Tên sản phẩm": "Sức Mạnh Của Hiện Tại (Bản thường)",
+        "Mã NCC chuẩn": "NCC00014",
+        "Tên NCC / Đơn vị phát hành": "Công ty TNHH VH Sáng Tạo First News - Trí Việt",
+        "NXB cấp phép": "NXB Tổng Hợp TP.HCM",
+        "Giá bìa": 135000,
+        "SL": 180
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786042004965",
+      "sourceRow": 50,
+      "observed": {
+        "STT": 49,
+        "Barcode EAN-13": 8935244835678,
+        "ISBN-13": "978-604-2-00496-5",
+        "Tên sản phẩm": "One Punch Man - Tập 2 (Bản thường)",
+        "Mã NCC chuẩn": "NCC00007",
+        "Tên NCC / Đơn vị phát hành": "Nhà Xuất Bản Kim Đồng",
+        "NXB cấp phép": "NXB Kim Đồng",
+        "Giá bìa": 30000,
+        "SL": 240
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200506",
+      "sourceRow": 51,
+      "observed": {
+        "STT": 50,
+        "Barcode EAN-13": 8935235227712,
+        "ISBN-13": "978-604-5-20050-6",
+        "Tên sản phẩm": "Sapiens - Lược Sử Loài Người (Bản thường)",
+        "Mã NCC chuẩn": "NCC00002",
+        "Tên NCC / Đơn vị phát hành": "Công ty Cổ phần Văn hóa & TT Nhã Nam",
+        "NXB cấp phép": "NXB Tri Thức",
+        "Giá bìa": 199000,
+        "SL": 165
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200513",
+      "sourceRow": 52,
+      "observed": {
+        "STT": 51,
+        "Barcode EAN-13": 8936037748901,
+        "ISBN-13": "978-604-5-20051-3",
+        "Tên sản phẩm": "Đọc Vị Bất Kỳ Ai (Bản thường)",
+        "Mã NCC chuẩn": "NCC00013",
+        "Tên NCC / Đơn vị phát hành": "Công ty Cổ phần Sách Thái Hà (Thái Hà Books)",
+        "NXB cấp phép": "NXB LĐ Xã Hội",
+        "Giá bìa": 89000,
+        "SL": 190
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786042005269",
+      "sourceRow": 53,
+      "observed": {
+        "STT": 52,
+        "Barcode EAN-13": 8935244851234,
+        "ISBN-13": "978-604-2-00526-9",
+        "Tên sản phẩm": "Spy x Family - Tập 1 (Bản thường)",
+        "Mã NCC chuẩn": "NCC00007",
+        "Tên NCC / Đơn vị phát hành": "Nhà Xuất Bản Kim Đồng",
+        "NXB cấp phép": "NXB Kim Đồng",
+        "Giá bìa": 30000,
+        "SL": 215
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200537",
+      "sourceRow": 54,
+      "observed": {
+        "STT": 53,
+        "Barcode EAN-13": 8935044564567,
+        "ISBN-13": "978-604-5-20053-7",
+        "Tên sản phẩm": "Tắt Đèn (Bản thường)",
+        "Mã NCC chuẩn": "NCC00005",
+        "Tên NCC / Đơn vị phát hành": "Nhà Xuất Bản Văn Học",
+        "NXB cấp phép": "NXB Văn Học",
+        "Giá bìa": 52000,
+        "SL": 175
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200544",
+      "sourceRow": 55,
+      "observed": {
+        "STT": 54,
+        "Barcode EAN-13": 8935235228901,
+        "ISBN-13": "978-604-5-20054-4",
+        "Tên sản phẩm": "Rừng Na Uy (Bản thường)",
+        "Mã NCC chuẩn": "NCC00002",
+        "Tên NCC / Đơn vị phát hành": "Công ty Cổ phần Văn hóa & TT Nhã Nam",
+        "NXB cấp phép": "NXB Hội Nhà Văn",
+        "Giá bìa": 128000,
+        "SL": 230
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786043950557",
+      "sourceRow": 56,
+      "observed": {
+        "STT": 55,
+        "Barcode EAN-13": 8935250702652,
+        "ISBN-13": "978-604-3-95055-7",
+        "Tên sản phẩm": "Liệu Có Sai Lầm Khi Tìm Kiếm Cuộc Gặp Gỡ Định Mệnh Trong Dungeon? - Tập 1 (Bản thường)",
+        "Mã NCC chuẩn": "NCC00012",
+        "Tên NCC / Đơn vị phát hành": "Công ty Cổ phần Văn hóa và Truyền thông IPM",
+        "NXB cấp phép": "NXB Hà Nội",
+        "Giá bìa": 125000,
+        "SL": 160
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786047200568",
+      "sourceRow": 57,
+      "observed": {
+        "STT": 56,
+        "Barcode EAN-13": 8935279941234,
+        "ISBN-13": "978-604-7-20056-8",
+        "Tên sản phẩm": "Bản Đồ Cảm Xúc (Bản thường)",
+        "Mã NCC chuẩn": "NCC00008",
+        "Tên NCC / Đơn vị phát hành": "Công ty Cổ phần Sách Alpha (Alpha Books)",
+        "NXB cấp phép": "NXB Thế Giới",
+        "Giá bìa": 128000,
+        "SL": 205
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    },
+    {
+      "canonicalEntityId": "ID:9786045200575",
+      "sourceRow": 58,
+      "observed": {
+        "STT": 57,
+        "Barcode EAN-13": 8935279930579,
+        "ISBN-13": "978-604-5-20057-5",
+        "Tên sản phẩm": "Kỷ Luật Tự Giác (Bản thường)",
+        "Mã NCC chuẩn": "NCC00008",
+        "Tên NCC / Đơn vị phát hành": "Công ty Cổ phần Sách Alpha (Alpha Books)",
+        "NXB cấp phép": "NXB Thế Giới",
+        "Giá bìa": 98000,
+        "SL": 185
+      },
+      "identityEvidenceStatus": "CATALOG_RECORD_UNVERIFIED_EDITION",
+      "references": []
+    }
+  ]
+}
