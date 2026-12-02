@@ -23,7 +23,7 @@ export function AdvancedConfigModal({
     { field: 'fuzzyConfirmThreshold', label: 'Mức giống nhau để gợi ý kiểm tra', min: 40, max: 90,
       help: 'Tên giống từ mức này sẽ đưa vào danh sách chờ bạn xác nhận.' },
     { field: 'fuzzyHighThreshold', label: 'Mức giống nhau để tự động ghép', min: 75, max: 99,
-      help: 'Tự động ghép khi tên giống đạt mức này và không có ứng viên khác cạnh tranh.' },
+      help: 'Tự động ghép khi đạt mức này, không xung đột tập/ấn bản/bìa và hơn ứng viên thứ hai trên 5 điểm. Điểm giống tên không phải độ chính xác.' },
     { field: 'priceDeviationThreshold', label: 'Mức lệch giá cần báo', min: 10, max: 60,
       help: 'Cảnh báo khi giá bán lệch quá mức này so với giá tham chiếu (không tự sửa giá).' },
   ];
@@ -60,10 +60,10 @@ export function AdvancedConfigModal({
               {parameters.map(parameter => (
                 <div key={parameter.field}>
                   <div className="flex justify-between items-start gap-2 text-xs mb-2">
-                    <label htmlFor={parameter.field} className="font-semibold text-slate-800 inline-flex items-center gap-1.5">
-                      <span>{parameter.label}</span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <label htmlFor={parameter.field} className="font-semibold text-slate-800">{parameter.label}</label>
                       <HelpTip id={parameter.field + '-help'} text={parameter.help} />
-                    </label>
+                    </span>
                     <output htmlFor={parameter.field} className="font-mono text-indigo-700 font-bold">{draft.config[parameter.field]}%</output>
                   </div>
                   <input id={parameter.field} type="range" min={parameter.min} max={parameter.max} value={draft.config[parameter.field]}

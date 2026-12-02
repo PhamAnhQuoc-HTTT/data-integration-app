@@ -30,7 +30,8 @@
   - `npm run build`: Đóng gói production `dist/` thành công bằng `vite build`.
 
 ### 2.3 Bản thảo khóa luận, Bản dựng Word & Tài liệu phương pháp nghiên cứu
-- Đã hoàn thiện bản thảo Chương 1–6 cùng Phụ lục A (`GT-PROTOCOL-BOOK-V2`) và xuất bản nháp Word chuẩn UIT tại [`../ban-thao-kltn/Bao_Cao_KLTN_23520649_23521307_Draft.docx`](../ban-thao-kltn/Bao_Cao_KLTN_23520649_23521307_Draft.docx) kèm 5 hình vẽ 300 DPI.
+- Đã hoàn thiện bản thảo Chương 1–6 cùng Phụ lục A (`GT-PROTOCOL-BOOK-V2`) và xuất bản nháp Word chuẩn UIT tại [`../ban-thao-kltn/Bao_Cao_KLTN_23520649_23521307_Draft.docx`](../ban-thao-kltn/Bao_Cao_KLTN_23520649_23521307_Draft.docx) kèm **18 hình minh họa** (5 sơ đồ/biểu đồ kỹ thuật 300 DPI và 13 ảnh chụp/bảng ghép giao diện web thực tế tại Mục 4.5 và Mục 5.5–5.6, bao gồm cả luồng duyệt HITL 2 cột `7` ca thực tế) và **23 bảng biểu**.
+- Đã ghi nhận phiên thao tác HITL người thật trên tập Eval `book-challenge-v1` tại `outputs/challenge-benchmark-2026-11-19/hitl-session-2026-12-01.json` (`47,33 giây`, `6,76 giây/quyết định`), nâng F1 từ `96,89%` lên `99,14%` và giảm MAE sản phẩm thêm `61,2%` xuống `23.787,88 ₫`.
 - Đã bổ sung hàm tính **Cohen's kappa** (`computeInterAnnotatorAgreement` trong `src/research/reviewPackets.js`) và lệnh CLI kiểm tra đối chiếu nhãn [`../../scripts/adjudicateGroundTruth.mjs`](../../scripts/adjudicateGroundTruth.mjs) (`npm run gt:compare`).
 
 ### 2.4 Bộ đánh giá mô phỏng thử thách `book-challenge-v1` (RQ1 / RQ2 / RQ3)
@@ -74,7 +75,7 @@ Nhằm khắc phục hạn chế của bộ `book-pilot-v1` (thiếu ca khó gâ
 | **Giai đoạn 3:** Xây dựng & thử nghiệm | Thử nghiệm & so sánh GT | Huy (HT: Quốc) | **Xong mô phỏng / Chờ GT (~55%)** | Đã chạy `book-pilot-v1` & `book-challenge-v1`; **còn thiếu:** chạy đối chiếu trên GT 266 dòng đã duyệt và phiên HITL người thật. |
 | **Giai đoạn 3:** Xây dựng & thử nghiệm | Phân tích kết quả thử nghiệm | Quốc (HT: Huy) | Xong mô phỏng (~65%) | Đã giải trình RQ1–RQ3, Bootstrap & ablation trên `book-challenge-v1`; sẽ hoàn thiện sau khi có GT 266 dòng & HITL. |
 | **Giai đoạn 4:** Hoàn thiện & báo cáo | Hoàn thiện hệ thống | Quốc (HT: Huy) | Cơ bản xong (~85%) | Còn phần cấu hình `sourceProfiles` qua UI và tối ưu tải lớn (đã ghi thành giới hạn/hướng phát triển). |
-| **Giai đoạn 4:** Hoàn thiện & báo cáo | Viết báo cáo | Huy + Quốc | **Bản nháp đầy đủ (~60%)** | Đã xuất Word Chương 1–6 + Phụ lục A (`Bao_Cao_KLTN_..._Draft.docx`); cần mở rộng thêm nguồn khảo sát Chương 2, bổ sung kết quả GT/HITL Chương 5–6 và kiểm đếm đủ 50–100 trang chuẩn UIT. |
+| **Giai đoạn 4:** Hoàn thiện & báo cáo | Viết báo cáo | Huy + Quốc | **Bản nháp đầy đủ (~78%)** | Đã xuất Word Chương 1–6 + Phụ lục A (`Bao_Cao_KLTN_..._Draft.docx`) kèm 18 hình (gồm cả HITL thực tế) và 23 bảng; còn bổ sung kết quả GT 266 dòng và kiểm đếm đủ 50–100 trang chuẩn UIT. |
 | **Giai đoạn 4:** Hoàn thiện & báo cáo | Làm slide thuyết trình | Huy + Quốc | Chưa bắt đầu (0%) | Thực hiện sau khi hoàn tất báo cáo cuối kỳ. |
 | **Giai đoạn 5:** Tổng kết | Kiểm tra báo cáo + slide + hệ thống + dữ liệu | Huy + Quốc | Đang kiểm tra định kỳ (~30%) | Đã kiểm tra hệ thống (`247/247` tests, `0` errors & `0` warnings lint) và rà soát 2 agent kiểm toán; tổng duyệt lần cuối trước ngày bảo vệ. |
 
@@ -85,7 +86,7 @@ Nhằm khắc phục hạn chế của bộ `book-pilot-v1` (thiếu ca khó gâ
 1. **Ground Truth gán nhãn độc lập chưa hoàn thành (`approvedLabels = 0`):** Lệnh `npm run gt:compare` xác nhận thư mục `outputs/paper-gt-2026-10-28/` vẫn đang ở trạng thái `PENDING_ANNOTATOR_INPUT` (`266` dòng chưa điền `reviewerIdA`/`reviewerIdB`, chưa tính được Cohen's kappa thực tế). Mọi chỉ số trên dữ liệu 266 dòng do đó chưa có nhãn chuẩn độc lập được phê duyệt để công bố Precision/Recall chính thức.
 2. **Dữ liệu thực nghiệm vẫn là dữ liệu mô phỏng:** Cả bộ 5 workbook mô phỏng (`266` dòng) lẫn `book-pilot-v1` và `book-challenge-v1` (`KNOWN_BY_CONSTRUCTION`) đều là dữ liệu mô phỏng/thiết kế có đối chứng, **chưa có log đơn hàng thật từ doanh nghiệp/nhà sách ngoài nhóm**.
 3. **Thử nghiệm người dùng thật (HITL) và kiểm thử trình duyệt E2E:** Chưa ghi nhận biên bản phiên người dùng thực thao tác duyệt 7–11 ca nhập nhằng/combo trên trình duyệt thực tế.
-4. **Dàn trang Word & Phần tổng quan/biện luận cuối kỳ:** Chương 2 đã được tinh gọn và phân tích chuyên sâu theo **4 bài báo học thuật cốt lõi** gắn trực tiếp 1-1 với RQ1–RQ3 (Rahm & Bernstein 2001; Wang & Strong 1996; Köpcke, Thor & Rahm 2010 – FEVER; Konda et al. 2016 – Magellan) cùng 3 đặc tả kỹ thuật miền sách/sàn TMĐT và 3 tài liệu UIT/đề tài (gồm 10 tài liệu tham khảo chuẩn IEEE); Chương 5–6 cần cập nhật thêm kết quả sau khi hoàn tất gán nhãn độc lập & HITL, và bản Word cuối cần rà soát độ dài đạt tối thiểu 50 trang nội dung theo `HinhThucTrinhBayKLTN.docx`.
+4. **Dàn trang Word & Phần tổng quan/biện luận cuối kỳ:** Chương 2 đã được nâng cấp hoàn chỉnh theo mạch tiến hóa từ **4 bài báo nền tảng (1996–2016)** (`Rahm & Bernstein 2001`, `Wang & Strong 1996`, `FEVER 2010`, `Magellan 2016`) đến **5 công trình hiện đại 2018–2025** (`DeepMatcher SIGMOD 2018`, `Ditto PVLDB 2020`, `Valentine ICDE 2021`, `CleanML ICDE 2021`, `Peeters et al. EDBT 2025`) cùng 3 đặc tả sàn/sách và 3 tài liệu UIT (**15 tài liệu chuẩn IEEE**); Chương 5–6 cần cập nhật thêm kết quả sau khi hoàn tất gán nhãn độc lập & HITL, và bản Word cuối rà soát trực tiếp trên Microsoft Word để bảo đảm trong khung 50–100 trang nội dung theo `HinhThucTrinhBayKLTN.docx`.
 
 ---
 

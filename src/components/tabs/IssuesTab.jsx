@@ -10,13 +10,17 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { GROUP_LABELS } from "../../logic/qualityRules";
+import { buildDataQualityScorecard } from "../../logic/dataQualityScorecard";
 import { SeverityBadge } from "../common/Badge";
+import { HelpTip } from "../common/HelpTip";
 
 export function IssuesTab({
   integratedRows,
   issueGroupFilter,
   setIssueGroupFilter,
+  qualityScorecard,
 }) {
+  const scorecard = qualityScorecard || buildDataQualityScorecard(integratedRows || []);
   const allIssueRows = integratedRows.filter((r) => r.issues && r.issues.length > 0);
   const issueRowsByGroup =
     issueGroupFilter === "ALL"
@@ -42,6 +46,52 @@ export function IssuesTab({
 
   return (
     <div className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
+      {scorecard.totalRows > 0 && (
+        <section aria-label="Bảng điểm chất lượng dữ liệu đầu ra" className="p-4 sm:p-5 bg-slate-50/70 border-b border-slate-200 space-y-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                <span>Bảng điểm chất lượng dữ liệu đầu ra (5 chiều)</span>
+                <HelpTip text="Đo mức độ tuân thủ hợp đồng dữ liệu và sẵn sàng hạch toán đầu ra trên thang 0–100% (kế thừa khung Wang & Strong / ISO 25012). Bổ trợ kiểm toán vận hành; không tự thay thế chỉ số Precision/Recall trên Ground Truth." />
+              </h3>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Điểm tổng hợp: <strong className="font-mono text-indigo-700">{scorecard.overallScore}%</strong>{" "}
+                <span className="text-slate-400">(Cơ sở trước chuẩn hóa/đối chiếu: {scorecard.rawOverallScore}%)</span>
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+              <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Đã tự sửa: <strong className="font-mono">{scorecard.triage.autoFixedCount}</strong>
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                Cần bạn xem: <strong className="font-mono">{scorecard.triage.needsConfirmationCount}</strong>
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+                Đã gắn cờ: <strong className="font-mono">{scorecard.triage.flaggedOnlyCount}</strong>
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            {scorecard.dimensions.map((dim) => {
+              const barColor =
+                dim.score >= 95 ? "bg-emerald-500" : dim.score >= 80 ? "bg-indigo-500" : "bg-amber-500";
+              return (
+                <div key={dim.key} className="bg-white border border-slate-200 rounded-lg p-3 flex flex-col justify-between gap-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="text-[11px] font-bold text-slate-700 leading-snug">{dim.label}</span>
+                    <span className="text-sm font-black font-mono text-slate-900 shrink-0">{dim.score}%</span>
+                  </div>
+                  <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+                    <div className={`h-full rounded-full ${barColor}`} style={{ width: `${Math.min(100, Math.max(0, dim.score))}%` }} />
+                  </div>
+                  <p className="text-[10.5px] text-slate-500 leading-snug break-words">{dim.detail}</p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
       {allIssueRows.length === 0 ? (
         <div className="p-12 text-center">
           <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-3">

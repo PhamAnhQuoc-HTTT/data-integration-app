@@ -22,24 +22,25 @@ export function InventoryTab({ result, catalogFile }) {
         <HelpTip text="Giữ nguyên cột master gốc, thêm cột SL giảm và tồn sau bán. Chỉ trừ các đơn hoàn thành đã liên kết, đủ mã đơn, ngày và số lượng hợp lệ." />
       </h3>
     </div>
-    <label className="block text-xs font-semibold text-slate-700">
-      <span className="inline-flex items-center gap-1.5">
-        <span>Cột tồn đầu kỳ trong master</span>
+    <div className="text-xs font-semibold text-slate-700">
+      <div className="flex items-center gap-1.5">
+        <label htmlFor="master-stock-col">Cột tồn đầu kỳ trong master</label>
         <HelpTip text="Chọn đúng cột tồn đầu kỳ trong master (ví dụ cột 'SL'). Không chọn cột số lượng bán hay cột chi nhánh." />
-      </span>
-      <select aria-label="Cột tồn đầu kỳ trong master" value={stockColumn} onChange={event => { setStockColumn(Number(event.target.value)); setAcknowledged(false); setExportError(''); }} className="block mt-2 w-full sm:max-w-md border border-slate-300 rounded-lg p-2 bg-white">
+      </div>
+      <select id="master-stock-col" aria-label="Cột tồn đầu kỳ trong master" value={stockColumn} onChange={event => { setStockColumn(Number(event.target.value)); setAcknowledged(false); setExportError(''); }} className="block mt-2 w-full sm:max-w-md border border-slate-300 rounded-lg p-2 bg-white">
         <option value={-1}>Chọn cột tồn đầu kỳ</option>
         {catalogFile.headers.map((header, i) => <option key={i} value={i}>{header || '(Cột không có tên)'} — cột {i + 1}</option>)}
       </select>
-    </label>
+    </div>
     {stockColumn < 0 && <p className="text-xs text-amber-800">Chưa chọn được cột tồn kho.</p>}
     {calculation?.error && <p role="alert" className="text-xs text-rose-700">{calculation.error}</p>}
-    <label className="flex items-start gap-2 text-xs text-slate-700"><input type="checkbox" checked={acknowledged} onChange={event => setAcknowledged(event.target.checked)} className="mt-0.5 accent-indigo-600" />
-      <span className="inline-flex items-center gap-1.5 flex-wrap">
+    <div className="flex items-start gap-1.5 text-xs text-slate-700 flex-wrap sm:flex-nowrap">
+      <label className="inline-flex items-start gap-2 cursor-pointer">
+        <input type="checkbox" checked={acknowledged} onChange={event => setAcknowledged(event.target.checked)} className="mt-0.5 accent-indigo-600" />
         <span>Tôi xác nhận đây là tồn đầu kỳ chưa trừ các đơn tải lên, các kênh dùng chung tập tồn này và không dùng tồn sau bán để trừ lại cùng bộ đơn.</span>
-        <HelpTip text="Chưa tính nhập hàng, điều chuyển, hàng đang giao hay hoàn nhập. Dòng chờ đối soát không tự trừ; tồn âm được giữ nguyên để cảnh báo sai lệch." />
-      </span>
-    </label>
+      </label>
+      <HelpTip text="Chưa tính nhập hàng, điều chuyển, hàng đang giao hay hoàn nhập. Dòng chờ đối soát không tự trừ; tồn âm được giữ nguyên để cảnh báo sai lệch." />
+    </div>
     {proposal && <>
       <p className="text-xs text-slate-700" role="status">SL giảm: <strong>{proposal.summary.deductedQuantity}</strong> · Chờ đối soát: <strong>{proposal.summary.pendingCount} dòng</strong> · Tồn âm: <strong>{proposal.summary.negativeCount} dòng</strong>.</p>
       <div className="overflow-auto max-h-96 rounded-lg border border-slate-200"><table className="text-xs w-full min-w-[640px] text-left"><thead className="sticky top-0 z-10 bg-slate-100"><tr><th className="p-2">Mã master</th><th className="p-2">Tồn đầu kỳ</th><th className="p-2">SL giảm</th><th className="p-2">Tồn đề xuất</th><th className="p-2">Đối soát</th></tr></thead>

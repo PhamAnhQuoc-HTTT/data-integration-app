@@ -35,7 +35,7 @@ export function Header({
               </span>
             </div>
             <h1 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-tight mt-0.5">
-              Hệ Thống Tích Hợp & Quản Trị Chất Lượng Dữ Liệu Bán Hàng Đa Nguồn
+              Hệ Thống Tích Hợp & Kiểm Soát Chất Lượng Dữ Liệu Bán Hàng Đa Nguồn
             </h1>
             <p className="text-[11.5px] text-slate-500 font-mono hidden md:block break-words">
               Multi-source Sales Data Integration and Data Quality Management System

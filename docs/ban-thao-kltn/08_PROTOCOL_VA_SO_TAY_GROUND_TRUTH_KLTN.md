@@ -11,7 +11,7 @@
 ## 1 Phân biệt ba khái niệm nền tảng
 
 Khi đối chiếu một dòng giao dịch bán hàng, người gán nhãn phải tách bạch tuyệt đối:
-1. **Thực thể gốc trong thế giới sạch (Latent Clean Truth):** Chỉ biết trước khi dữ liệu được sinh từ nguồn sạch có lưu lineage (ví dụ `KNOWN_BY_CONSTRUCTION` ở bộ dữ liệu tổng hợp).
+1. **Thực thể gốc ở dữ liệu chuẩn trước lỗi (Latent Clean Truth):** Chỉ biết trước khi dữ liệu tổng hợp được chèn nhiễu có lưu nguồn gốc sinh (ví dụ `KNOWN_BY_CONSTRUCTION` ở bộ dữ liệu tổng hợp).
 2. **Bằng chứng quan sát được trên dòng dữ liệu nguồn (Observed Evidence):** Những thông tin thực sự hiện diện trong file nguồn (`ma_dinh_danh`, `ten_sp`, `phan_loai`, `thuong_hieu`, `gia`, `sourceCodeType`) kèm bảng Crosswalk hợp lệ đã công bố từ trước.
 3. **Trạng thái vận hành của thuật toán (Matcher Output):** `MATCHED_EXACT`, `NEEDS_CONFIRMATION`, `UNRESOLVED`. **Tuyệt đối không dùng `NEEDS_CONFIRMATION` làm nhãn Ground Truth**, vì đó chỉ là quyết định ngưỡng của một thuật toán cụ thể chứ không phải quan hệ đúng/sai của thế giới thực.
 
@@ -33,6 +33,8 @@ Theo mô hình thư mục học chuẩn quốc tế (Open Library [TL5](TAI_LIEU
 
 ## 3 Định nghĩa ba lớp nhãn RQ2: `MATCH`, `NO_MATCH`, `UNDETERMINED`
 
+Bảng A.1 quy định chi tiết điều kiện bắt buộc, giá trị `expectedEntityId` và yêu cầu bằng chứng đối với ba lớp nhãn đánh giá cho bài toán đối chiếu thực thể.
+
 | Nhãn | Điều kiện áp dụng bắt buộc | Trường `expectedEntityId` | Bằng chứng (`evidence`) & Ghi chú (`notes`) bắt buộc |
 | :--- | :--- | :---: | :--- |
 | **`MATCH`** | Thông tin quan sát trong dòng giao dịch (và Crosswalk có phạm vi nguồn, nếu áp dụng) đủ để xác lập **duy nhất 1 bản ghi** trong Master Catalog đã khóa, đồng thời **không vi phạm** bất kỳ xung đột nào về tập, kiểu bìa, ngôn ngữ, ấn bản hay combo. | `"ID:<mã_catalog>"` *(hoặc ID bản ghi tương ứng)* | Phải điền mảng `evidence` (khác rỗng), ghi rõ `source` (Catalog / bản sạch / trang NXB), `location` (số dòng) và `reason` (khớp thuộc tính nào). |
@@ -42,6 +44,8 @@ Theo mô hình thư mục học chuẩn quốc tế (Open Library [TL5](TAI_LIEU
 ---
 
 ## 4 Quy tắc xử lý 5 trường hợp đặc thù của ngành sách
+
+Bảng A.2 hướng dẫn cách phân xử thống nhất năm tình huống biến thể thường gặp trong ngành sách để bảo đảm hai người gán nhãn áp dụng cùng một tiêu chuẩn.
 
 | Trường hợp đặc thù | Quy tắc phân xử của người gán nhãn | Ví dụ áp dụng |
 | :--- | :--- | :--- |
@@ -96,7 +100,7 @@ Theo mô hình thư mục học chuẩn quốc tế (Open Library [TL5](TAI_LIEU
     "finalDecision": "NO_MATCH",
     "finalExpectedEntityId": null,
     "adjudicatedBy": "PhamAnhQuoc & TranThanhHuy",
-    "adjudicationEvidence": [{ "source": "Danh_Muc_Sach_Master.xlsx", "location": "Toàn bộ 57 dòng", "reason": "Catalog chỉ có sách lẻ, thiếu BOM cho Combo theo mục A.4.5 Protocol" }],
+    "adjudicationEvidence": [{ "source": "Danh_Muc_Sach_Master.xlsx", "location": "Toàn bộ 57 dòng", "reason": "Catalog chỉ có sách lẻ, thiếu BOM cho Combo theo trường hợp 5 trong Bảng A.2 (Mục A.4)" }],
     "adjudicatedAt": "2026-11-22T20:30:00+07:00"
   },
   "reviewStatus": "APPROVED"

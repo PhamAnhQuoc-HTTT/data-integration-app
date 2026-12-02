@@ -1,0 +1,427 @@
+{
+  "policyVersion": "sales-contract-v2-2026-10-26",
+  "sourceHashes": [
+    {
+      "file": "Danh_Muc_Sach_Master_Chuan_Hoa_inventory.xlsx",
+      "sha256": "3a88336cd353a29573950e2bb37401072615c0c39385c908765ccb3b42f72d86"
+    },
+    {
+      "file": "Don_Hang_Lazada_final.xlsx",
+      "sha256": "619350a798e7e27fbd1b98c62e25bc20b2d4a706169b02073422787bfc42872c"
+    },
+    {
+      "file": "Don_Hang_POS_final.xlsx",
+      "sha256": "0ad6e7739af0697a415f53271e26d249c3ea125d4cef8c71d22e015e9c4f3288"
+    },
+    {
+      "file": "Don_Hang_Shopee_final.xlsx",
+      "sha256": "2b20ea3065d995059ecb566c434127e674a55bcf32d7fd4bb791bf7a08f18fec"
+    },
+    {
+      "file": "Don_Hang_TikTok_Shop_final.xlsx",
+      "sha256": "62d67b3dfedeaa2f57116c0e16d2411157810f0f5bb9cf2d235f462d9c9551cb"
+    }
+  ],
+  "rows": 266,
+  "linked": 255,
+  "pending": 0,
+  "unlinked": 11,
+  "revenueTotal": 26644760,
+  "businessReports": {
+    "total": 26644760,
+    "byChannel": [
+      {
+        "channel": "Lazada",
+        "amount": 3380120
+      },
+      {
+        "channel": "POS",
+        "amount": 9021099
+      },
+      {
+        "channel": "Shopee",
+        "amount": 10689572
+      },
+      {
+        "channel": "TikTok Shop",
+        "amount": 3553969
+      }
+    ],
+    "byProduct": [
+      {
+        "canonicalEntityId": "ID:9786041200186",
+        "title": "Cà Phê Cùng Tony (Bản thường)",
+        "quantity": 10,
+        "amount": 572400
+      },
+      {
+        "canonicalEntityId": "ID:9786043950557",
+        "title": "Liệu Có Sai Lầm Khi Tìm Kiếm Cuộc Gặp Gỡ Định Mệnh Trong Dungeon? - Tập 1 (Bản thường)",
+        "quantity": 10,
+        "amount": 703200
+      },
+      {
+        "canonicalEntityId": "ID:9786043950458",
+        "title": "Re:Zero - Bắt Đầu Lại Ở Thế Giới Khác - Tập 1 (Bản thường)",
+        "quantity": 6,
+        "amount": 364160
+      },
+      {
+        "canonicalEntityId": "ID:9786047200285",
+        "title": "Quốc Gia Khởi Nghiệp (Bản thường)",
+        "quantity": 3,
+        "amount": 290400
+      },
+      {
+        "canonicalEntityId": "ID:9786045200322",
+        "title": "Khéo Ăn Nói Sẽ Có Được Thiên Hạ (Bản thường)",
+        "quantity": 2,
+        "amount": 215960
+      },
+      {
+        "canonicalEntityId": "ID:9786045200421",
+        "title": "Đi Tìm Lẽ Sống (Bản thường)",
+        "quantity": 6,
+        "amount": 512700
+      },
+      {
+        "canonicalEntityId": "ID:9786045200261",
+        "title": "Vợ Nhặt (Bản thường)",
+        "quantity": 13,
+        "amount": 889200
+      },
+      {
+        "canonicalEntityId": "ID:9786041200155",
+        "title": "Mắt Biếc (Bản thường)",
+        "quantity": 6,
+        "amount": 704280
+      },
+      {
+        "canonicalEntityId": "ID:9786042005269",
+        "title": "Spy x Family - Tập 1 (Bản thường)",
+        "quantity": 16,
+        "amount": 1089140
+      },
+      {
+        "canonicalEntityId": "ID:9786042001995",
+        "title": "Thanh Gươm Diệt Quỷ - Demon Slayer - Tập 1 (Bản thường)",
+        "quantity": 1,
+        "amount": 69000
+      },
+      {
+        "canonicalEntityId": "ID:9786047200148",
+        "title": "Tâm Lý Học Đám Đông (Bản thường)",
+        "quantity": 5,
+        "amount": 373960
+      },
+      {
+        "canonicalEntityId": "ID:9786041200223",
+        "title": "Chainsaw Man - Tập 1 (Bản thường)",
+        "quantity": 8,
+        "amount": 667880
+      },
+      {
+        "canonicalEntityId": "ID:9786045200032",
+        "title": "Chuyện Con Mèo Dạy Hải Âu Bay (Bản thường)",
+        "quantity": 5,
+        "amount": 365800
+      },
+      {
+        "canonicalEntityId": "ID:9786045200537",
+        "title": "Tắt Đèn (Bản thường)",
+        "quantity": 13,
+        "amount": 973300
+      },
+      {
+        "canonicalEntityId": "ID:9786045200315",
+        "title": "Điểm Đến Của Cuộc Đời (Bản thường)",
+        "quantity": 9,
+        "amount": 803240
+      },
+      {
+        "canonicalEntityId": "ID:9786043950410",
+        "title": "Sword Art Online 001 - Aincrad (Bản thường)",
+        "quantity": 8,
+        "amount": 583540
+      },
+      {
+        "canonicalEntityId": "ID:9786041000870",
+        "title": "Nhà Lãnh Đạo Không Chức Danh (Bản thường)",
+        "quantity": 5,
+        "amount": 446000
+      },
+      {
+        "canonicalEntityId": "ID:9786045200353",
+        "title": "Bài Học Diệu Kỳ Từ Cây Táo (Bản thường)",
+        "quantity": 16,
+        "amount": 1244520
+      },
+      {
+        "canonicalEntityId": "ID:9786041273955",
+        "title": "Tôi Thấy Hoa Vàng Trên Cỏ Xanh (Bản thường)",
+        "quantity": 8,
+        "amount": 768060
+      },
+      {
+        "canonicalEntityId": "ID:9786045200292",
+        "title": "Vì Con Gái Tôi Có Thể Đánh Bại Cả Ma Vương - Tập 1 (Bản thường)",
+        "quantity": 4,
+        "amount": 281949
+      },
+      {
+        "canonicalEntityId": "ID:9786042004965",
+        "title": "One Punch Man - Tập 2 (Bản thường)",
+        "quantity": 9,
+        "amount": 616930
+      },
+      {
+        "canonicalEntityId": "ID:9786042003045",
+        "title": "Dragon Ball Super - Tập 1 (Tái bản)",
+        "quantity": 13,
+        "amount": 1064845
+      },
+      {
+        "canonicalEntityId": "ID:9786045200131",
+        "title": "Hoàng Tử Bé (Bản thường)",
+        "quantity": 5,
+        "amount": 414320
+      },
+      {
+        "canonicalEntityId": "ID:9786045200476",
+        "title": "Nghĩ Giàu Làm Giàu (Bản thường)",
+        "quantity": 5,
+        "amount": 335000
+      },
+      {
+        "canonicalEntityId": "ID:9786041200179",
+        "title": "Cha Giàu Cha Nghèo (Bản thường)",
+        "quantity": 3,
+        "amount": 363520
+      },
+      {
+        "canonicalEntityId": "ID:9786045200445",
+        "title": "Muôn Kiếp Nhân Sinh (Bản thường)",
+        "quantity": 3,
+        "amount": 163000
+      },
+      {
+        "canonicalEntityId": "ID:9786045200278",
+        "title": "Bố Già (Bản thường)",
+        "quantity": 7,
+        "amount": 530030
+      },
+      {
+        "canonicalEntityId": "ID:9786042001063",
+        "title": "Dế Mèn Phiêu Lưu Ký (Bản thường)",
+        "quantity": 4,
+        "amount": 383400
+      },
+      {
+        "canonicalEntityId": "ID:9786042002121",
+        "title": "One Piece - Tập 100 (Bản thường)",
+        "quantity": 4,
+        "amount": 386520
+      },
+      {
+        "canonicalEntityId": "ID:9786045200438",
+        "title": "Totto-chan Bên Cửa Sổ (Bản thường)",
+        "quantity": 4,
+        "amount": 392560
+      },
+      {
+        "canonicalEntityId": "ID:9786045200506",
+        "title": "Sapiens - Lược Sử Loài Người (Bản thường)",
+        "quantity": 5,
+        "amount": 392520
+      },
+      {
+        "canonicalEntityId": "ID:9786045200124",
+        "title": "Tuổi Trẻ Đáng Giá Bao Nhiêu (Bản thường)",
+        "quantity": 6,
+        "amount": 676440
+      },
+      {
+        "canonicalEntityId": "ID:9786045200407",
+        "title": "Nhà Giả Kim (Bản thường)",
+        "quantity": 3,
+        "amount": 298560
+      },
+      {
+        "canonicalEntityId": "ID:9786047200568",
+        "title": "Bản Đồ Cảm Xúc (Bản thường)",
+        "quantity": 7,
+        "amount": 417756
+      },
+      {
+        "canonicalEntityId": "ID:9786045200049",
+        "title": "Chiếc Th thuyền Ngoài Xa (Bản thường)",
+        "quantity": 6,
+        "amount": 286000
+      },
+      {
+        "canonicalEntityId": "ID:9786049500141",
+        "title": "Mãi Mãi Tuổi Hai Mươi (Bản đặc biệt)",
+        "quantity": 7,
+        "amount": 709780
+      },
+      {
+        "canonicalEntityId": "ID:9786045200544",
+        "title": "Rừng Na Uy (Bản thường)",
+        "quantity": 2,
+        "amount": 158000
+      },
+      {
+        "canonicalEntityId": "ID:9786042001131",
+        "title": "Dragon Ball Super - Tập 2 (Bản thường)",
+        "quantity": 2,
+        "amount": 167000
+      },
+      {
+        "canonicalEntityId": "ID:9786041200339",
+        "title": "Trên Đường Băng (Bản thường)",
+        "quantity": 5,
+        "amount": 421520
+      },
+      {
+        "canonicalEntityId": "ID:9786045200360",
+        "title": "Bước Chậm Lại Giữa Thế Gian Vội Vã (Bản thường)",
+        "quantity": 7,
+        "amount": 826000
+      },
+      {
+        "canonicalEntityId": "ID:9786041200346",
+        "title": "Fire Force - Biệt Đội Lính Cứu Hỏa - Tập 1 (Bản thường)",
+        "quantity": 3,
+        "amount": 273000
+      },
+      {
+        "canonicalEntityId": "ID:9786045200483",
+        "title": "Sức Mạnh Của Hiện Tại (Bản thường)",
+        "quantity": 9,
+        "amount": 528800
+      },
+      {
+        "canonicalEntityId": "ID:9786045200162",
+        "title": "Hạt Giống Tâm Hồn (Bản thường)",
+        "quantity": 1,
+        "amount": 115000
+      },
+      {
+        "canonicalEntityId": "ID:9786045200513",
+        "title": "Đọc Vị Bất Kỳ Ai (Bản thường)",
+        "quantity": 4,
+        "amount": 425200
+      },
+      {
+        "canonicalEntityId": "ID:9786042000691",
+        "title": "Naruto - Tập 1: Uzumaki Naruto (Bản thường)",
+        "quantity": 1,
+        "amount": 110000
+      },
+      {
+        "canonicalEntityId": "ID:9786045200209",
+        "title": "Kafka Bên Bờ Biển (Bản thường)",
+        "quantity": 3,
+        "amount": 239800
+      },
+      {
+        "canonicalEntityId": "ID:9786047200469",
+        "title": "Tư Duy Nhanh Và Chậm (Bản thường)",
+        "quantity": 3,
+        "amount": 299000
+      },
+      {
+        "canonicalEntityId": "ID:9786045200384",
+        "title": "Đắc Nhân Tâm (Tái bản 2025)",
+        "quantity": 4,
+        "amount": 340400
+      },
+      {
+        "canonicalEntityId": "ID:9786041000702",
+        "title": "Kinh Tế Học Hài Hước (Bản thường)",
+        "quantity": 9,
+        "amount": 377190
+      },
+      {
+        "canonicalEntityId": "ID:9786043950090",
+        "title": "Overlord - Tập 1: Bất Tử Vương (Bản thường)",
+        "quantity": 6,
+        "amount": 759920
+      },
+      {
+        "canonicalEntityId": "ID:9786045200254",
+        "title": "Số Đỏ (Bản thường)",
+        "quantity": 5,
+        "amount": 496680
+      },
+      {
+        "canonicalEntityId": "ID:9786045200056",
+        "title": "Người Giàu Có Nhất Thành Babylon (Bản thường)",
+        "quantity": 3,
+        "amount": 186760
+      },
+      {
+        "canonicalEntityId": "ID:9786041200391",
+        "title": "Cho Tôi Xin Một Vé Đi Tuổi Thơ (Bản thường)",
+        "quantity": 3,
+        "amount": 115920
+      },
+      {
+        "canonicalEntityId": "ID:9786042003731",
+        "title": "Chú Thuật Hồi Chiến - Jujutsu Kaisen - Tập 1 (Bản thường)",
+        "quantity": 1,
+        "amount": 49500
+      },
+      {
+        "canonicalEntityId": "ID:9786045200247",
+        "title": "Lão Hạc (Bản thường)",
+        "quantity": 2,
+        "amount": 123500
+      }
+    ],
+    "byMonth": [
+      {
+        "month": "2025-07",
+        "amount": 23529564
+      }
+    ],
+    "unallocatedProduct": 1281700,
+    "unallocatedPeriod": 3115196
+  },
+  "governanceAudit": {
+    "rawRevenueTotal": 34266412,
+    "cleanRevenueTotal": 26644760,
+    "cancelledRevenuePrevented": 5711312,
+    "revenueDiscrepancyPrevented": 7621652,
+    "unconfirmedRevenue": 1910340,
+    "duplicateReviewRevenue": 0,
+    "duplicateRevenueDiscrepancy": 245640,
+    "excludedRowsCount": 55,
+    "rawUniqueTitlesCount": 55,
+    "cleanUniqueProductsCount": 64,
+    "productFragmentationReduced": 0
+  },
+  "dateValidity": {
+    "VALID_CONFIRMED": 238,
+    "AMBIGUOUS_LOCALE": 17,
+    "INVALID": 11
+  },
+  "inventory": {
+    "deductedQuantity": 271,
+    "pendingCount": 72,
+    "negativeCount": 0
+  },
+  "export": {
+    "columns": 41,
+    "rows": 266,
+    "sheetNames": [
+      "Ket_Qua_Tich_Hop",
+      "Bao_Cao_Kenh",
+      "Bao_Cao_San_Pham",
+      "Bao_Cao_Thang",
+      "Doi_Soat_Bao_Cao"
+    ],
+    "orderIdsPreserved": true
+  },
+  "limitation": "Functional and contract reconciliation only. Owner scenario annotations are not approved row-level Ground Truth; no real-data matching precision claimed."
+}

@@ -1,85 +1,99 @@
 # Chương 1 Mở đầu
 
-Khóa luận thực hiện đề tài “Thiết kế và đánh giá hệ thống tích hợp và kiểm soát chất lượng dữ liệu bán hàng đa nguồn” (tiếng Anh: “Design and evaluation of a multi-source sales data integration and data quality management system”) theo Quyết định giao đề tài số `1264/QĐ-ĐHCNTT` ngày `07/10/2026` của Trường Đại học Công nghệ Thông tin – ĐHQG-HCM, tuân thủ quy định hình thức trình bày khóa luận của Khoa Hệ thống Thông tin [1], [2] và khung mục tiêu nghiên cứu tại đề cương chi tiết [3]. Chương này trình bày bối cảnh bài toán, động cơ nghiên cứu, mục tiêu, ba câu hỏi nghiên cứu cốt lõi, phạm vi áp dụng trên ngành hàng sách, phương pháp tiếp cận và cấu trúc tổng thể của báo cáo.
+Khóa luận thực hiện đề tài **“Thiết kế và đánh giá hệ thống tích hợp và kiểm soát chất lượng dữ liệu bán hàng đa nguồn”** (tên tiếng Anh: *Design and evaluation of a multi-source sales data integration and data quality management system*) theo Quyết định giao đề tài số `1264/QĐ-ĐHCNTT` ngày `07/10/2026` của Trường Đại học Công nghệ Thông tin – ĐHQG-HCM, tuân thủ quy cách trình bày của Khoa Hệ thống Thông tin [1], [2] và phạm vi đề cương chi tiết đã được phê duyệt [3]. Chương này trình bày bối cảnh bài toán thực tế, lý do chọn đề tài, mục tiêu, ba câu hỏi nghiên cứu, phạm vi áp dụng và bố cục báo cáo.
 
-## 1.1 Bài toán nghiên cứu
+## 1.1. Bài toán nghiên cứu
 
-Một đơn vị bán lẻ có thể bán hàng tại cửa hàng, trên website và trên nhiều sàn thương mại điện tử. Để tổng hợp hoạt động bán hàng, đơn vị cần kết hợp dữ liệu giao dịch với danh mục sản phẩm và các bảng tham chiếu. Tuy nhiên, các nguồn có thể biểu diễn cùng thông tin bằng những tên cột, mã sản phẩm, định dạng số, ngày tháng và trạng thái khác nhau. Việc nối các tệp theo tên cột hoặc mã nhìn giống nhau có thể tạo ra liên kết và tổng hợp không phù hợp với ý nghĩa nghiệp vụ.
+Hoạt động bán lẻ hiện đại diễn ra song song trên nhiều kênh như cửa hàng trực tiếp (POS) và các sàn thương mại điện tử (Shopee, Lazada, TikTok Shop). Khi cần tổng hợp tình hình kinh doanh hoặc cập nhật tồn kho cuối kỳ về Danh mục sản phẩm chuẩn (Master Catalog), người bán phải xuất tệp Excel/CSV từ từng kênh rồi đối chiếu thủ công. Tuy nhiên, dữ liệu giữa các nguồn tồn tại bốn dạng khác biệt phổ biến dễ dẫn đến sai sót khi cộng gộp bằng bảng tính thông thường:
 
-Khóa luận nghiên cứu quá trình chuyển các bảng bán hàng không đồng nhất về một mô hình dữ liệu thống nhất, đồng thời giữ thông tin nguồn và các trường hợp chưa đủ căn cứ xử lý. Hệ thống cần trả lời ba vấn đề liên tiếp: cột nào và giá trị nào tương ứng với schema đích; bản ghi sản phẩm nào thuộc cùng một thực thể; dữ liệu sau xử lý ảnh hưởng như thế nào đến các báo cáo quản trị đã xác định.
+- **Khác biệt cấu trúc và tên cột:** Trong bộ dữ liệu thực nghiệm ngành sách của nhóm, file xuất Shopee có tới 44 cột, TikTok Shop 38 cột, Lazada 34 cột, trong khi POS chỉ có 10 cột. Cùng biểu diễn một thông tin nhưng tên gọi và phạm vi rất khác nhau: ngày đặt hàng được đặt là `Thời gian đặt hàng` (Shopee), `Created Time` (TikTok Shop), `createdAt` (Lazada) hoặc `Sale Date` (POS); một số báo cáo nội bộ còn trình bày dưới dạng bảng ngang chia cột theo từng chi nhánh thay vì từng dòng giao dịch.
+- **Bất đồng nhất về định dạng và dữ liệu lỗi:** Ngay trong cùng một tệp xuất từ sàn, cột thời gian có thể lẫn lộn giữa chuỗi tiêu chuẩn (`2025-07-04 08:17:00`), số serial của Excel (`45869.65417`), ngày tiếng Việt (`ngày 7 tháng 7 năm 2025`), ngày mơ hồ (`07/11/2025` có thể hiểu là ngày 7 tháng 11 hoặc ngày 11 tháng 7) và cả ngày không tồn tại (`2025-07-32` ở hóa đơn `POS-2025-005`). Ngoài ra, các mã đơn hàng dài 18 chữ số trên TikTok Shop dễ bị Excel chuyển sang kiểu số thực làm mất các chữ số cuối nếu không giữ nguyên kiểu chuỗi.
+- **Xung đột định danh và biến thể sản phẩm sách:** Các kênh bán thường dùng mã SKU nội bộ khác nhau hoặc bị sai chữ số kiểm tra ISBN-13 (như mã `9786042005269`). Khi thiếu mã chuẩn để khớp chính xác và phải đối chiếu theo tên sách, những thay đổi nhỏ về **số tập**, **kiểu bìa (bìa mềm/bìa cứng)**, **lần tái bản**, **ngôn ngữ** hoặc **Combo nhiều cuốn** làm tách thành hai mặt hàng khác nhau. Chẳng hạn, *Spy x Family - Tập 1 (Bản thường)* có dòng bán lẻ (`Variant A`) và dòng bán bộ (`Variation = Combo`), hay *Đắc Nhân Tâm (Tái bản 2025)* phải được phân biệt với ấn bản cũ hoặc bìa cứng khi trừ tồn kho.
+- **Nhầm lẫn ngữ nghĩa tiền hàng và trạng thái hoàn/hủy:** Trên TikTok Shop, đơn mua *Spy x Family - Tập 1* ghi nhận tiền sản phẩm sau giảm giá (`SKU Subtotal After Discount`) là `67.500 ₫`, trong khi cột tổng thanh toán (`Order Amount`) là `98.175 ₫` vì đã cộng thêm phí vận chuyển và thuế. Tương tự, đơn Shopee `250712RSTKJXY` (*Hoàng Tử Bé*) có cột `Trạng thái đơn hàng` ghi `'Đã giao'` nhưng cột `Trạng thái Trả hàng/Hoàn tiền` lại ghi `'Đã hoàn tiền'` (`77.280 ₫`). Nếu chỉ nối bảng và cộng gộp theo trạng thái giao hàng, báo cáo doanh thu sẽ bị tính thừa cả tiền vận chuyển lẫn các đơn đã hoàn trả.
 
-Trong tình huống minh họa do nhóm đặt ra, một cửa hàng bán sách sử dụng mã nội bộ `BOOK-A17`, trong khi danh mục chuẩn dùng mã `ED-001`. Một nguồn khác thiếu mã nhưng có tên gần giống. Ngoài ra, một tên tác phẩm có thể xuất hiện ở bìa mềm, bìa cứng hoặc các tập khác nhau. Bài toán vì vậy cần xử lý cả khác biệt định dạng, quan hệ mã và ràng buộc định danh sản phẩm. Các ví dụ trên đóng vai trò là tình huống minh họa cho bài toán thiết kế kỹ thuật của khóa luận, không phải số liệu thống kê từ khảo sát thị trường.
+Từ thực tế trên, bài toán đặt ra là phải thiết kế được một quy trình khép kín chuyển đổi các bảng bán hàng không đồng nhất về một mô hình dữ liệu chuẩn thống nhất, vừa **giải thích được căn cứ của từng quyết định khớp sản phẩm/kiểm tra lỗi**, vừa **giữ nguyên dữ liệu gốc và các trường hợp chưa đủ thông tin** để người dùng kiểm chứng trước khi chốt báo cáo doanh thu và tồn kho.
 
-## 1.2 Động cơ và ý nghĩa của đề tài
+## 1.2. Động cơ và ý nghĩa của đề tài
 
-Nếu ánh xạ sai đơn giá thành tổng thanh toán, kết quả tính tiền có thể sai dù dữ liệu đọc được thành công. Nếu gộp hai ấn bản khác nhau chỉ vì tên tương đồng, báo cáo theo sản phẩm và đề xuất tồn kho có thể phân bổ sai. Nếu trạng thái chưa xác định bị coi là hoàn thành, tổng giá trị bán có thể khác kết quả mong đợi theo quy tắc quản trị của đơn vị.
+Về mặt thực tiễn, việc nhập liệu và đối chiếu đa nguồn thủ công trên Excel tốn nhiều thời gian và tiềm ẩn sai sót âm thầm: ánh xạ nhầm tổng đơn thành đơn giá làm đội doanh thu; gộp nhầm ấn bản sách làm sai số liệu bán chạy và lệch tồn kho; hoặc tính cả đơn hoàn tiền và đơn nhập lặp khiến số liệu tài chính không khớp khi đối soát cuối tháng. Bên cạnh đó, nhiều doanh nghiệp và hộ kinh doanh sách nhỏ ngại đưa dữ liệu doanh thu thô lên các nền tảng đám mây bên ngoài do lo ngại rò rỉ thông tin kinh doanh. Do đó, xây dựng một ứng dụng chạy hoàn toàn trên trình duyệt (client-side), minh bạch quy tắc xử lý và cho phép người dùng tự rà soát các ca nghi ngờ (Human-in-the-Loop – HITL) có tính ứng dụng trực tiếp.
 
-Đề tài tập trung xây dựng một quy trình xử lý có thể giải thích và kiểm tra được. Mỗi quyết định cần chỉ ra dữ liệu nguồn, quy tắc áp dụng, kết quả chuẩn hóa hoặc ứng viên liên kết, cùng những điều kiện chưa được đáp ứng. Giá trị thực tiễn dự kiến là giảm thao tác đối soát bảng tính trong phạm vi được hỗ trợ. Hiệu quả của quy trình được kiểm chứng thông qua bộ tiêu chí và giao thức thực nghiệm định lượng ở Chương 5 thay vì chỉ đánh giá qua tính năng giao diện.
+Về mặt học thuật trong ngành Hệ thống Thông tin, giá trị của khóa luận không nằm ở thao tác đọc tệp Excel thông thường mà ở việc **hình thức hóa bài toán tích hợp có kiểm soát chất lượng cho miền bán lẻ sách**, kết hợp nhiều tầng đối chiếu với ràng buộc đặc thù sản phẩm và đo lường định lượng hiệu quả từng thành phần qua thực nghiệm có đối chứng.
 
-## 1.3 Mục tiêu nghiên cứu
+## 1.3. Mục tiêu nghiên cứu
 
-Mục tiêu tổng quát là thiết kế, xây dựng và đánh giá hệ thống hỗ trợ tích hợp dữ liệu bán hàng từ các nguồn có cấu trúc và cách biểu diễn không đồng nhất, tạo dữ liệu có nguồn gốc rõ ràng cho các báo cáo quản trị cơ bản.
+### 1.3.1. Mục tiêu tổng quát
 
-Các mục tiêu cụ thể gồm xác định schema đích và hợp đồng dữ liệu nguồn; xây dựng quy tắc ánh xạ và chuẩn hóa; đối chiếu thực thể theo mã, Crosswalk và độ tương đồng tên có xét ràng buộc nghiệp vụ; hỗ trợ người dùng duyệt các liên kết chưa chắc chắn; phát hiện một số vấn đề chất lượng dữ liệu; và đánh giá đầu ra so với Ground Truth được xác lập độc lập.
+Thiết kế, xây dựng và đánh giá một hệ thống phần mềm chạy phía trình duyệt hỗ trợ tự động hóa quy trình tích hợp, chuẩn hóa, đối chiếu thực thể và kiểm soát chất lượng dữ liệu bán hàng từ nhiều nguồn không đồng nhất, tạo ra tập dữ liệu tích hợp có truy vết nguồn gốc rõ ràng phục vụ đối soát doanh thu bán hàng và đề xuất tồn kho.
 
-## 1.4 Câu hỏi nghiên cứu
+### 1.3.2. Mục tiêu cụ thể
 
-**RQ1:** Hệ thống đạt hiệu quả như thế nào trong việc ánh xạ và chuẩn hóa dữ liệu bán hàng không đồng nhất từ nhiều nguồn?
+1. Đặc tả mô hình dữ liệu chuẩn đích và bộ quy tắc ánh xạ lược đồ từ nhiều nguồn bán hàng khác nhau (Shopee, Lazada, TikTok Shop, POS và Danh mục chuẩn), kể cả trường hợp biến đổi bảng ngang đa chi nhánh (Unpivot), bảo đảm phân tách đúng đơn giá, tiền hàng dòng và tổng thanh toán cấp đơn hàng.
+2. Xây dựng luồng chuẩn hóa 7 nhóm đối tượng dữ liệu (mã định danh, văn bản, số và tiền tệ, thời gian kèm bằng chứng độ tin cậy ngày, phân loại kênh/trạng thái, cấu trúc bảng và bảng mã UTF-8) theo nguyên tắc bảo toàn dữ liệu gốc và không tự suy đoán giá trị thiếu.
+3. Thiết kế và đánh giá phương pháp đối chiếu thực thể nhiều tầng (*Exact ID* → *Crosswalk theo phạm vi nguồn* → *Fuzzy Token-Sort* có hàng rào kiểm tra đặc thù ngành sách) kết hợp các chiến lược ghép khi thiếu Danh mục chuẩn, giao diện xác nhận HITL cho các cặp chưa chắc chắn và cơ chế xuất `Crosswalk` tích lũy từ các quyết định đã duyệt để tái sử dụng cho các kỳ đối soát tiếp theo.
+4. Xây dựng bộ quy tắc kiểm soát chất lượng theo 6 nhóm vấn đề, phân rã theo 3 mức xử lý an toàn và **Mô hình Bảng điểm chất lượng dữ liệu đầu ra 5 chiều (DQ Scorecard, thang 0–100%)**, kết hợp phân loại rõ trạng thái giao dịch đủ điều kiện bán, đơn hủy/hoàn và bản ghi trùng lặp nhằm bảo vệ độ tin cậy của báo cáo doanh thu theo kênh/sản phẩm/kỳ và đề xuất tồn kho sau bán.
+5. Tổ chức thực nghiệm định lượng có đối chứng (thông qua thiết kế bộ dữ liệu thử thách tách rời họ sách `book-challenge-v1`, phiên thao tác HITL người thật và kiểm toán cài lỗi 4 sàn) để đo lường hiệu quả cải thiện chất lượng dữ liệu đầu ra và độ chính xác phân bổ doanh thu trên cả 3 câu hỏi nghiên cứu.
 
-RQ1 được đánh giá ở hai mức: sự đúng đắn của quan hệ cột nguồn–trường đích và sự đúng đắn của giá trị sau biến đổi. Số thao tác chuẩn hóa được thực hiện là thống kê hoạt động; để kết luận đúng cần đối chiếu các quan hệ và giá trị mong đợi đã gán nhãn.
+## 1.4. Câu hỏi nghiên cứu
 
-**RQ2:** Phương pháp đối chiếu thực thể nhiều tầng có cải thiện khả năng liên kết sản phẩm so với exact matching đơn giản hay không?
+Khóa luận tập trung trả lời ba câu hỏi nghiên cứu (Research Questions – RQ) liên tiếp nhau trong quy trình tích hợp:
 
-RQ2 so sánh các phương pháp trên cùng dữ liệu, danh mục và tập nhãn. Kết quả gồm liên kết đúng, liên kết sai, bỏ sót, trường hợp ngoài danh mục và công việc duyệt thủ công. Một phương pháp liên kết nhiều dòng hơn chỉ được coi là cải thiện khi chất lượng liên kết và chi phí duyệt được đánh giá theo tiêu chí đã xác định. Bên cạnh đối chứng khớp chính xác theo mã (Exact-only), khóa luận bổ sung cấu hình chỉ so khớp xấp xỉ theo tên (Fuzzy-only) và các cấu hình cắt bỏ thành phần (Ablation) nhằm phân tách rõ đóng góp của từng tầng đối chiếu.
+- **RQ1:** *Hệ thống đạt hiệu quả như thế nào trong việc ánh xạ lược đồ và chuẩn hóa dữ liệu bán hàng không đồng nhất từ nhiều nguồn?*
+- **RQ2:** *Phương pháp đối chiếu thực thể nhiều tầng (có bổ sung Crosswalk, ràng buộc miền sách và HITL) có cải thiện khả năng liên kết sản phẩm so với đối chiếu mã chính xác (Exact-only) và đối chiếu tên mờ đơn lẻ (Fuzzy-only) hay không?*
+- **RQ3:** *Việc tích hợp và kiểm soát chất lượng dữ liệu theo quy tắc nghiệp vụ ảnh hưởng như thế nào đến độ tin cậy của các báo cáo doanh thu đủ điều kiện và đề xuất tồn kho?*
 
-**RQ3:** Việc tích hợp và kiểm soát chất lượng dữ liệu có làm giảm sai lệch trong các báo cáo quản trị cơ bản hay không?
+Bảng 1.1 tóm tắt mối liên hệ giữa từng câu hỏi nghiên cứu với giải pháp kỹ thuật và thước đo đánh giá tương ứng trong khóa luận.
 
-RQ3 yêu cầu xác định trước báo cáo nào cần tính, đơn vị và kỳ tổng hợp, các dòng được đưa vào hoặc giữ chờ, rồi so sánh với kết quả đúng. Khóa luận dự kiến đánh giá giá trị bán đủ điều kiện theo kênh và phân bổ số lượng/giá trị theo sản phẩm (gọi tắt là giá trị bán đủ điều kiện hay doanh thu sản phẩm đủ điều kiện theo snapshot, chưa bao gồm báo cáo lợi nhuận hoặc đối soát quyết toán đầy đủ với sàn).
+| Câu hỏi nghiên cứu | Vấn đề giải quyết | Giải pháp trong hệ thống | Thước đo đánh giá chính |
+| :--- | :--- | :--- | :--- |
+| **RQ1** (Ánh xạ & Chuẩn hóa) | Tên cột mỗi sàn khác nhau; dễ nhầm cột tiền/tồn kho; ngày, số, mã bị bẩn hoặc khác locale. | Bộ ánh xạ ưu tiên ngữ nghĩa có điều kiện loại trừ (`detectFields`); chuẩn hóa 7 nhóm kèm bằng chứng ngày (`dateEvidence`). | Precision, Recall, F1 ánh xạ cột; tỷ lệ giá trị chuẩn đúng và tỷ lệ sửa nhầm giá trị vốn đúng. |
+| **RQ2** (Đối chiếu thực thể) | Thiếu mã chung hoặc mã nội bộ khác nhau; khớp tên dễ ghép nhầm tập, bìa, tái bản, Combo. | Đối chiếu 3 tầng (`Exact` → `Crosswalk` → `Fuzzy Token-Sort`) + luật `bookMatching` + biên cạnh tranh $\Delta > 5$ + duyệt HITL. | Precision, Recall, F1 trước/sau HITL; số dương tính giả (`FP`); `Review Rate`; phép cắt bỏ (*ablation*) và Bootstrap. |
+| **RQ3** (Chất lượng báo cáo) | Đơn hủy/hoàn, dòng lỗi giá/số lượng, ngày mơ hồ và dòng nhập lặp làm lệch doanh thu, tồn kho; khó đo chất lượng tập dữ liệu đầu ra trước–sau xử lý. | 16 luật kiểm soát 6 nhóm lỗi + **Mô hình Bảng điểm DQ 5 chiều (`0–100%`)** & tách 3 rổ hành động + tách `DUPLICATE_REVIEW` + chỉ trừ tồn trên đơn hoàn thành đã khớp chuẩn. | Điểm chất lượng đầu ra 5 chiều (trước/sau xử lý); sai số tuyệt đối trung bình (**MAE**) doanh thu theo kênh, sản phẩm, tháng và kiểm toán cân đối báo cáo. |
 
-## 1.5 Đối tượng và phạm vi nghiên cứu
+## 1.5. Đối tượng và phạm vi nghiên cứu
 
-### 1.5.1 Đối tượng dữ liệu và người dùng
+### 1.5.1. Đối tượng dữ liệu và người dùng
 
-Đối tượng nghiên cứu là các bảng dữ liệu bán hàng có cấu trúc, danh mục sản phẩm và các bảng tham chiếu phục vụ tích hợp. Người dùng hướng đến là cá nhân hoặc đơn vị bán lẻ cần tổng hợp dữ liệu từ nhiều hệ thống mà hiện phải đối chiếu thủ công.
+Đối tượng nghiên cứu là các bảng dữ liệu đơn hàng bán lẻ đa kênh (tệp xuất Excel/CSV từ Shopee, Lazada, TikTok Shop và POS), Danh mục sản phẩm chuẩn (Master Catalog) và bảng quy đổi mã phụ (Crosswalk). Đối tượng sử dụng hướng đến là các cửa hàng, nhà sách vừa và nhỏ hoặc nhân viên đối soát vận hành cần tổng hợp báo cáo mà hiện phải xử lý thủ công bằng bảng tính.
 
-Trong khóa luận, đa kênh được dùng để mô tả các nơi phát sinh hoạt động bán như cửa hàng và sàn thương mại điện tử. Đa nguồn được dùng để mô tả các hệ thống hoặc tập dữ liệu cung cấp đầu vào, gồm tệp đơn hàng, POS, danh mục và Crosswalk. Một kênh có thể cung cấp nhiều loại báo cáo. Một nguồn có thể xuất nhiều tệp theo kỳ. Số tệp vì vậy không tự chứng minh mức độ không đồng nhất của dữ liệu.
+Trong khóa luận, **kênh (Channel)** chỉ nơi phát sinh giao dịch bán hàng (Shopee, Lazada, TikTok Shop, POS), còn **nguồn (Source)** chỉ từng hệ thống hoặc tệp dữ liệu đầu vào cụ thể. Một kênh có thể xuất nhiều tệp báo cáo theo từng kỳ trích xuất.
 
-### 1.5.2 Phạm vi ngành hàng và mức định danh
+### 1.5.2. Phạm vi ngành hàng và mức định danh
 
-Hệ thống hướng đến kiến trúc có thể cấu hình cho nhiều ngành bán lẻ, nhưng được triển khai và đánh giá trọng tâm trên ngành hàng sách nhằm tận dụng hệ thống quy tắc định danh và kiểm soát xung đột chuyên sâu; khả năng áp dụng cho ngành khác là định hướng thiết kế, chưa được coi là kết quả đã kiểm chứng.
+Kiến trúc phần mềm được thiết kế mở theo hướng cấu hình được cho nhiều ngành bán lẻ, nhưng phần ràng buộc nghiệp vụ chuyên sâu và thực nghiệm đánh giá được giới hạn trọng tâm trong **ngành hàng sách**.
 
-Trong hệ thống, đơn vị định danh chuẩn là một bản ghi sản phẩm trong Danh mục sản phẩm chuẩn (Master Catalog, gọi tắt là Danh mục chuẩn hoặc Catalog) với khóa `canonicalEntityId`. Mục tiêu ứng dụng hướng tới cấp độ ấn bản hoặc biến thể bán lẻ (`Edition/Variant`), song việc đánh giá độ chính xác ở cấp độ này đòi hỏi cả Danh mục chuẩn lẫn tập nhãn tham chiếu (Ground Truth – GT) phải mô tả đầy đủ các thuộc tính phân biệt. Cùng tên tác phẩm chưa đủ căn cứ để kết luận cùng một sản phẩm bán lẻ; khi thiếu siêu dữ liệu (metadata), hệ thống không suy rộng liên kết theo mã thành kết luận xác minh ấn bản. Mức định danh được cố định xuyên suốt giao thức thực nghiệm trước khi tiến hành đo đạc.
+Đơn vị định danh chuẩn trong Danh mục là `canonicalEntityId`. Về mặt thư mục học, hệ thống hướng tới cấp độ **ấn bản / biến thể bán lẻ** (phân biệt theo ISBN, số tập, kiểu bìa, tái bản, ngôn ngữ). Tuy nhiên, mức độ xác minh thực tế phụ thuộc vào độ chi tiết của Danh mục đầu vào: nếu Danh mục chỉ mô tả ở mức tên sách chung và thiếu siêu dữ liệu ấn bản, hệ thống giữ trạng thái chờ xác minh (`NEEDS_CONFIRMATION`) thay vì tự gộp. Đối với **Combo nhiều cuốn**, nếu không được cung cấp bảng định mức thành phần và quy tắc phân bổ giá, hệ thống giữ nguyên dòng Combo ở trạng thái độc lập để đối soát chứ không tự tách từ tên sách.
 
-Combo chỉ được phân rã khi có bảng thành phần và số lượng tương ứng. Việc phân bổ giá trị cho từng sách còn cần quy tắc riêng. Nếu thiếu thông tin, hệ thống giữ dòng Combo để đối soát. Đây là giới hạn thông tin đầu vào, không phải cơ sở để tự suy ra thành phần từ tên gần giống.
+### 1.5.3. Phạm vi chức năng
 
-### 1.5.3 Phạm vi chức năng
+Phạm vi chức năng của hệ thống gồm: nạp tối đa 10 tệp đơn hàng cùng 1 tệp Danh mục chuẩn và Crosswalk tùy chọn; nhận diện ánh xạ cột; chuẩn hóa 7 nhóm dữ liệu; kiểm tra 6 nhóm vấn đề chất lượng kết hợp **Bảng điểm chất lượng đầu ra 5 chiều (DQ Scorecard)** và tách 3 rổ hành động vận hành; đối chiếu thực thể 4 chiến lược (có và không có Danh mục chuẩn); giao diện duyệt HITL 2 cột kèm xuất biên bản phiên duyệt JSON và xuất **Crosswalk tích lũy (CSV)** có kiểm tra xung đột một–nhiều cho kỳ tiếp theo; xuất dữ liệu tích hợp CSV 41 cột kèm truy vết gốc, Excel báo cáo 5 sheet (tích hợp chỉ số DQ 5 chiều trong `Doi_Soat_Bao_Cao`) và Excel đề xuất tồn kho 3 sheet từ tồn đầu kỳ. Chức năng đề xuất tồn kho dừng ở mức trừ số lượng đã bán hợp lệ từ mốc tồn đầu kỳ trong kỳ đối soát, chưa thay thế hệ thống quản lý kho đầy đủ (nhập hàng, chuyển kho, hoàn nhập kho tự động).
 
-Phạm vi chính gồm nhận diện và ánh xạ cột, chuẩn hóa bảy nhóm đối tượng trong đề cương, kiểm tra sáu nhóm vấn đề dữ liệu, đối chiếu thực thể, duyệt liên kết chưa chắc chắn, tích hợp và xuất dữ liệu. Các báo cáo được tạo từ dữ liệu tích hợp theo điều kiện công bố rõ ràng.
+### 1.5.4. Phạm vi dữ liệu thực nghiệm
 
-Đầu ra chính là tập dòng dữ liệu đã tích hợp kèm truy vết và trạng thái xử lý. Dòng chưa liên kết, hủy/hoàn hoặc nghi trùng vẫn cần được giữ. Việc không đưa một dòng vào một chỉ tiêu tổng hợp không đồng nghĩa xóa dòng đó khỏi dữ liệu xuất.
+Do nhóm chưa thu thập được dữ liệu giao dịch thực tế từ doanh nghiệp bên ngoài trong giai đoạn thực hiện, phần đánh giá định lượng được triển khai trên **dữ liệu mô phỏng đa kênh và dữ liệu tổng hợp có kiểm soát** gồm: (1) Bộ 5 tệp mô phỏng đa sàn của nhóm (`266` dòng giao dịch từ Shopee, Lazada, TikTok Shop, POS trên `57` đầu sách thật phổ biến tại Việt Nam, dùng cho kiểm toán tích hợp cài lỗi và đo Bảng điểm DQ 5 chiều đầu–cuối); (2) Bộ pilot `book-pilot-v1` (`570` dòng); và (3) Bộ thử thách `book-challenge-v1` (`77` dòng phát triển / `154` dòng đánh giá tách rời họ sách kèm phiên duyệt HITL người thật). Khóa luận phân tách rạch ròi kết quả trên dữ liệu mô phỏng với kết luận cho dữ liệu doanh nghiệp thực tế ngoài thị trường.
 
-Đề xuất tồn cuối từ tồn đầu và số lượng bán là chức năng bổ sung. Nó phụ thuộc mức định danh, phạm vi kho, kỳ dữ liệu và quy tắc xử lý trùng. Chức năng này chưa tự biến hệ thống thành một sổ kho đầy đủ có nhập hàng, chuyển kho và hoàn nhập.
+## 1.6. Phương pháp nghiên cứu
 
-### 1.5.4 Phạm vi dữ liệu thực nghiệm
+Quy trình thực hiện đề tài kết hợp bốn phương pháp chính:
 
-Nghiên cứu sử dụng dữ liệu tổng hợp có kiểm soát dựa trên cấu trúc bán lẻ và metadata sản phẩm có nguồn rõ ràng. Dữ liệu được tạo cùng đáp án ban đầu, sau đó biểu diễn thành các nguồn khác nhau và bổ sung các sai lệch được ghi nhận. Dữ liệu shop thực đã ẩn danh được bổ sung nếu có quyền tiếp cận và sử dụng.
+1. **Khảo sát lý thuyết và đặc tả kỹ thuật:** Nghiên cứu hệ thống các công trình học thuật qua hai giai đoạn từ nền tảng (đối chiếu lược đồ tự động [TL1], khung chất lượng dữ liệu hướng người dùng [TL9], thực nghiệm đối chiếu thực thể FEVER [TL11], quy trình EMMS Magellan [TL12]) đến các nghiên cứu hiện đại 2018–2025 (đánh giá schema matching Valentine [TL13], tác động làm sạch dữ liệu CleanML [TL14], học sâu DeepMatcher [TL16], mô hình ngôn ngữ tiền huấn luyện Ditto [TL15] và LLM cho đối chiếu thực thể [TL17]); đồng thời đối chiếu tài liệu kỹ thuật xuất đơn hàng của các sàn và quy ước thư mục sách để xây dựng bộ quy tắc nghiệp vụ và mô hình DQ 5 chiều.
+2. **Thiết kế và xây dựng hệ thống thực nghiệm:** Hiện thực hóa mô hình trên ứng dụng web React + Vite xử lý phía trình duyệt, tách rời tầng lõi xử lý bằng JavaScript thuần khỏi giao diện để vừa phục vụ người dùng trực quan vừa chạy kiểm thử tự động và kịch bản đánh giá trên Node.js.
+3. **Xây dựng bộ kiểm chứng đa tầng (*Known-by-Construction* & *Seeded-Error Audit*):** Thiết lập bộ quy tắc đối chiếu tách rời họ sách trên tập tổng hợp có đáp án gốc gắn trước khi chèn nhiễu (`KNOWN_BY_CONSTRUCTION`), kết hợp bộ kiểm toán cài lỗi biết trước trên cấu trúc cột 4 sàn và đóng gói sẵn sổ tay gán nhãn chuẩn (`GT-PROTOCOL-BOOK-V2`, Phụ lục A) để phục vụ mở rộng thu thập dữ liệu doanh nghiệp thật.
+4. **Thực nghiệm đối chứng và kiểm định thống kê:** Chạy so sánh song song giữa cấu hình đề xuất với các phương pháp cơ sở (`Exact-only`, `Fuzzy-only`, `TF-IDF`) và các biến thể cắt bỏ từng thành phần (*ablation study*) trên cùng điều kiện dữ liệu, kết hợp kiểm định Bootstrap phân tầng theo cụm và đối sánh điểm chất lượng dữ liệu 5 chiều trước/sau xử lý.
 
-Trong khóa luận, các bộ dữ liệu mô phỏng được phân biệt rõ với dữ liệu giao dịch thực tế của doanh nghiệp. Đồng thời, tài liệu đặc tả giao diện lập trình (API) và tài liệu hướng dẫn xuất tệp của các sàn thương mại điện tử được ghi nhận đúng theo loại nguồn; cấu trúc trả về của API không mặc nhiên đồng nhất với định dạng tệp Excel xuất thực tế tại thị trường Việt Nam.
+## 1.7. Đóng góp và bố cục khóa luận
 
-## 1.6 Phương pháp nghiên cứu
+### 1.7.1. Đóng góp chính của khóa luận
 
-Nhóm khảo sát bốn công trình nghiên cứu học thuật cốt lõi gắn trực tiếp với các mục tiêu nghiên cứu của khóa luận: phân loại đối chiếu lược đồ tự động [TL1], khung chất lượng dữ liệu hướng người tiêu thụ [TL9], đánh giá thực nghiệm đối chiếu thực thể trên dữ liệu thư mục sách và sản phẩm thương mại điện tử [TL11], và hệ thống quản trị quy trình ghép cặp thực thể đầu–cuối kèm vòng lặp xác nhận [TL12], đồng thời đối chiếu tài liệu nguồn của các sàn với các trường dữ liệu cần hỗ trợ. Từ đó nhóm đặc tả schema đích, quy tắc nghiệp vụ và bộ kiểm tra chất lượng. Hệ thống thử nghiệm là phương tiện triển khai và kiểm chứng các quy tắc.
+- Đề xuất bộ đặc tả mô hình dữ liệu chuẩn đích, ma trận ánh xạ 4 kênh bán hàng, hệ thống 15 quy tắc nghiệp vụ và **Mô hình Bảng điểm chất lượng dữ liệu đầu ra 5 chiều (DQ Scorecard)** gắn trực tiếp chuẩn Wang & Strong / ISO 25012 với quyết định hạch toán bán lẻ.
+- Thiết kế và cài đặt hoàn chỉnh hệ thống web client-side minh bạch truy vết, kết hợp đối chiếu thực thể 3 tầng có hàng rào ngữ nghĩa ngành sách, vòng lặp HITL kèm cơ chế xuất **Crosswalk tích lũy** cho kỳ sau, và xuất báo cáo kiểm toán doanh thu – tồn kho đa chiều.
+- Xây dựng bộ dữ liệu thử thách tách rời họ sách `book-challenge-v1` cùng bộ kiểm toán 4 sàn 266 dòng, qua đó đánh giá định lượng rõ đóng góp của Crosswalk, ràng buộc biến thể sách, chốt chặn an toàn và mức cải thiện chất lượng dữ liệu đầu ra trước–sau xử lý.
 
-Nhóm xây dựng Ground Truth cho ánh xạ/chuẩn hóa, liên kết sản phẩm và kết quả báo cáo. Hai thành viên duyệt chéo các trường hợp khó, lưu căn cứ và giải quyết bất đồng trước khi khóa nhãn. Các trường hợp không đủ thông tin được giữ riêng, báo độ bao phủ nhãn và không bị ép thành đáp án đúng/sai.
+### 1.7.2. Bố cục báo cáo
 
-Thực nghiệm sử dụng dữ liệu và cấu hình có phiên bản; tách dữ liệu chỉnh quy tắc/ngưỡng khỏi dữ liệu đánh giá cuối. Các phương pháp được so sánh trên cùng điều kiện. Kết quả tự động và kết quả sau duyệt người dùng được báo riêng; người duyệt không được xem đáp án của tập test trong khi thực hiện thao tác đo.
-
-## 1.7 Đóng góp dự kiến
-
-Đóng góp dự kiến của khóa luận gồm bộ đặc tả dữ liệu và quy tắc tích hợp cho trường hợp bán sách đa nguồn; hệ thống triển khai quy trình có truy vết và cơ chế duyệt liên kết; bộ dữ liệu thực nghiệm cùng hướng dẫn Ground Truth; và phân tích thực nghiệm trả lời ba RQ.
-
-Đóng góp trọng tâm của khóa luận nằm ở việc đặc tả hình thức hóa bài toán, kết hợp các ràng buộc nghiệp vụ đặc thù của ngành sách vào quy trình đối chiếu đa tầng và kiểm chứng thực nghiệm một cách có hệ thống trong phạm vi dữ liệu đã xác định.
-
-## 1.8 Cấu trúc khóa luận
-
-Chương 2 trình bày khái niệm và các nghiên cứu liên quan. Chương 3 đặc tả phương pháp tích hợp và Ground Truth. Chương 4 mô tả phân tích, thiết kế và triển khai hệ thống. Chương 5 trình bày thiết kế thực nghiệm, kết quả và phân tích sai. Chương 6 đưa ra kết luận theo từng RQ, các hạn chế và hướng phát triển.
+Ngoài phần mở đầu và phụ lục, nội dung chính của khóa luận được tổ chức thành 6 chương:
+- **Chương 1 (Mở đầu):** Trình bày bối cảnh, bài toán thực tế, mục tiêu, 3 câu hỏi nghiên cứu, phạm vi và phương pháp tiếp cận.
+- **Chương 2 (Cơ sở lý thuyết và nghiên cứu liên quan):** Hệ thống hóa các khái niệm về tích hợp dữ liệu đa nguồn, grain bản ghi, schema matching, chất lượng dữ liệu, đối chiếu thực thể ngành sách và phân tích đối sánh 9 công trình nghiên cứu tiêu biểu từ 1996 đến 2025.
+- **Chương 3 (Phương pháp tích hợp và xây dựng Ground Truth):** Trình bày mô hình dữ liệu đích, ma trận ánh xạ 4 kênh, 7 nhóm chuẩn hóa, quy tắc nghiệp vụ đối chiếu sách 3 tầng, kiểm soát doanh thu/tồn kho và giao thức xây dựng Ground Truth.
+- **Chương 4 (Phân tích, thiết kế và triển khai hệ thống):** Đặc tả yêu cầu chức năng/phi chức năng, 5 Use Case chính, kiến trúc phân tầng, Strategy Pattern, thiết kế dữ liệu đầu ra 41 cột, giao diện 6 tab và kết quả kiểm thử phần mềm tự động.
+- **Chương 5 (Thực nghiệm và đánh giá kết quả):** Trình bày thiết lập thực nghiệm, kết quả trả lời RQ1–RQ3 trên các bộ dữ liệu mô phỏng, phân tích cắt bỏ thành phần, kiểm định Bootstrap và phân tích sai số trung thực.
+- **Chương 6 (Kết luận và hướng phát triển):** Tổng kết kết quả đạt được theo từng RQ, chỉ rõ các hạn chế còn tồn tại và kế hoạch hoàn thiện mở rộng.

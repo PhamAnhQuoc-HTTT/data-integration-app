@@ -13,7 +13,7 @@ import {
 import { detectFields } from "./logic/fieldMapping";
 import { runPipeline, applyManualDecisions } from "./logic/pipeline";
 import { parseCrosswalk } from './logic/crosswalk';
-import { buildHitlSessionAudit, reconciliationCounts } from './logic/reconciliation';
+import { buildHitlSessionAudit, buildLearnedCrosswalkEntries, reconciliationCounts } from './logic/reconciliation';
 import { getExportData, csvCell } from "./logic/exportData";
 import { getReportTables } from './logic/reportExport';
 import { STRATEGY_LABELS, sourceIndexAfterRemoval, validateUiConfig } from "./logic/uiConfig";
@@ -283,6 +283,23 @@ export default function App() {
       type: "application/json;charset=utf-8;",
     });
     triggerBrowserDownload(blob, "bien-ban-phien-hitl.json");
+  };
+
+  const learnedCrosswalk = result
+    ? buildLearnedCrosswalkEntries(
+        result.pendingConfirmations,
+        manualConfirmations,
+        crosswalk,
+        result.synthesizedCatalog || []
+      )
+    : { entries: [], newCount: 0, existingCount: 0, conflictCount: 0, csvText: "" };
+
+  const exportLearnedCrosswalkCsv = () => {
+    if (!result || learnedCrosswalk.newCount === 0) return;
+    const blob = new Blob(["\uFEFF" + learnedCrosswalk.csvText], {
+      type: "text/csv;charset=utf-8;",
+    });
+    triggerBrowserDownload(blob, "crosswalk-tich-luy-hitl.csv");
   };
 
   const exportSummaryCsv = () => {
@@ -578,6 +595,7 @@ export default function App() {
                   integratedRows={result.integrated}
                   issueGroupFilter={issueGroupFilter}
                   setIssueGroupFilter={setIssueGroupFilter}
+                  qualityScorecard={result.qualityScorecard}
                 />
               )}
 
@@ -587,6 +605,8 @@ export default function App() {
                   manualConfirmations={manualConfirmations}
                   onManualDecision={handleManualDecision}
                   onExportAuditLog={exportHitlAuditLog}
+                  learnedCrosswalkCount={learnedCrosswalk.newCount}
+                  onExportCrosswalk={exportLearnedCrosswalkCsv}
                   config={result.runConfig}
                 />
               )}

@@ -17,17 +17,56 @@ function SourceRecord({ item }) {
   );
 }
 
-export function HitlWorkbenchTab({ pendingConfirmations, manualConfirmations, onManualDecision, onExportAuditLog, config }) {
+export function HitlWorkbenchTab({
+  pendingConfirmations,
+  manualConfirmations,
+  onManualDecision,
+  onExportAuditLog,
+  learnedCrosswalkCount = 0,
+  onExportCrosswalk,
+  config,
+}) {
   const proposals = pendingConfirmations.filter(getReviewCandidate);
   const unlinked = pendingConfirmations.filter(item => !getReviewCandidate(item));
   const counts = reconciliationCounts(pendingConfirmations, manualConfirmations);
   return (
     <div className="space-y-4">
       <div className="bg-amber-50/60 border border-amber-200 rounded-xl p-4">
-        <h3 className="text-sm font-bold text-amber-950 flex items-center gap-2"><Sparkles size={17} />Đối soát liên kết sách</h3>
-        <p className="text-xs text-amber-900 mt-2">Có {counts.pending} dòng cần duyệt, {counts.reviewed} dòng đã duyệt và {counts.unlinked} dòng chưa có liên kết. Số đếm theo dòng dữ liệu, không phải số đầu sách.</p>
-        <p className="text-xs text-slate-600 mt-1">Chỉ đề xuất ghép chưa chắc chắn mới cần chấp thuận hoặc từ chối. Ngưỡng lần chạy: {config.fuzzyConfirmThreshold}% – {config.fuzzyHighThreshold}%. Điểm cao vẫn cần duyệt nếu có ứng viên cạnh tranh chênh không quá 5 điểm hoặc thiếu thông tin phân biệt tập, ấn bản, kiểu bìa hay ngôn ngữ.</p>
-        <p className="text-xs text-slate-600 mt-1">Điểm tương đồng văn bản không phải độ chính xác liên kết. Màu thể hiện trạng thái chờ duyệt, đã chấp thuận hoặc đã từ chối.</p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-bold text-amber-950 flex items-center gap-1.5">
+            <Sparkles size={17} className="shrink-0" />
+            <span>Đối soát liên kết sách</span>
+            <HelpTip
+              text={`Chỉ đề xuất chưa chắc chắn mới cần chấp thuận hoặc từ chối. Điểm cao vẫn cần duyệt nếu có ứng viên cạnh tranh sát điểm (≤ 5 điểm) hoặc thiếu thông tin tập, ấn bản, kiểu bìa, ngôn ngữ. Điểm tương đồng văn bản không phải độ chính xác liên kết.`}
+            />
+          </h3>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onExportAuditLog?.()}
+              disabled={!onExportAuditLog || counts.reviewed === 0}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-amber-300 bg-white text-amber-900 hover:bg-amber-100/70 disabled:opacity-50 disabled:cursor-not-allowed transition cursor-pointer"
+            >
+              <Download size={14} />
+              <span>Xuất biên bản phiên HITL (JSON)</span>
+            </button>
+            <div className="inline-flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => onExportCrosswalk?.()}
+                disabled={!onExportCrosswalk || learnedCrosswalkCount === 0}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-indigo-200 bg-white text-indigo-800 hover:bg-indigo-50 disabled:opacity-50 disabled:cursor-not-allowed transition cursor-pointer"
+              >
+                <Download size={14} />
+                <span>Xuất Crosswalk tích lũy ({learnedCrosswalkCount})</span>
+              </button>
+              <HelpTip text="Kết xuất các cặp mã nội bộ đã chấp thuận (có đủ mã nguồn và không mâu thuẫn một-nhiều) thành tệp CSV để nạp lại ở kỳ đối soát sau. Dòng khuyết mã nguồn không tự sinh Crosswalk." />
+            </div>
+          </div>
+        </div>
+        <p className="text-xs text-amber-900 mt-2">
+          Có {counts.pending} dòng cần duyệt, {counts.reviewed} dòng đã duyệt và {counts.unlinked} dòng chưa có liên kết (tính theo dòng dữ liệu · ngưỡng lần chạy: {config.fuzzyConfirmThreshold}% – {config.fuzzyHighThreshold}%).
+        </p>
       </div>
 
       <section className="space-y-3" aria-label="Đề xuất cần xác nhận">

@@ -1,3 +1,7 @@
+import { normalizeIdCode } from './normalize';
+import { sourceKey } from './crosswalk';
+import { csvCell } from './exportData';
+
 // A source-exclusive catalog entry is a retained source record, not a match proposal.
 export function getReviewCandidate(row) {
   const original = row.original || row;
@@ -84,5 +88,95 @@ export function buildHitlSessionAudit(pendingConfirmations = [], decisions = new
       avgSecondsPerDecision,
     },
     decisions: decisionRecords,
+  };
+}
+
+/**
+ * Extract unambiguous, catalog-verified Crosswalk entries from accepted HITL
+ * decisions so SME operators can reuse them in the next reconciliation period.
+ */
+export function buildLearnedCrosswalkEntries(
+  pendingConfirmations = [],
+  decisions = new Map(),
+  existingCrosswalk = [],
+  catalog = [],
+) {
+  const rawCatalogIds = new Set(
+    (catalog || [])
+      .map(c => normalizeIdCode(c?.ma_dinh_danh))
+      .filter(Boolean),
+  );
+  const catalogIds = rawCatalogIds.size > 0 ? rawCatalogIds : null;
+
+  const existingList = Array.isArray(existingCrosswalk) ? existingCrosswalk : [];
+  const merged = new Map();
+  const globalMap = new Map();
+
+  for (const entry of existingList) {
+    const internal_code = normalizeIdCode(entry?.internal_code);
+    const standard_code = normalizeIdCode(entry?.standard_code || entry?.isbn);
+    if (!internal_code || !standard_code) continue;
+    const source = entry?.source ? String(entry.source).trim() : '';
+    const key = JSON.stringify([sourceKey(source), internal_code]);
+    merged.set(key, { internal_code, standard_code, ...(source ? { source } : {}) });
+    if (!source) globalMap.set(internal_code, standard_code);
+  }
+
+  const candidateBuckets = new Map();
+  const proposals = (pendingConfirmations || []).filter(getReviewCandidate);
+
+  for (const item of proposals) {
+    if (decisions?.get?.(item.rowIndex)?.decision !== 'ACCEPT') continue;
+    const original = item.original || item;
+    const candidate = getReviewCandidate(item);
+    const internal_code = normalizeIdCode(original.__raw_ma_dinh_danh || original.ma_dinh_danh);
+    const standard_code = normalizeIdCode(candidate?.ma_dinh_danh);
+    if (!internal_code || !standard_code || internal_code === standard_code) continue;
+    if (catalogIds && !catalogIds.has(standard_code)) continue;
+
+    const source = String(item.nguon || original.__sourceName || '').trim();
+    const key = JSON.stringify([sourceKey(source), internal_code]);
+    if (!candidateBuckets.has(key)) {
+      candidateBuckets.set(key, { internal_code, source, targets: new Set() });
+    }
+    candidateBuckets.get(key).targets.add(standard_code);
+  }
+
+  let newCount = 0;
+  let conflictCount = 0;
+
+  for (const [key, bucket] of candidateBuckets.entries()) {
+    if (bucket.targets.size !== 1) {
+      conflictCount++;
+      continue;
+    }
+    const [targetCode] = bucket.targets;
+    const existing = merged.get(key);
+    const globalTarget = globalMap.get(bucket.internal_code);
+    if ((existing && existing.standard_code !== targetCode) || (globalTarget && globalTarget !== targetCode)) {
+      conflictCount++;
+      continue;
+    }
+    if (existing && existing.standard_code === targetCode) continue;
+
+    merged.set(key, {
+      internal_code: bucket.internal_code,
+      standard_code: targetCode,
+      ...(bucket.source ? { source: bucket.source } : {}),
+    });
+    newCount++;
+  }
+
+  const entries = [...merged.values()];
+  const headerLine = ['internal_code', 'standard_code', 'source'].map(csvCell).join(',');
+  const dataLines = entries.map(e => [e.internal_code, e.standard_code, e.source || ''].map(csvCell).join(','));
+  const csvText = [headerLine, ...dataLines].join('\r\n');
+
+  return {
+    entries,
+    newCount,
+    existingCount: existingList.length,
+    conflictCount,
+    csvText,
   };
 }

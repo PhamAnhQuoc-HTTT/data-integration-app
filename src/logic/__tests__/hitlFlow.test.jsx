@@ -3,7 +3,9 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { runPipeline, applyManualDecisions } from '../pipeline';
 import { detectFields } from '../fieldMapping';
-import { buildHitlSessionAudit, getReviewCandidate, reconciliationCounts } from '../reconciliation';
+import * as XLSX from 'xlsx';
+import { buildHitlSessionAudit, buildLearnedCrosswalkEntries, getReviewCandidate, reconciliationCounts } from '../reconciliation';
+import { parseCrosswalk } from '../crosswalk';
 import { getExportData } from '../exportData';
 import { HitlWorkbenchTab } from '../../components/tabs/HitlWorkbenchTab';
 
@@ -186,5 +188,57 @@ describe('HITL end-to-end logic and rendered controls', () => {
       />,
     );
     expect(enabledMarkup).not.toMatch(/disabled=""[^>]*>.*?Xuất biên bản phiên HITL \(JSON\)/);
+  });
+
+  it('exports guarded closed-loop Crosswalk entries from accepted HITL proposals and resolves them at Tier 2 next run', () => {
+    const initial = run();
+    // Accept row 2 (LOCAL-REVIEW -> 9780306406157) and also simulate an extra row missing internal code (ignored).
+    const decisions = new Map([[2, { decision: 'ACCEPT', revisionCount: 1 }]]);
+    const extraNoCode = {
+      rowIndex: 99,
+      matchStatus: 'NEEDS_CONFIRMATION',
+      nguon: source.fileName,
+      original: { matchStatus: 'NEEDS_CONFIRMATION', __raw_ma_dinh_danh: '', matched: { ma_dinh_danh: '9780306406157' } },
+      matched: { ma_dinh_danh: '9780306406157' },
+    };
+    const learned = buildLearnedCrosswalkEntries(
+      [...initial.pendingConfirmations, extraNoCode],
+      decisions,
+      [],
+      initial.synthesizedCatalog,
+    );
+
+    expect(learned.newCount).toBe(1);
+    expect(learned.conflictCount).toBe(0);
+    expect(learned.entries).toEqual([
+      { internal_code: 'LOCALREVIEW', standard_code: '9780306406157', source: 'Don_hang_HITL_test.xlsx' },
+    ]);
+
+    // Round-trip CSV through XLSX + parseCrosswalk into the next pipeline run.
+    const wb = XLSX.read(learned.csvText, { type: 'string' });
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
+    const parsedCrosswalk = parseCrosswalk(rows[0], rows.slice(1));
+    const nextRun = runPipeline([source], catalog, { crosswalk: parsedCrosswalk });
+
+    expect(nextRun.integrated[2].matchStatus).toBe('MATCHED_EXACT');
+    expect(nextRun.integrated[2].matchTier).toBe('tier2_crosswalk');
+    expect(nextRun.resolutionStats.breakdown.tier2_crosswalk).toBe(1);
+
+    // Reject 1-to-many conflicts within the same source cleanly without throwing.
+    const conflictingRow = {
+      rowIndex: 100,
+      matchStatus: 'NEEDS_CONFIRMATION',
+      nguon: source.fileName,
+      original: { matchStatus: 'NEEDS_CONFIRMATION', __raw_ma_dinh_danh: 'LOCAL-REVIEW', matched: { ma_dinh_danh: '9786040000001' } },
+      matched: { ma_dinh_danh: '9786040000001' },
+    };
+    const conflictCheck = buildLearnedCrosswalkEntries(
+      [...initial.pendingConfirmations, conflictingRow],
+      new Map([[2, { decision: 'ACCEPT' }], [100, { decision: 'ACCEPT' }]]),
+      [],
+      initial.synthesizedCatalog,
+    );
+    expect(conflictCheck.newCount).toBe(0);
+    expect(conflictCheck.conflictCount).toBe(1);
   });
 });

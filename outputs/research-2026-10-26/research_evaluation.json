@@ -1,0 +1,2254 @@
+{
+  "version": "research-pilot-v1",
+  "synthetic": true,
+  "reviewStatus": "generated_not_human_validated",
+  "datasetHash": "4089dcc8603b7b1439d9e0f71bac5cce8550e71fd9d35d5d77b7eb076de1ce4b",
+  "datasetVersion": "book-pilot-v1",
+  "policy": "Catalog-record identity; immutable exact/fuzzy/multi-tier runs; development families excluded from evaluation. No simulated GT-based HITL.",
+  "config": {
+    "fuzzyHighThreshold": 90,
+    "fuzzyConfirmThreshold": 70,
+    "priceDeviationThreshold": 30,
+    "policyVersion": "sales-contract-v2-2026-10-26",
+    "sourcePolicies": [
+      {
+        "fileName": "POS_simulated.xlsx",
+        "sourceSystem": null,
+        "shopId": null,
+        "dateLocale": "DMY",
+        "sourceCodeType": "CATALOG_ASSUMED",
+        "noReturnMarkers": []
+      },
+      {
+        "fileName": "Shopee_simulated.xlsx",
+        "sourceSystem": null,
+        "shopId": null,
+        "dateLocale": "DMY",
+        "sourceCodeType": "CATALOG_ASSUMED",
+        "noReturnMarkers": []
+      },
+      {
+        "fileName": "Lazada_simulated.xlsx",
+        "sourceSystem": null,
+        "shopId": null,
+        "dateLocale": "DMY",
+        "sourceCodeType": "CATALOG_ASSUMED",
+        "noReturnMarkers": []
+      }
+    ]
+  },
+  "evaluationRows": 387,
+  "rq1": {
+    "mapping": {
+      "tp": 27,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "evaluated": 27,
+      "labelCoverage": 1
+    },
+    "dateNormalization": {
+      "evaluated": 387,
+      "correct": 387,
+      "accuracy": 1,
+      "labelCoverage": 1,
+      "falseCorrections": 0,
+      "originallyCorrect": 352,
+      "falseCorrectionRate": 0
+    }
+  },
+  "rq2": {
+    "EXACT_ONLY": {
+      "metrics": {
+        "tp": 126,
+        "fp": 0,
+        "fn": 240,
+        "precision": 1,
+        "recall": 0.3442622950819672,
+        "f1": 0.5121951219512195,
+        "tn": 21,
+        "evaluated": 387,
+        "undetermined": 0,
+        "unapproved": 0,
+        "pending": 0,
+        "labelCoverage": 1,
+        "errors": [
+          {
+            "recordId": "[\"POS_simulated.xlsx\",65,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",66,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",68,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",69,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",71,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",72,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",74,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",75,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",77,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",78,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",80,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",81,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",83,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",84,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",86,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",87,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",89,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",90,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",92,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",93,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",95,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",96,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",98,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",99,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",101,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",102,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",104,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",105,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",107,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",108,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",110,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",111,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",113,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",114,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",116,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",117,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",119,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",120,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",122,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",123,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",126,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",127,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",129,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",130,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",132,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",133,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",135,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",136,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",138,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",139,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",141,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",142,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",144,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",145,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",147,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",148,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",150,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",151,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",153,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",154,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",156,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",157,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",159,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",160,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",162,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",163,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",165,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",166,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",168,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",169,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",171,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",172,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",174,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",175,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",177,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",178,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",180,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",181,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",183,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",184,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",65,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",66,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",68,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",69,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",71,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",72,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",74,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",75,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",77,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",78,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",80,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",81,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",83,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",84,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",86,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",87,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",89,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",90,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",92,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",93,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",95,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",96,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",98,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",99,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",101,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",102,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",104,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",105,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",107,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",108,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",110,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",111,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",113,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",114,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",116,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",117,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",119,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",120,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",122,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",123,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",126,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",127,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",129,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",130,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",132,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",133,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",135,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",136,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",138,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",139,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",141,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",142,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",144,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",145,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",147,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",148,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",150,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",151,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",153,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",154,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",156,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",157,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",159,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",160,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",162,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",163,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",165,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",166,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",168,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",169,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",171,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",172,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",174,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",175,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",177,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",178,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",180,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",181,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",183,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",184,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",65,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",66,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",68,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",69,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",71,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",72,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",74,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",75,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",77,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",78,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",80,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",81,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",83,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",84,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",86,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",87,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",89,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",90,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",92,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",93,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",95,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",96,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",98,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",99,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",101,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",102,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",104,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",105,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",107,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",108,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",110,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",111,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",113,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",114,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",116,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",117,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",119,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",120,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",122,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",123,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",126,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",127,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",129,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",130,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",132,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",133,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",135,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",136,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",138,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",139,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",141,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",142,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",144,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",145,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",147,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",148,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",150,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",151,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",153,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",154,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",156,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",157,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",159,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",160,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",162,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",163,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",165,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",166,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",168,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",169,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",171,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",172,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",174,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",175,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",177,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",178,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",180,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",181,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",183,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",184,null]",
+            "type": "MISSED_LINK"
+          }
+        ]
+      },
+      "reviewWorkload": 0
+    },
+    "FUZZY_ONLY": {
+      "metrics": {
+        "tp": 327,
+        "fp": 0,
+        "fn": 39,
+        "precision": 1,
+        "recall": 0.8934426229508197,
+        "f1": 0.9437229437229437,
+        "tn": 21,
+        "evaluated": 387,
+        "undetermined": 0,
+        "unapproved": 0,
+        "pending": 36,
+        "labelCoverage": 1,
+        "errors": [
+          {
+            "recordId": "[\"POS_simulated.xlsx\",66,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",69,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",81,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",90,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",96,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",111,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",127,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",133,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",142,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",154,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",157,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",172,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",175,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",66,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",69,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",81,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",90,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",96,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",111,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",127,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",133,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",142,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",154,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",157,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",172,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",175,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",66,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",69,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",81,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",90,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",96,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",111,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",127,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",133,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",142,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",154,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",157,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",172,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",175,null]",
+            "type": "MISSED_LINK"
+          }
+        ]
+      },
+      "reviewWorkload": 36
+    },
+    "MULTI_TIER": {
+      "metrics": {
+        "tp": 327,
+        "fp": 0,
+        "fn": 39,
+        "precision": 1,
+        "recall": 0.8934426229508197,
+        "f1": 0.9437229437229437,
+        "tn": 21,
+        "evaluated": 387,
+        "undetermined": 0,
+        "unapproved": 0,
+        "pending": 36,
+        "labelCoverage": 1,
+        "errors": [
+          {
+            "recordId": "[\"POS_simulated.xlsx\",66,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",69,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",81,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",90,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",96,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",111,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",127,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",133,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",142,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",154,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",157,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",172,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"POS_simulated.xlsx\",175,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",66,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",69,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",81,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",90,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",96,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",111,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",127,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",133,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",142,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",154,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",157,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",172,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Shopee_simulated.xlsx\",175,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",66,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",69,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",81,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",90,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",96,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",111,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",127,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",133,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",142,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",154,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",157,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",172,null]",
+            "type": "MISSED_LINK"
+          },
+          {
+            "recordId": "[\"Lazada_simulated.xlsx\",175,null]",
+            "type": "MISSED_LINK"
+          }
+        ]
+      },
+      "reviewWorkload": 36
+    }
+  },
+  "afterHitl": null,
+  "rq3": {
+    "observedContract": {
+      "evaluated": 3,
+      "mae": 0,
+      "groups": [
+        {
+          "recordId": "POS_simulated.xlsx",
+          "expected": 14609000,
+          "actual": 14609000,
+          "absoluteError": 0,
+          "relativeError": 0
+        },
+        {
+          "recordId": "Shopee_simulated.xlsx",
+          "expected": 11351000,
+          "actual": 11351000,
+          "absoluteError": 0,
+          "relativeError": 0
+        },
+        {
+          "recordId": "Lazada_simulated.xlsx",
+          "expected": 13708000,
+          "actual": 13708000,
+          "absoluteError": 0,
+          "relativeError": 0
+        }
+      ],
+      "unknownPredictions": [],
+      "labelCoverage": 1
+    },
+    "latentCleanBaseline": {
+      "evaluated": 3,
+      "mae": 13620833.333333334,
+      "groups": [
+        {
+          "recordId": "POS_simulated.xlsx",
+          "expected": 16675000,
+          "actual": 29291500,
+          "absoluteError": 12616500,
+          "relativeError": 0.7566116941529235
+        },
+        {
+          "recordId": "Shopee_simulated.xlsx",
+          "expected": 14295000,
+          "actual": 28384000,
+          "absoluteError": 14089000,
+          "relativeError": 0.9855893669115076
+        },
+        {
+          "recordId": "Lazada_simulated.xlsx",
+          "expected": 15620000,
+          "actual": 29777000,
+          "absoluteError": 14157000,
+          "relativeError": 0.9063380281690141
+        }
+      ],
+      "unknownPredictions": [],
+      "labelCoverage": 1
+    },
+    "latentCleanAfterProcessing": {
+      "evaluated": 3,
+      "mae": 2307333.3333333335,
+      "groups": [
+        {
+          "recordId": "POS_simulated.xlsx",
+          "expected": 16675000,
+          "actual": 14609000,
+          "absoluteError": 2066000,
+          "relativeError": 0.12389805097451274
+        },
+        {
+          "recordId": "Shopee_simulated.xlsx",
+          "expected": 14295000,
+          "actual": 11351000,
+          "absoluteError": 2944000,
+          "relativeError": 0.20594613501224204
+        },
+        {
+          "recordId": "Lazada_simulated.xlsx",
+          "expected": 15620000,
+          "actual": 13708000,
+          "absoluteError": 1912000,
+          "relativeError": 0.12240717029449424
+        }
+      ],
+      "unknownPredictions": [],
+      "labelCoverage": 1
+    },
+    "latentUniqueBaseline": {
+      "evaluated": 3,
+      "mae": 13884166.666666666,
+      "groups": [
+        {
+          "recordId": "POS_simulated.xlsx",
+          "expected": 16160000,
+          "actual": 29291500,
+          "absoluteError": 13131500,
+          "relativeError": 0.8125928217821782
+        },
+        {
+          "recordId": "Shopee_simulated.xlsx",
+          "expected": 14020000,
+          "actual": 28384000,
+          "absoluteError": 14364000,
+          "relativeError": 1.0245363766048503
+        },
+        {
+          "recordId": "Lazada_simulated.xlsx",
+          "expected": 15620000,
+          "actual": 29777000,
+          "absoluteError": 14157000,
+          "relativeError": 0.9063380281690141
+        }
+      ],
+      "unknownPredictions": [],
+      "labelCoverage": 1
+    },
+    "latentUniqueAfterProcessing": {
+      "evaluated": 3,
+      "mae": 2044000,
+      "groups": [
+        {
+          "recordId": "POS_simulated.xlsx",
+          "expected": 16160000,
+          "actual": 14609000,
+          "absoluteError": 1551000,
+          "relativeError": 0.09597772277227723
+        },
+        {
+          "recordId": "Shopee_simulated.xlsx",
+          "expected": 14020000,
+          "actual": 11351000,
+          "absoluteError": 2669000,
+          "relativeError": 0.19037089871611984
+        },
+        {
+          "recordId": "Lazada_simulated.xlsx",
+          "expected": 15620000,
+          "actual": 13708000,
+          "absoluteError": 1912000,
+          "relativeError": 0.12240717029449424
+        }
+      ],
+      "unknownPredictions": [],
+      "labelCoverage": 1
+    },
+    "latentUniqueByProduct": {
+      "evaluated": 41,
+      "mae": 424439.0243902439,
+      "groups": [
+        {
+          "recordId": "ID:SIM0021",
+          "expected": 680000,
+          "actual": 340000,
+          "absoluteError": 340000,
+          "relativeError": 0.5
+        },
+        {
+          "recordId": "ID:SIM0022",
+          "expected": 840000,
+          "actual": 630000,
+          "absoluteError": 210000,
+          "relativeError": 0.25
+        },
+        {
+          "recordId": "ID:SIM0023",
+          "expected": 880000,
+          "actual": 1144000,
+          "absoluteError": 264000,
+          "relativeError": 0.3
+        },
+        {
+          "recordId": "ID:SIM0024",
+          "expected": 864000,
+          "actual": 648000,
+          "absoluteError": 216000,
+          "relativeError": 0.25
+        },
+        {
+          "recordId": "ID:SIM0025",
+          "expected": 910000,
+          "actual": 637000,
+          "absoluteError": 273000,
+          "relativeError": 0.3
+        },
+        {
+          "recordId": "ID:SIM0026",
+          "expected": 888000,
+          "actual": 666000,
+          "absoluteError": 222000,
+          "relativeError": 0.25
+        },
+        {
+          "recordId": "ID:SIM0027",
+          "expected": 940000,
+          "actual": 846000,
+          "absoluteError": 94000,
+          "relativeError": 0.1
+        },
+        {
+          "recordId": "ID:SIM0028",
+          "expected": 912000,
+          "actual": 570000,
+          "absoluteError": 342000,
+          "relativeError": 0.375
+        },
+        {
+          "recordId": "ID:SIM0029",
+          "expected": 970000,
+          "actual": 291000,
+          "absoluteError": 679000,
+          "relativeError": 0.7
+        },
+        {
+          "recordId": "ID:SIM0030",
+          "expected": 936000,
+          "actual": 936000,
+          "absoluteError": 0,
+          "relativeError": 0
+        },
+        {
+          "recordId": "ID:SIM0031",
+          "expected": 1000000,
+          "actual": 500000,
+          "absoluteError": 500000,
+          "relativeError": 0.5
+        },
+        {
+          "recordId": "ID:SIM0032",
+          "expected": 960000,
+          "actual": 600000,
+          "absoluteError": 360000,
+          "relativeError": 0.375
+        },
+        {
+          "recordId": "ID:SIM0033",
+          "expected": 1030000,
+          "actual": 1648000,
+          "absoluteError": 618000,
+          "relativeError": 0.6
+        },
+        {
+          "recordId": "ID:SIM0034",
+          "expected": 984000,
+          "actual": 984000,
+          "absoluteError": 0,
+          "relativeError": 0
+        },
+        {
+          "recordId": "ID:SIM0035",
+          "expected": 1060000,
+          "actual": 1060000,
+          "absoluteError": 0,
+          "relativeError": 0
+        },
+        {
+          "recordId": "ID:SIM0036",
+          "expected": 1008000,
+          "actual": 126000,
+          "absoluteError": 882000,
+          "relativeError": 0.875
+        },
+        {
+          "recordId": "ID:SIM0037",
+          "expected": 1090000,
+          "actual": 763000,
+          "absoluteError": 327000,
+          "relativeError": 0.3
+        },
+        {
+          "recordId": "ID:SIM0038",
+          "expected": 1032000,
+          "actual": 774000,
+          "absoluteError": 258000,
+          "relativeError": 0.25
+        },
+        {
+          "recordId": "ID:SIM0039",
+          "expected": 1120000,
+          "actual": 784000,
+          "absoluteError": 336000,
+          "relativeError": 0.3
+        },
+        {
+          "recordId": "ID:SIM0040",
+          "expected": 1056000,
+          "actual": 1452000,
+          "absoluteError": 396000,
+          "relativeError": 0.375
+        },
+        {
+          "recordId": "ID:SIM0041",
+          "expected": 1150000,
+          "actual": 1380000,
+          "absoluteError": 230000,
+          "relativeError": 0.2
+        },
+        {
+          "recordId": "ID:SIM0042",
+          "expected": 1350000,
+          "actual": 945000,
+          "absoluteError": 405000,
+          "relativeError": 0.3
+        },
+        {
+          "recordId": "ID:SIM0043",
+          "expected": 944000,
+          "actual": 590000,
+          "absoluteError": 354000,
+          "relativeError": 0.375
+        },
+        {
+          "recordId": "ID:SIM0044",
+          "expected": 1380000,
+          "actual": 2070000,
+          "absoluteError": 690000,
+          "relativeError": 0.5
+        },
+        {
+          "recordId": "ID:SIM0045",
+          "expected": 968000,
+          "actual": 605000,
+          "absoluteError": 363000,
+          "relativeError": 0.375
+        },
+        {
+          "recordId": "ID:SIM0046",
+          "expected": 1410000,
+          "actual": 423000,
+          "absoluteError": 987000,
+          "relativeError": 0.7
+        },
+        {
+          "recordId": "ID:SIM0047",
+          "expected": 992000,
+          "actual": 992000,
+          "absoluteError": 0,
+          "relativeError": 0
+        },
+        {
+          "recordId": "ID:SIM0048",
+          "expected": 1440000,
+          "actual": 1728000,
+          "absoluteError": 288000,
+          "relativeError": 0.2
+        },
+        {
+          "recordId": "ID:SIM0049",
+          "expected": 1016000,
+          "actual": 762000,
+          "absoluteError": 254000,
+          "relativeError": 0.25
+        },
+        {
+          "recordId": "ID:SIM0050",
+          "expected": 1470000,
+          "actual": 441000,
+          "absoluteError": 1029000,
+          "relativeError": 0.7
+        },
+        {
+          "recordId": "ID:SIM0051",
+          "expected": 1040000,
+          "actual": 650000,
+          "absoluteError": 390000,
+          "relativeError": 0.375
+        },
+        {
+          "recordId": "ID:SIM0052",
+          "expected": 1500000,
+          "actual": 1500000,
+          "absoluteError": 0,
+          "relativeError": 0
+        },
+        {
+          "recordId": "ID:SIM0053",
+          "expected": 1064000,
+          "actual": 399000,
+          "absoluteError": 665000,
+          "relativeError": 0.625
+        },
+        {
+          "recordId": "ID:SIM0054",
+          "expected": 1530000,
+          "actual": 1071000,
+          "absoluteError": 459000,
+          "relativeError": 0.3
+        },
+        {
+          "recordId": "ID:SIM0055",
+          "expected": 1088000,
+          "actual": 1088000,
+          "absoluteError": 0,
+          "relativeError": 0
+        },
+        {
+          "recordId": "ID:SIM0056",
+          "expected": 1560000,
+          "actual": 936000,
+          "absoluteError": 624000,
+          "relativeError": 0.4
+        },
+        {
+          "recordId": "ID:SIM0057",
+          "expected": 1112000,
+          "actual": 695000,
+          "absoluteError": 417000,
+          "relativeError": 0.375
+        },
+        {
+          "recordId": "ID:SIM0058",
+          "expected": 1590000,
+          "actual": 1113000,
+          "absoluteError": 477000,
+          "relativeError": 0.3
+        },
+        {
+          "recordId": "ID:SIM0059",
+          "expected": 1136000,
+          "actual": 994000,
+          "absoluteError": 142000,
+          "relativeError": 0.125
+        },
+        {
+          "recordId": "ID:SIM0060",
+          "expected": 1620000,
+          "actual": 1458000,
+          "absoluteError": 162000,
+          "relativeError": 0.1
+        },
+        {
+          "recordId": "UNALLOCATED",
+          "expected": 1280000,
+          "actual": 4429000,
+          "absoluteError": 3149000,
+          "relativeError": 2.46015625
+        }
+      ],
+      "unknownPredictions": [],
+      "labelCoverage": 1
+    },
+    "latentUniqueByMonth": {
+      "evaluated": 2,
+      "mae": 4846000,
+      "groups": [
+        {
+          "recordId": "2026-01",
+          "expected": 45800000,
+          "actual": 37888000,
+          "absoluteError": 7912000,
+          "relativeError": 0.17275109170305677
+        },
+        {
+          "recordId": "UNALLOCATED",
+          "expected": 0,
+          "actual": 1780000,
+          "absoluteError": 1780000,
+          "relativeError": null
+        }
+      ],
+      "unknownPredictions": [
+        "UNALLOCATED"
+      ],
+      "labelCoverage": 1
+    },
+    "limitation": "Observed-contract consistency is not recovery accuracy. latentClean includes every imported row; latentUnique excludes explicitly injected duplicate imports using generator lineage. These controls are reported separately. No duplicate labels are supplied to the pipeline."
+  },
+  "operationalReportsAllRows": {
+    "total": 52534000,
+    "byChannel": [
+      {
+        "channel": "POS",
+        "amount": 18243000
+      },
+      {
+        "channel": "Shopee",
+        "amount": 15750000
+      },
+      {
+        "channel": "Lazada",
+        "amount": 18541000
+      }
+    ],
+    "byProduct": [
+      {
+        "canonicalEntityId": "ID:SIM0002",
+        "title": "Khu vườn sao nhỏ (Bìa cứng)",
+        "quantity": 10,
+        "amount": 900000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0003",
+        "title": "Hành trình qua thung lũng (Bìa mềm)",
+        "quantity": 8,
+        "amount": 464000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0004",
+        "title": "Hành trình qua thung lũng (Bìa cứng)",
+        "quantity": 5,
+        "amount": 390000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0005",
+        "title": "Những lá thư mùa hạ (Bìa mềm)",
+        "quantity": 8,
+        "amount": 488000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0007",
+        "title": "Bí mật thành phố mây (Bìa mềm)",
+        "quantity": 6,
+        "amount": 384000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0009",
+        "title": "Dòng sông ký ức (Bìa mềm)",
+        "quantity": 6,
+        "amount": 402000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0010",
+        "title": "Dòng sông ký ức (Bìa cứng)",
+        "quantity": 10,
+        "amount": 870000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0011",
+        "title": "Bản đồ miền ánh sáng (Bìa mềm)",
+        "quantity": 6,
+        "amount": 420000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0012",
+        "title": "Bản đồ miền ánh sáng (Bìa cứng)",
+        "quantity": 4,
+        "amount": 360000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0013",
+        "title": "Khám phá đại dương (Bìa mềm)",
+        "quantity": 8,
+        "amount": 584000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0014",
+        "title": "Khám phá đại dương (Bìa cứng)",
+        "quantity": 7,
+        "amount": 837000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0015",
+        "title": "Chuyện kể dưới tán cây (Bìa mềm)",
+        "quantity": 5,
+        "amount": 380000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0017",
+        "title": "Toán học quanh ta (Bìa mềm)",
+        "quantity": 5,
+        "amount": 395000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0018",
+        "title": "Toán học quanh ta (Bìa cứng)",
+        "quantity": 10,
+        "amount": 990000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0019",
+        "title": "Lập trình cùng bạn nhỏ (Bìa mềm)",
+        "quantity": 8,
+        "amount": 656000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0020",
+        "title": "Lập trình cùng bạn nhỏ (Bìa cứng)",
+        "quantity": 7,
+        "amount": 714000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0021",
+        "title": "Góc bếp ngày nắng (Bìa mềm)",
+        "quantity": 4,
+        "amount": 340000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0022",
+        "title": "Góc bếp ngày nắng (Bìa cứng)",
+        "quantity": 6,
+        "amount": 630000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0023",
+        "title": "Nhật ký người trồng cây (Bìa mềm)",
+        "quantity": 10,
+        "amount": 1144000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0024",
+        "title": "Nhật ký người trồng cây (Bìa cứng)",
+        "quantity": 6,
+        "amount": 648000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0025",
+        "title": "Tiếng đàn bên cửa sổ (Bìa mềm)",
+        "quantity": 10,
+        "amount": 637000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0026",
+        "title": "Tiếng đàn bên cửa sổ (Bìa cứng)",
+        "quantity": 6,
+        "amount": 666000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0027",
+        "title": "Chiếc hộp màu xanh (Bìa mềm)",
+        "quantity": 9,
+        "amount": 846000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0028",
+        "title": "Chiếc hộp màu xanh (Bìa cứng)",
+        "quantity": 5,
+        "amount": 570000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0029",
+        "title": "Đường về ngọn hải đăng (Bìa mềm)",
+        "quantity": 3,
+        "amount": 291000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0030",
+        "title": "Đường về ngọn hải đăng (Bìa cứng)",
+        "quantity": 8,
+        "amount": 936000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0032",
+        "title": "Bầu trời sau cơn mưa (Bìa cứng)",
+        "quantity": 7,
+        "amount": 600000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0033",
+        "title": "Bức tranh chưa hoàn thành (Bìa mềm)",
+        "quantity": 10,
+        "amount": 1648000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0034",
+        "title": "Bức tranh chưa hoàn thành (Bìa cứng)",
+        "quantity": 8,
+        "amount": 984000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0035",
+        "title": "Ngôi nhà bên triền đồi (Bìa mềm)",
+        "quantity": 10,
+        "amount": 1060000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0036",
+        "title": "Ngôi nhà bên triền đồi (Bìa cứng)",
+        "quantity": 4,
+        "amount": 126000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0037",
+        "title": "Tư duy qua câu đố (Bìa mềm)",
+        "quantity": 7,
+        "amount": 763000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0038",
+        "title": "Tư duy qua câu đố (Bìa cứng)",
+        "quantity": 6,
+        "amount": 774000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0040",
+        "title": "Một ngày ở bảo tàng (Bìa cứng)",
+        "quantity": 8,
+        "amount": 1452000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0041",
+        "title": "Ngôn ngữ của khu rừng (Bìa mềm)",
+        "quantity": 12,
+        "amount": 1380000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0042",
+        "title": "Ngôn ngữ của khu rừng (Bìa cứng)",
+        "quantity": 7,
+        "amount": 945000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0044",
+        "title": "Chuyến tàu cuối mùa (Bìa cứng)",
+        "quantity": 9,
+        "amount": 2070000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0048",
+        "title": "Đi tìm hạt mầm (Bìa cứng)",
+        "quantity": 10,
+        "amount": 1728000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0050",
+        "title": "Thế giới của hình khối (Bìa cứng)",
+        "quantity": 3,
+        "amount": 441000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0052",
+        "title": "Câu chuyện chiếc đồng hồ (Bìa cứng)",
+        "quantity": 10,
+        "amount": 1500000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0054",
+        "title": "Sổ tay quan sát chim (Bìa cứng)",
+        "quantity": 7,
+        "amount": 1071000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0056",
+        "title": "Bài học từ dòng suối (Bìa cứng)",
+        "quantity": 6,
+        "amount": 936000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0058",
+        "title": "Mùa gió trên cao nguyên (Bìa cứng)",
+        "quantity": 7,
+        "amount": 1113000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0060",
+        "title": "Người bạn từ hành tinh xa (Bìa cứng)",
+        "quantity": 9,
+        "amount": 1458000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0001",
+        "title": "Khu vườn sao nhỏ (Bìa mềm)",
+        "quantity": 7,
+        "amount": 385000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0006",
+        "title": "Những lá thư mùa hạ (Bìa cứng)",
+        "quantity": 6,
+        "amount": 729000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0008",
+        "title": "Bí mật thành phố mây (Bìa cứng)",
+        "quantity": 6,
+        "amount": 252000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0016",
+        "title": "Chuyện kể dưới tán cây (Bìa cứng)",
+        "quantity": 6,
+        "amount": 1152000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0031",
+        "title": "Bầu trời sau cơn mưa (Bìa mềm)",
+        "quantity": 3,
+        "amount": 500000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0039",
+        "title": "Một ngày ở bảo tàng (Bìa mềm)",
+        "quantity": 7,
+        "amount": 784000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0043",
+        "title": "Chuyến tàu cuối mùa (Bìa mềm)",
+        "quantity": 5,
+        "amount": 590000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0045",
+        "title": "Nhịp sống trong trang sách (Bìa mềm)",
+        "quantity": 5,
+        "amount": 605000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0047",
+        "title": "Đi tìm hạt mầm (Bìa mềm)",
+        "quantity": 8,
+        "amount": 992000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0049",
+        "title": "Thế giới của hình khối (Bìa mềm)",
+        "quantity": 6,
+        "amount": 762000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0051",
+        "title": "Câu chuyện chiếc đồng hồ (Bìa mềm)",
+        "quantity": 6,
+        "amount": 650000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0053",
+        "title": "Sổ tay quan sát chim (Bìa mềm)",
+        "quantity": 6,
+        "amount": 399000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0055",
+        "title": "Bài học từ dòng suối (Bìa mềm)",
+        "quantity": 8,
+        "amount": 1088000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0057",
+        "title": "Mùa gió trên cao nguyên (Bìa mềm)",
+        "quantity": 5,
+        "amount": 695000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0059",
+        "title": "Người bạn từ hành tinh xa (Bìa mềm)",
+        "quantity": 5,
+        "amount": 994000
+      },
+      {
+        "canonicalEntityId": "ID:SIM0046",
+        "title": "Nhịp sống trong trang sách (Bìa cứng)",
+        "quantity": 3,
+        "amount": 423000
+      }
+    ],
+    "byMonth": [
+      {
+        "month": "2026-01",
+        "amount": 50025000
+      }
+    ],
+    "unallocatedProduct": 5543000,
+    "unallocatedPeriod": 2509000
+  },
+  "limits": [
+    "Pilot contains synthetic data and hand-designed schemas only.",
+    "Not a final benchmark or a real-shop result.",
+    "No human-reviewed HITL experiment was performed.",
+    "No thresholds were optimized using this run; existing defaults were frozen."
+  ]
+}

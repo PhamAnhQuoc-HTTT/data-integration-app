@@ -129,8 +129,8 @@ export function CatalogDropzone({
 
           <div className="mt-3 p-2 rounded bg-emerald-50/50 border border-emerald-100 text-[11px] text-emerald-800 flex items-center gap-1.5">
             <CheckCircle2 size={13} className="text-emerald-600 flex-shrink-0" />
-            <span>Đã liên kết Master Catalog</span>
-            <HelpTip text="Đối chiếu theo danh mục: Mã → Crosswalk → Tên." />
+            <span>Sẵn sàng đối chiếu theo danh mục gốc</span>
+            <HelpTip text="Thứ tự đối chiếu 3 tầng: Mã định danh → Crosswalk → Tên sản phẩm." />
           </div>
         </div>
       )}

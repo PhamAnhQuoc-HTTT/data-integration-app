@@ -12,7 +12,7 @@ export const PRESETS = {
     color: "indigo",
     shortDesc: "Tự ghép hợp lý, cân bằng tốc độ và độ chính xác.",
     detail:
-      "Phù hợp bán hàng hằng ngày: tự ghép khi giống ≥90%, gợi ý duyệt từ 70%, báo lệch giá >30%.",
+      "Phù hợp bán hàng hằng ngày: gợi ý duyệt từ 70%, tự ghép từ 90% (khi đủ điều kiện ấn bản và biên điểm), báo lệch giá >30%.",
     config: {
       fuzzyConfirmThreshold: 70,
       fuzzyHighThreshold: 90,
@@ -29,7 +29,7 @@ export const PRESETS = {
     color: "emerald",
     shortDesc: "Kiểm tra kỹ hơn, hạn chế tối đa ghép nhầm.",
     detail:
-      "Phù hợp đối soát kế toán: tự ghép khi giống ≥95%, gợi ý duyệt từ 85%, báo lệch giá >15%.",
+      "Phù hợp đối soát kế toán: gợi ý duyệt từ 85%, tự ghép từ 95% (khi đủ điều kiện ấn bản và biên điểm), báo lệch giá >15%.",
     config: {
       fuzzyConfirmThreshold: 85,
       fuzzyHighThreshold: 95,
@@ -41,12 +41,12 @@ export const PRESETS = {
   relaxed: {
     id: "relaxed",
     icon: Zap,
-    name: "Tự Động Cao",
+    name: "Tự Động Hóa Cao",
     badge: "Nhanh",
     color: "amber",
     shortDesc: "Tự ghép nhiều hơn để xử lý nhanh số lượng lớn.",
     detail:
-      "Phù hợp xử lý nhanh đơn trực tuyến: tự ghép khi giống ≥80%, gợi ý duyệt từ 55%, báo lệch giá >50%.",
+      "Phù hợp xử lý nhanh đơn trực tuyến: gợi ý duyệt từ 55%, tự ghép từ 80% (vẫn chặn lệch ấn bản và Combo), báo lệch giá >50%.",
     config: {
       fuzzyConfirmThreshold: 55,
       fuzzyHighThreshold: 80,

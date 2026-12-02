@@ -6,6 +6,7 @@ import { bookEntityKey } from './bookMatching';
 import { dateEvidence } from './normalize';
 import { annotateDuplicateReview } from './transactionIdentity';
 import { buildBusinessReports } from './businessReports';
+import { buildDataQualityScorecard } from './dataQualityScorecard';
 
 const accepted = status => ['MATCHED_EXACT', 'MATCHED_FUZZY_HIGH', 'MATCHED_CONFIRMED_USER'].includes(status);
 const present = value => value != null && String(value).trim() !== '';
@@ -85,6 +86,8 @@ function finalize(base, decisions = new Map()) {
     const item = top.get(r.productKey) || { ten: r.ten_sp || '(Thiếu tên)', soLuong: 0 };
     item.soLuong += r.so_luong; top.set(r.productKey, item);
   });
+  const businessReports = buildBusinessReports(integrated);
+  const qualityScorecard = buildDataQualityScorecard(integrated, businessReports);
   return {
     ...base.metadata, _base: base, integrated, issues, issuesSummary: summarizeIssues(issues),
     synthesizedCatalog: base.catalog, normStats: base.normStats,
@@ -100,7 +103,8 @@ function finalize(base, decisions = new Map()) {
     },
     stats: { totalRows: integrated.length, catalogSize: base.catalog.length, matchedCount: integrated.filter(r => accepted(r.matchStatus)).length },
     revenueTotal: cleanRevenueTotal,
-    businessReports: buildBusinessReports(integrated),
+    businessReports,
+    qualityScorecard,
     revenueByChannel: [...channels].map(([kenh, doanhThu]) => ({kenh, doanhThu})).sort((a,b) => b.doanhThu-a.doanhThu),
     topProducts: [...top.values()].sort((a,b) => b.soLuong-a.soLuong).slice(0,8),
     pendingConfirmations: integrated.filter(r => ['NEEDS_CONFIRMATION','UNRESOLVED','MATCHED_CONFIRMED_USER','REJECTED_USER'].includes(r.matchStatus)),
@@ -148,7 +152,7 @@ export function runPipeline(orderFiles, catalogFile = null, options = {}) {
       if (row._isUnpivoted) normStats.structureCount++;
       return { ...row, ...values, __source: file.fileName, __sourceName: file.sourceName, __sourceIndex: idx,
         recordId: JSON.stringify([file.sourceName, row.__sourceRow, row.__branchIndex ?? null]),
-        __raw_ma_dinh_danh: row.ma_dinh_danh, __raw_ten_sp: row.ten_sp, __raw_thuong_hieu: row.thuong_hieu, __raw_ngay: row.ngay, __raw_kenh: row.kenh, __raw_trang_thai: row.trang_thai };
+        __raw_ma_don: row.ma_don, __raw_ma_dinh_danh: row.ma_dinh_danh, __raw_ten_sp: row.ten_sp, __raw_thuong_hieu: row.thuong_hieu, __raw_ngay: row.ngay, __raw_kenh: row.kenh, __raw_trang_thai: row.trang_thai };
     });
     sourceRowsMap.set(file.fileName, rows); return rows;
   }));
