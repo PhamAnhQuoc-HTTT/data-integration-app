@@ -1,6 +1,6 @@
 # Nguồn tham khảo và phạm vi sử dụng
 
-Danh mục tài liệu tham khảo chính thức của khóa luận gồm **15 tài liệu chuẩn IEEE** (`[1]`–`[3]` tiếng Việt và `[4]`–`[15]` tiếng Anh, tách riêng hai nhóm và sắp xếp theo thứ tự bảng chữ cái tên tác giả/cơ quan), bao gồm **9 bài báo học thuật quốc tế (1996–2025)** gắn trực tiếp với ba câu hỏi nghiên cứu `RQ1–RQ3`, **3 đặc tả kỹ thuật ngành sách/sàn TMĐT** và **3 tài liệu quy định/đề cương của Khoa HTTT – UIT**. Các mã `[TL]` trong bản thảo Markdown được tự động chuyển sang số IEEE tương ứng khi kết xuất Word.
+Danh mục tài liệu tham khảo chính thức của khóa luận gồm **16 tài liệu chuẩn IEEE** (`[1]`–`[3]` tiếng Việt và `[4]`–`[16]` tiếng Anh, tách riêng hai nhóm; `[4]`–`[15]` sắp xếp theo bảng chữ cái tên tác giả/cơ quan, tiêu chuẩn quốc tế `[16]` đặt cuối danh mục), bao gồm **9 bài báo học thuật quốc tế (1996–2025)** gắn trực tiếp với ba câu hỏi nghiên cứu `RQ1–RQ3`, **3 đặc tả kỹ thuật ngành sách/sàn TMĐT** và **3 tài liệu quy định/đề cương của Khoa HTTT – UIT** và **1 tiêu chuẩn quốc tế về mô hình chất lượng dữ liệu (ISO/IEC 25012)**. Các mã `[TL]` trong bản thảo Markdown được tự động chuyển sang số IEEE tương ứng khi kết xuất Word.
 
 | Mã trong bản thảo | Số IEEE khi xuất Word | Nhóm tài liệu | Vai trò gắn với mục tiêu nghiên cứu | Đường dẫn / DOI tra cứu nhanh |
 | :--- | :---: | :--- | :--- | :--- |
@@ -19,6 +19,7 @@ Danh mục tài liệu tham khảo chính thức của khóa luận gồm **15 t
 | `TL1` | `[13]` | **Nền tảng #1 (Rahm & Bernstein, VLDBJ 2001)** | Phân loại Schema Matching mức schema & instance (RQ1) | `doi: 10.1007/s007780100057` |
 | `TL6` | `[14]` | Đặc tả xuất đơn (TikTok Shop) | Tách `SKU Subtotal After Discount` và `Order Amount` | `https://seller-vn.tiktok.com/university/essay?default_language=vi-VN&knowledge_id=885076015728386` |
 | `TL9` | `[15]` | **Nền tảng #2 (Wang & Strong, JMIS 1996)** | Khung 4 nhóm chiều chất lượng dữ liệu hướng người dùng (RQ1, RQ3) | `doi: 10.1080/07421222.1996.11518099` |
+| `TL18` | `[16]` | Tiêu chuẩn quốc tế (ISO/IEC 25012:2008) | Mô hình chất lượng dữ liệu 15 đặc tính làm cơ sở cho Bảng điểm 5 chiều (RQ3) | Tiêu chuẩn ISO/IEC 25012:2008 (SQuaRE) |
 
 ---
 
@@ -30,7 +31,7 @@ Danh mục tài liệu tham khảo chính thức của khóa luận gồm **15 t
 - **`[2]`:** Khoa Hệ thống Thông tin, Trường Đại học Công nghệ Thông tin – ĐHQG TP.HCM, *Phụ lục 2: Hình thức trình bày Khóa luận tốt nghiệp* (`HinhThucTrinhBayKLTN.docx`), TP. Hồ Chí Minh, 2020.
 - **`[3]`:** Trần Thanh Huy và Phạm Anh Quốc, *Đề cương chi tiết Khóa luận tốt nghiệp và đặc tả hợp đồng dữ liệu bán hàng đa nguồn (`sales-contract-v2-2026-10-26`)*, Trường Đại học Công nghệ Thông tin – ĐHQG TP.HCM, tài liệu nội bộ, 2026.
 
-### Nhóm tài liệu tiếng Anh (`[4]`–`[15]`)
+### Nhóm tài liệu tiếng Anh (`[4]`–`[16]`)
 
 - **`[4]` (`TL12`):** Konda, P., Das, S., Suganthan G. C., P., Doan, A., Ardalan, A., Ballard, J. R., Li, H., Panahi, F., Zhang, H., Naughton, J. F., Prasad, S., Krishnan, G., Deep, R., and Raghavendra, V., “Magellan: Toward Building Entity Matching Management Systems,” *Proceedings of the VLDB Endowment*, vol. 9, no. 12, pp. 1197–1208, 2016, doi: 10.14778/2994509.2994535. [Online]. Available: https://www.vldb.org/pvldb/vol9/p1197-konda.pdf
 - **`[5]` (`TL11`):** Köpcke, H., Thor, A., and Rahm, E., “Evaluation of Entity Resolution Approaches on Real-World Match Problems,” *Proceedings of the VLDB Endowment*, vol. 3, no. 1–2, pp. 484–493, 2010, doi: 10.14778/1920841.1920904. [Online]. Available: https://vldb.org/pvldb/vol3/E04.pdf
@@ -44,3 +45,4 @@ Danh mục tài liệu tham khảo chính thức của khóa luận gồm **15 t
 - **`[13]` (`TL1`):** Rahm, E. and Bernstein, P. A., “A Survey of Approaches to Automatic Schema Matching,” *The VLDB Journal*, vol. 10, no. 4, pp. 334–350, 2001, doi: 10.1007/s007780100057.
 - **`[14]` (`TL6`):** TikTok Shop Academy, “Exporting Orders,” *Seller Center Vietnam*. [Online]. Available: https://seller-vn.tiktok.com/university/essay?default_language=vi-VN&knowledge_id=885076015728386 [Accessed: Nov. 20, 2026].
 - **`[15]` (`TL9`):** Wang, R. Y. and Strong, D. M., “Beyond Accuracy: What Data Quality Means to Data Consumers,” *Journal of Management Information Systems*, vol. 12, no. 4, pp. 5–33, 1996, doi: 10.1080/07421222.1996.11518099.
+- **`[16]` (`TL18`):** ISO/IEC, “ISO/IEC 25012:2008 Software engineering — Software product Quality Requirements and Evaluation (SQuaRE) — Data quality model,” *International Organization for Standardization*, Geneva, Switzerland, 2008.

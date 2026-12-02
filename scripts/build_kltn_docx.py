@@ -58,6 +58,7 @@ TL_TO_IEEE = {
     "TL1": "[13]",
     "TL6": "[14]",
     "TL9": "[15]",
+    "TL18": "[16]",
 }
 
 plt.rcParams["font.family"] = ["Times New Roman", "DejaVu Sans"]
@@ -308,36 +309,32 @@ def _replace_frac(text: str) -> str:
 
 def _latex_to_unicode(expr: str) -> str:
     s = expr.strip()
-    for _ in range(3):
-        s = _replace_balanced_cmd(s, "text", lambda inner: inner)
-    s = _replace_frac(s)
-    replacements = [
-        ("\\rightarrow", "→"),
-        ("\\leftrightarrow", "↔"),
-        ("\\ge", "≥"),
-        ("\\le", "≤"),
-        ("\\times", "×"),
-        ("\\approx", "≈"),
-        ("\\neq", "≠"),
-        ("\\in", "∈"),
-        ("\\notin", "∉"),
-        ("\\sum", "∑"),
-        ("\\cdot", "·"),
-        ("\\varnothing", "∅"),
-        ("\\mid", "|"),
-        ("\\kappa", "κ"),
-        ("\\delta", "δ"),
-        ("\\Delta", "Δ"),
-        ("\\hat{y}", "ŷ"),
-        ("y^*", "y*"),
-        ("\\_", "_"),
-        ("\\%", "%"),
-        ("\\{", "{"),
-        ("\\}", "}"),
+    # 1) \sum_{a}^{b} -> ∑(a … b); \sum_{a} -> ∑(a)
+    s = re.sub(r"\\sum_\{([^{}]*)\}\^\{([^{}]*)\}", lambda m: f" ∑({m.group(1)} … {m.group(2)})", s)
+    s = re.sub(r"\\sum_\{([^{}]*)\}", lambda m: f" ∑({m.group(1)})", s)
+    # 2) Whole-word commands first, while \text{...} is still wrapped, so that e.g. \neg\text{x}
+    #    is converted before the wrapper is removed (\le never eats \left, \in never eats \infty).
+    word_cmds = [
+        ("leftrightarrow", "↔"), ("rightarrow", "→"), ("approx", "≈"), ("times", "×"),
+        ("notin", "∉"), ("neq", "≠"), ("cdot", "·"), ("varnothing", "∅"), ("emptyset", "∅"),
+        ("land", "∧"), ("neg", "¬ "), ("mid", "|"), ("kappa", "κ"), ("delta", "δ"), ("Delta", "Δ"),
+        ("dots", "…"), ("ldots", "…"), ("max", "max"), ("min", "min"), ("sum", "∑"),
+        ("ge", "≥"), ("le", "≤"), ("in", "∈"), ("quad", " "), ("qquad", " "),
+        ("left", ""), ("right", ""),
     ]
-    for old, new in replacements:
+    for name, rep in word_cmds:
+        s = re.sub(r"\\" + name + r"(?![A-Za-z])", rep, s)
+    # 3) Unwrap font/style wrappers (nested up to 3 levels), keeping their content.
+    for cmd in ("text", "mathbb", "mathcal", "mathrm", "operatorname"):
+        for _ in range(3):
+            s = _replace_balanced_cmd(s, cmd, lambda inner: inner)
+    s = _replace_frac(s)
+    s = s.replace("\\hat{y}", "ŷ").replace("y^*", "y*")
+    for old, new in (("\\_", "_"), ("\\%", "%"), ("\\{", "{"), ("\\}", "}"), ("\\,", " "), ("\\;", " ")):
         s = s.replace(old, new)
-    s = re.sub(r"_\{([^}]+)\}", r"_\1", s)
+    # Remaining sub/superscripts: _{abc} -> _abc ; ^{abc} -> ^abc
+    s = re.sub(r"_\{([^{}]+)\}", r"_\1", s)
+    s = re.sub(r"\^\{([^{}]+)\}", r"^\1", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s
 
@@ -373,6 +370,8 @@ def clean_markdown_text(text: str, keep_external_urls: bool = False) -> str:
     s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _md_link_sub, s)
 
     # Convert inline LaTeX `$...$`
+    # Convert display LaTeX `$$...$$` first (so no stray `$` is left), then inline `$...$`
+    s = re.sub(r"\$\$([^\n]+?)\$\$", lambda m: _latex_to_unicode(m.group(1)), s)
     s = re.sub(r"\$([^$\n]+)\$", lambda m: _latex_to_unicode(m.group(1)), s)
 
     # Clean leftover `../../` path prefixes if any
@@ -561,7 +560,7 @@ def generate_fig_4_2_architecture(out_path: Path):
     # Layer 3: Research
     ax.add_patch(FancyBboxPatch((0.03, 0.04), 0.94, 0.188, boxstyle="round,pad=0.008,rounding_size=0.015", facecolor="#FFF8EB", edgecolor="#B45F06", lw=1.6, zorder=1))
     ax.text(0.05, 0.205, "Tầng Đánh Giá Khoa Học & Thử Nghiệm Node.js (src/research/ & scripts/)", ha="left", va="center", fontsize=11, fontweight="bold", color="#783F04")
-    _draw_box(ax, 0.06, 0.058, 0.41, 0.112, "Bộ chấm điểm & Kiểm tra đồng thuận", "researchEvaluation.js · paperBenchmark.js · reviewPackets.js (κ)", fc="#FFFFFF", ec="#B45F06", title_size=9.5, body_size=8.2)
+    _draw_box(ax, 0.06, 0.058, 0.41, 0.112, "Bộ chấm điểm & Đối chiếu nhãn", "researchEvaluation.js · paperBenchmark.js · reviewPackets.js", fc="#FFFFFF", ec="#B45F06", title_size=9.5, body_size=8.2)
     _draw_box(ax, 0.52, 0.058, 0.42, 0.112, "Công cụ Thực nghiệm CLI", "auditGroundTruth · evaluateResearch · runChallengeBenchmark · adjudicateGroundTruth", fc="#FFFFFF", ec="#B45F06", title_size=9.5, body_size=8.0)
 
     # Connecting arrows (clear of layer titles)
@@ -1459,6 +1458,7 @@ def _render_thesis_body_sections(doc: docx.Document, is_final_pass: bool = True)
         "[13] Rahm, E. and Bernstein, P. A., “A Survey of Approaches to Automatic Schema Matching,” The VLDB Journal, vol. 10, no. 4, pp. 334–350, 2001, doi: 10.1007/s007780100057.",
         "[14] TikTok Shop Academy, “Exporting Orders,” Seller Center Vietnam. [Online]. Available: https://seller-vn.tiktok.com/university/essay?default_language=vi-VN&knowledge_id=885076015728386 [Accessed: Nov. 20, 2026].",
         "[15] Wang, R. Y. and Strong, D. M., “Beyond Accuracy: What Data Quality Means to Data Consumers,” Journal of Management Information Systems, vol. 12, no. 4, pp. 5–33, 1996, doi: 10.1080/07421222.1996.11518099.",
+        "[16] ISO/IEC, “ISO/IEC 25012:2008 Software engineering — Software product Quality Requirements and Evaluation (SQuaRE) — Data quality model,” International Organization for Standardization, Geneva, Switzerland, 2008.",
     ]
     for ref in en_refs:
         p = doc.add_paragraph()

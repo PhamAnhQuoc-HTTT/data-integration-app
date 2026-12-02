@@ -2,9 +2,9 @@
 
 **Mã tài liệu:** `GT-PROTOCOL-BOOK-V2`  
 **Cập nhật:** 19/11/2026 (áp dụng chung cho bản thảo KLTN và đánh giá RQ1–RQ3).  
-**Phạm vi sử dụng:** Tài liệu hướng dẫn trực tiếp cho hai thành viên gán nhãn độc lập — **Phạm Anh Quốc** (`reviewer-A`) và **Trần Thanh Huy** (`reviewer-B`) — cùng quy trình phân xử (Adjudication) trước khi khóa nhãn `APPROVED`.
+**Phạm vi sử dụng:** Tài liệu quy ước cách xác định nhãn đáp án (ground truth) cho bài toán đối chiếu thực thể ngành sách. Áp dụng cho các bộ dữ liệu tổng hợp có kiểm soát (`KNOWN_BY_CONSTRUCTION`) trong khóa luận và làm cơ sở để mở rộng sang gán nhãn độc lập khi nhóm tiếp cận được dữ liệu giao dịch thực tế của doanh nghiệp.
 
-> ⚠️ **Nguyên tắc bất khả xâm phạm:** Không lấy dự đoán của matcher hay gợi ý giao diện làm nhãn đúng. Không ghi đè workbook chú giải gốc hoặc file packet đã điền nhãn. Các nhãn chưa qua kiểm tra bằng chứng và phân xử đều giữ trạng thái `PENDING`.
+> ⚠️ **Nguyên tắc bất khả xâm phạm:** Không lấy dự đoán của matcher hay gợi ý giao diện làm nhãn đúng. Không ghi đè workbook nguồn gốc. Các nhãn chưa có bằng chứng kiểm tra đều giữ trạng thái `PENDING`.
 
 ---
 
@@ -59,53 +59,23 @@ Bảng A.2 hướng dẫn cách phân xử thống nhất năm tình huống bi�
 
 ## 5 Chiến lược chọn mẫu và tách tập (Sampling & Split)
 
-1. **Với bộ dữ liệu mô phỏng đa sàn (57 sách Master, 266 dòng giao dịch):** Gán nhãn toàn bộ **100% (266/266 dòng)**. Dùng khóa định danh dòng ổn định `recordId = [sourceFile, sourceRow, branchIndex]`, tuyệt đối không dùng `ma_don` làm khóa nhãn vì có 16 đơn chứa nhiều dòng.
+1. **Với bộ dữ liệu mô phỏng đa sàn (57 sách Master, 266 dòng giao dịch):** Không sinh nhãn đúng/sai độc lập cho từng dòng. Bộ này được đánh giá bằng **kiểm toán cài lỗi theo hợp đồng dữ liệu** (`auditHuyData.test.jsx`, Mục 3.5 và 5.5): mỗi kịch bản lỗi được cài có chủ đích và đối chiếu với kết quả pipeline. Khóa định danh dòng ổn định là `recordId = [sourceFile, sourceRow, branchIndex]`; tuyệt đối không dùng `ma_don` làm khóa vì có 16 đơn chứa nhiều dòng.
 2. **Với bộ dữ liệu thực nghiệm tổng hợp (`book-challenge-v1` / mở rộng):**
    - Tách cứng ở cấp **Họ sách (`Title Family`)** thành 2 tập không giao nhau trước khi chỉnh luật hay chọn ngưỡng: **Development Families** (dùng tinh chỉnh regex/ngưỡng) và **Held-out Evaluation Families** (khóa hoàn toàn đến bước đánh giá cuối).
    - Lấy mẫu phân tầng bảo phủ 5 kịch bản bắt buộc: (1) Mã chuẩn/định dạng; (2) Mã nội bộ qua Crosswalk kèm tên rút gọn trên sàn; (3) Thiếu mã + tên nhiễu/đảo từ; (4) Các cặp **Hard Negatives** khác tập, khác bìa, khác ngôn ngữ, Combo (tên giống $\ge 90\%$); (5) Sách ngoài danh mục và ca thiếu thông tin phân biệt.
 
 ---
 
-## 6 Quy trình hai người gán nhãn độc lập & Lập biên bản Phân xử
+## 6 Quy trình khóa nhãn và kiểm tra bằng chứng
 
-### 6.1 Các bước thực hiện chuẩn
-1. **Khóa phiên bản nguồn:** Đảm bảo file `manifest.json` đã lưu SHA-256 hash của toàn bộ workbook nguồn và Catalog.
-2. **Hiệu chuẩn (Calibration):** Quốc và Huy cùng đọc thử **20 dòng đầu đa dạng** trong phạm vi phát triển để thống nhất cách ghi `evidence` và `notes`.
-3. **Gán nhãn mù độc lập (Independent Blind Annotation):**
-   - Quốc điền vào `reviewer-A.json` (`reviewerId: "PhamAnhQuoc"`), Huy điền vào `reviewer-B.json` (`reviewerId: "TranThanhHuy"`).
-   - Mỗi bản điền đầy đủ: `decision`, `expectedEntityId`, `evidence` (hoặc `notes` nếu `UNDETERMINED`) và `reviewedAt` theo chuẩn ISO 8601 có múi giờ (`+07:00`).
-   - **Không trao đổi, không mở web app xem dự đoán matching, và không mở file chú giải kịch bản cũ trong lúc gán nhãn.**
-4. **Đối chiếu tự động & Tính Cohen’s Kappa ($\kappa$):**
-   Chạy lệnh sau tại thư mục `data-integration-app`:
-   ```powershell
-   npm run gt:compare
-   ```
-   Hệ thống gọi `compareIndependentReviews` và `computeInterAnnotatorAgreement` trong [`src/research/reviewPackets.js`](../../src/research/reviewPackets.js), xuất tệp `adjudication_queue.json` gồm 3 danh sách:
-   - `disagreements`: Các dòng hai người khác `decision` hoặc cùng `MATCH` nhưng khác `expectedEntityId`.
-   - `agreedNeedsAdjudication`: Các dòng hai người giống nhau (vẫn ở trạng thái `PENDING` để kiểm tra lại bằng chứng, không tự `APPROVED`).
-   - `pendingReview`: Các dòng bị thiếu trường bắt buộc (`evidence`, `notes`, hoặc `reviewedAt`).
-5. **Phân xử bất đồng & Khóa phiên bản `APPROVED`:**
-   - Hai người họp rà soát từng dòng trong `disagreements` dựa trên bằng chứng Catalog/NXB, ghi rõ nguyên nhân bất đồng, quyết định cuối và bằng chứng vào mục `adjudication` của biên bản phân xử.
-   - Rà soát ngẫu nhiên tối thiểu 20% số dòng trong `agreedNeedsAdjudication` để chắc chắn hai người không đồng thuận sai vì thiếu metadata ấn bản.
-   - **Công bố Prior Exposure:** Trong báo cáo KLTN, phải công bố minh bạch rằng hai người gán nhãn là thành viên nhóm nghiên cứu đã tham gia thiết kế hệ thống và tạo kịch bản lỗi trước đó (mặc dù gói JSON đã ẩn dự đoán và chú giải).
+### 6.1 Với bộ dữ liệu tổng hợp có kiểm soát (`book-pilot-v1`, `book-challenge-v1`)
+1. **Xác định nhãn trước khi chèn nhiễu:** Đáp án thực thể (`expectedEntityId`) và giá trị chuẩn được ghi lúc sinh dữ liệu (`KNOWN_BY_CONSTRUCTION`), hoàn toàn độc lập với thuật toán đối chiếu.
+2. **Khóa phiên bản nguồn:** `manifest.json` lưu mã băm SHA-256 của các workbook nguồn và Danh mục.
+3. **Tách tập theo họ sách:** Họ sách (`Title Family`) được chia cứng thành tập phát triển và tập đánh giá không giao nhau trước khi chỉnh luật hay chọn ngưỡng (Mục 5.6).
+4. **Không rò rỉ đáp án:** Bộ đối chiếu chỉ đọc dữ liệu quan sát được; trường đáp án chỉ được dùng ở bước chấm điểm (`evaluateEntityLinks`).
 
-### 6.2 Mẫu biên bản phân xử bất đồng (Adjudication Record Schema)
-```json
-{
-  "recordId": "[\"Don_Hang_TikTok_Shop.xlsx\",3,null]",
-  "reviewerA": { "reviewerId": "PhamAnhQuoc", "decision": "NO_MATCH", "expectedEntityId": null },
-  "reviewerB": { "reviewerId": "TranThanhHuy", "decision": "MATCH", "expectedEntityId": "ID:978604..." },
-  "rootCauseOfDisagreement": "Reviewer B khớp theo ISBN cơ sở nhưng dòng TikTok có Variation = Combo",
-  "adjudication": {
-    "finalDecision": "NO_MATCH",
-    "finalExpectedEntityId": null,
-    "adjudicatedBy": "PhamAnhQuoc & TranThanhHuy",
-    "adjudicationEvidence": [{ "source": "Danh_Muc_Sach_Master.xlsx", "location": "Toàn bộ 57 dòng", "reason": "Catalog chỉ có sách lẻ, thiếu BOM cho Combo theo trường hợp 5 trong Bảng A.2 (Mục A.4)" }],
-    "adjudicatedAt": "2026-11-22T20:30:00+07:00"
-  },
-  "reviewStatus": "APPROVED"
-}
-```
+### 6.2 Với dữ liệu giao dịch thực tế (hướng mở rộng, chưa thực hiện trong khóa luận này)
+Khi có log giao dịch thật, nhãn cần được gán bởi người độc lập thay vì sinh theo cấu trúc. Quy trình đề xuất: hai người gán nhãn làm việc riêng rẽ theo Bảng A.1 và A.2, ghi `evidence` hoặc `notes` cho từng dòng, sau đó đối chiếu bất đồng và phân xử bằng bằng chứng Danh mục/nhà xuất bản trước khi khóa nhãn `APPROVED`. Báo cáo kết quả khi đó phải công bố mức độ đồng thuận giữa hai người gán nhãn và việc các thành viên nhóm đã tham gia thiết kế hệ thống (Prior Exposure). Khóa luận không báo cáo con số đồng thuận nào vì bước này chưa được thực hiện; phần mã hỗ trợ (`src/research/reviewPackets.js`) chỉ là hạ tầng sẵn sàng cho giai đoạn đó.
 
 ---
 
@@ -113,19 +83,15 @@ Bảng A.2 hướng dẫn cách phân xử thống nhất năm tình huống bi�
 
 Trên tập bản ghi đã khóa `reviewStatus === 'APPROVED'` (hoặc `KNOWN_BY_CONSTRUCTION` ở tập tổng hợp mô phỏng), ký hiệu tập xác định là $D_{\text{det}} = \{r \mid \text{decision}(r) \in \{\text{MATCH}, \text{NO\_MATCH}\}\}$:
 
-1. **Độ đồng thuận liên người gán nhãn (Inter-Annotator Agreement):**
-   - $\text{Decision Raw Agreement } (p_o) = \frac{\text{Số dòng đồng thuận lớp quyết định}}{N_{\text{completed}}}$
-   - $\text{Exact Entity Agreement} = \frac{\text{Số dòng đồng thuận cả quyết định và } expectedEntityId}{N_{\text{completed}}}$
-   - $\text{Cohen's Kappa } (\kappa) = \frac{p_o - p_e}{1 - p_e}$, với $p_e = \sum_{c \in \{\text{MATCH}, \text{NO\_MATCH}, \text{UNDETERMINED}\}} \frac{n_{A,c}}{N_{\text{completed}}} \cdot \frac{n_{B,c}}{N_{\text{completed}}}$ (báo `null` nếu $1 - p_e \approx 0$).
-2. **Độ bao phủ nhãn (Label Coverage):** $\frac{|D_{\text{det}}|}{|D_{\text{approved}}|}$.
-3. **Chấm điểm liên kết thực thể (`evaluateEntityLinks` trong `researchEvaluation.js`):**
+1. **Độ bao phủ nhãn (Label Coverage):** $\frac{|D_{\text{det}}|}{|D_{\text{approved}}|}$.
+2. **Chấm điểm liên kết thực thể (`evaluateEntityLinks` trong `researchEvaluation.js`):**
    - Gọi $\hat{y}(r)$ là `canonicalEntityId` nếu trạng thái thuật toán thuộc tập **đã chấp nhận** (`MATCHED_EXACT`, `MATCHED_FUZZY_HIGH`, hoặc sau HITL là `MATCHED_CONFIRMED_USER`). Trạng thái `NEEDS_CONFIRMATION` (chưa duyệt) và `UNRESOLVED` có $\hat{y}(r) = \varnothing$.
    - **$TP$:** $\text{MATCH}$ và $\hat{y}(r) = y^*(r)$.
    - **$FP$:** ($\text{NO\_MATCH}$ và $\hat{y}(r) \neq \varnothing$) hoặc ($\text{MATCH}$ và $\hat{y}(r) \neq \varnothing, \hat{y}(r) \neq y^*(r)$).
    - **$FN$:** $\text{MATCH}$ và ($\hat{y}(r) = \varnothing$ hoặc $\hat{y}(r) \neq y^*(r)$). *(Liên kết sai sách trong Catalog cộng cả 1 $FP$ và 1 $FN$)*.
    - **$TN$:** $\text{NO\_MATCH}$ và $\hat{y}(r) = \varnothing$.
    - $\text{Precision} = \frac{TP}{TP + FP}$, $\text{Recall} = \frac{TP}{TP + FN}$, $F_1 = \frac{2 \cdot TP}{2 \cdot TP + FP + FN}$.
-4. **Chỉ số vận hành & công việc HITL:**
+3. **Chỉ số vận hành & công việc HITL:**
    - $\text{Auto-link Coverage} = \frac{\text{Số dòng tự động chấp nhận}}{|D_{\text{det}}|}$
    - $\text{Review Rate (Workload)} = \frac{\text{Số dòng } \text{NEEDS\_CONFIRMATION}}{|D_{\text{det}}|}$
    - $\text{False Auto-link Rate} = \frac{FP_{\text{auto}}}{TP_{\text{auto}} + FP_{\text{auto}}}$
