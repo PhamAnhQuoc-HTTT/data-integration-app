@@ -1,7 +1,7 @@
 {
   "version": "challenge-benchmark-v1",
   "status": "CONFIRMATORY_SYNTHETIC_HELD_OUT_FAMILIES_KNOWN_BY_CONSTRUCTION",
-  "generatedAt": "2026-11-19T03:39:21.196Z",
+  "generatedAt": "2026-12-11T14:20:47.592Z",
   "datasetManifest": {
     "version": "book-challenge-v1",
     "synthetic": true,
@@ -45,22 +45,22 @@
   },
   "datasetHash": "fe96fb8b394c49549f529af39a3190054b053373c8e7a45db9be022282a275f9",
   "codeHashes": {
-    "scripts/challengeDataset.mjs": "3f6fc4c7562094c154cb2572577843830451117724b7f114823c9b39a1b17359",
-    "scripts/runChallengeBenchmark.mjs": "a419196c4f4bf3f928c86acec745d9e492a5b99841fef8da164d02120cae928a",
-    "src/research/paperBenchmark.js": "44a9a25aea3a2863a98840afa1a7bd27e8d2de117c865c606222b0619daa3e43",
-    "src/logic/entityResolution.js": "0c1d522fc3bb1ede44dbdcb65779dcbcfa5907ff8d0ce9a75da0bc2c68dfe66a",
-    "src/logic/bookMatching.js": "42d06f296c6a70b4a71c69427143d7f3e499aaca8d06babccb1c43f56c8ae44a",
-    "src/logic/normalize.js": "05a7d6668b419a341787afa2ec3f0bc5c50419c1c7d389646d807af2339d3677",
-    "src/logic/researchEvaluation.js": "43932f9bdffea7f6ff34dcd08aaa2b070de74a26ba8bc98c6d590b33feabf6c6",
-    "src/logic/fieldMapping.js": "405a8290f640adb6fa4239fb4a4728de523102f40026afce31f78cc2c902d7d8",
-    "src/logic/pipeline.js": "52edaf07ca1f9c4f0a14247e933a7defb14b187d205a26473604dce4460fe89a",
+    "scripts/challengeDataset.mjs": "597d3f77772175a04ba58c10be4c5cd4aa0bb6264b26eb53d1a2f543e08b5529",
+    "scripts/runChallengeBenchmark.mjs": "61d6ec45f9816f17f4e90762c203f7d642e09acb399e370c619aab001f0c1b8f",
+    "src/research/paperBenchmark.js": "795c6f69cd11e5b3205917f8b9bc5ceb00d9cd10cf799a95533e4ea1297d1040",
+    "src/logic/entityResolution.js": "40271519041dd92f341676abaa83875368a5b5407802e1531bc7ab70e7d564e3",
+    "src/logic/bookMatching.js": "108731479e4831c87c18a0d3c783ad32b3e139d01b65f919b624796d55fae48f",
+    "src/logic/normalize.js": "dba512a346767be92d6f8566e4c3586530a4d696234b443d3d4e07920282548a",
+    "src/logic/researchEvaluation.js": "44b2d6a28d3b739c39c054c8e2b8f2eb1f3cbedea7be67d1b0991da1a7b6f78d",
+    "src/logic/fieldMapping.js": "224dbc0fde01a6824213c74494becb25564c4e4a6cdff55e01eb4cbb865eb322",
+    "src/logic/pipeline.js": "a8c9b5b7eed0049d2b9f127cff8ff19f3da70df5749161be210321b705117216",
     "src/logic/qualityRules.js": "562729f66ae889d13e26fd5cf8a577b72b4fbcfa477b8507e27335dc82197822"
   },
   "environment": {
-    "node": "v24.15.0",
+    "node": "v24.11.1",
     "platform": "win32",
     "arch": "x64",
-    "cpu": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz"
+    "cpu": "AMD Ryzen 7 5800H with Radeon Graphics         "
   },
   "splits": {
     "developmentQueries": 77,
@@ -910,11 +910,11 @@
       "comparisons": 0,
       "timing": {
         "milliseconds": [
-          1.863800000000083,
-          1.7824999999998,
-          1.9673999999999978
+          7.8914999999997235,
+          9.052499999999782,
+          6.225599999999758
         ],
-        "median": 1.863800000000083,
+        "median": 7.8914999999997235,
         "scope": "resolver call including catalog preparation; 1 warmup + 3 runs"
       }
     },
@@ -1621,11 +1621,11 @@
       "comparisons": 9240,
       "timing": {
         "milliseconds": [
-          1202.7788999999998,
-          1416.5802999999996,
-          1258.4849999999997
+          1525.6862999999994,
+          1701.0654000000013,
+          1595.7363000000005
         ],
-        "median": 1258.4849999999997,
+        "median": 1595.7363000000005,
         "scope": "resolver call including catalog preparation; 1 warmup + 3 runs"
       }
     },
@@ -2288,11 +2288,11 @@
       "comparisons": 4670,
       "timing": {
         "milliseconds": [
-          808.6733000000004,
-          930.1337000000003,
-          916.0198999999993
+          1245.4599999999991,
+          1197.9232999999986,
+          1292.7412999999979
         ],
-        "median": 916.0198999999993,
+        "median": 1245.4599999999991,
         "scope": "resolver call including catalog preparation; 1 warmup + 3 runs"
       }
     },
@@ -3147,11 +3147,11 @@
       "comparisons": 9240,
       "timing": {
         "milliseconds": [
-          28.17739999999867,
-          28.097200000000157,
-          28.858000000000175
+          23.849599999997736,
+          22.8350999999966,
+          26.730599999998958
         ],
-        "median": 28.17739999999867,
+        "median": 23.849599999997736,
         "scope": "resolver call including catalog preparation; 1 warmup + 3 runs"
       }
     },
@@ -3606,11 +3606,11 @@
       "comparisons": 2556,
       "timing": {
         "milliseconds": [
-          548.4345999999987,
-          652.9245999999985,
-          576.7201000000005
+          813.6475999999966,
+          858.7808999999979,
+          817.5401999999995
         ],
-        "median": 576.7201000000005,
+        "median": 817.5401999999995,
         "scope": "resolver call including catalog preparation; 1 warmup + 3 runs"
       }
     },
@@ -4273,11 +4273,11 @@
       "comparisons": 4644,
       "timing": {
         "milliseconds": [
-          826.8642,
-          936.5373,
-          845.8438000000006
+          1207.7431999999972,
+          1201.911,
+          1176.9821999999986
         ],
-        "median": 845.8438000000006,
+        "median": 1201.911,
         "scope": "resolver call including catalog preparation; 1 warmup + 3 runs"
       }
     },
@@ -4780,11 +4780,11 @@
       "comparisons": 4560,
       "timing": {
         "milliseconds": [
-          650.8999999999978,
-          713.840400000001,
-          626.2615000000005
+          943.9194000000025,
+          973.5995000000039,
+          999.7822000000015
         ],
-        "median": 650.8999999999978,
+        "median": 973.5995000000039,
         "scope": "resolver call including catalog preparation; 1 warmup + 3 runs"
       }
     },
@@ -5235,11 +5235,11 @@
       "comparisons": 2556,
       "timing": {
         "milliseconds": [
-          463.33339999999953,
-          498.3902999999991,
-          587.9892
+          841.7286999999997,
+          697.8507000000027,
+          608.1488000000027
         ],
-        "median": 498.3902999999991,
+        "median": 697.8507000000027,
         "scope": "resolver call including catalog preparation; 1 warmup + 3 runs"
       }
     },
@@ -5686,11 +5686,11 @@
       "comparisons": 2556,
       "timing": {
         "milliseconds": [
-          521.754200000003,
-          521.6958999999988,
-          498.02939999999944
+          669.6448000000019,
+          682.0858000000007,
+          733.7950999999957
         ],
-        "median": 521.6958999999988,
+        "median": 682.0858000000007,
         "scope": "resolver call including catalog preparation; 1 warmup + 3 runs"
       }
     },
@@ -6154,11 +6154,11 @@
       "comparisons": 9240,
       "timing": {
         "milliseconds": [
-          17.617200000000594,
-          18.41820000000007,
-          16.617200000000594
+          31.541900000003807,
+          24.78770000000077,
+          19.3637000000017
         ],
-        "median": 17.617200000000594,
+        "median": 24.78770000000077,
         "scope": "resolver call including catalog preparation; 1 warmup + 3 runs"
       }
     }
