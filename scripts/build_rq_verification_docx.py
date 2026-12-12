@@ -191,26 +191,76 @@ def main():
     add_para(doc, "3. RQ2: Hiệu quả đối chiếu thực thể nhiều tầng, ràng buộc sách và HITL", size_pt=12.5, bold=True, space_before=6, space_after=3)
     add_bullet(
         doc,
+        "Giải thích cơ chế 3 phương pháp đối sánh trong Bảng 3A: ",
+        "(a) Exact Matching (EXACT_GUARDED): chỉ so khớp chính xác theo trường mã định danh sản phẩm (ISBN-13, Barcode EAN-13 hoặc Seller SKU đã bỏ dấu gạch ngang/khoảng trắng và kiểm tra loại mã nguồn sourceCodeType để không ghép nhầm SKU nội bộ sàn vào ISBN, kèm kiểm tra xung đột biến thể sách), hoàn toàn không so tên sách và không tra Crosswalk. "
+        "(b) Fuzzy Matching theo tên sách (TOKEN_TITLE_ONLY, tức cột So tên sách bằng thuật toán mờ): chỉ so sánh trên trường tên sách (không dùng mã, không dùng Crosswalk, tắt quy tắc bảo vệ sách) bằng thuật toán Token-Sort Levenshtein Ratio: chuẩn hóa tiếng Việt về chữ thường bỏ dấu, tách từ, sắp xếp từ theo bảng chữ cái và tính điểm tương đồng round((1 - d_Levenshtein / maxLen) * 100); tự động ghép khi điểm >= 90% (vượt ứng viên đứng nhì > 5 điểm) và đẩy chờ duyệt trong khoảng 70% đến dưới 90%. Ngoài ra, nghiên cứu còn đối chứng thêm thuật toán mờ Word TF-IDF kết hợp độ tương đồng Cosine (TFIDF_DEV_TUNED). "
+        "(c) HYBRID nhiều tầng (Đề xuất): kết hợp tuần tự 3 tầng (Tầng 1 khớp mã định danh chuẩn -> Tầng 2 tra bảng Crosswalk theo phạm vi từng nguồn -> Tầng 3 so khớp mờ tên sách bằng Token-Sort Levenshtein Ratio) kèm 3 lớp bảo vệ (ràng buộc ngành sách về số tập, kiểu bìa, ngôn ngữ, tái bản, Combo; biên cách biệt ứng viên thứ nhì > 5 điểm; kiểm tra đủ thông tin nhận diện) và chuyển ca nghi ngờ sang duyệt HITL."
+    )
+    add_bullet(
+        doc,
         "Kết luận tổng hợp RQ2: ",
-        "Cấu hình HYBRID đạt F1 = 96,89% (Precision = 100,00%, Recall = 93,97%, FP = 0) trước duyệt HITL và đạt F1 = 99,14% sau phiên duyệt HITL 7 đề xuất, vượt trội có ý nghĩa thống kê so với đối chiếu mã chính xác (+60,27 điểm phần trăm, khoảng tin cậy Bootstrap 95% [58,00; 62,32]) và so khớp tên sách đơn lẻ (+34,52 điểm phần trăm, 95% CI [29,98; 39,20])."
+        "Cấu hình HYBRID đạt F1-score = 96,89% (Precision = 100,00%, Recall = 93,97%, FP = 0) trước duyệt HITL và tăng lên F1-score = 99,14% sau khi duyệt 7 ca HITL, vượt trội so với đối chiếu mã chính xác (+60,27 điểm phần trăm, khoảng tin cậy Bootstrap 95% [58,00; 62,32]) và so khớp mờ theo tên sách (+34,52 điểm phần trăm, 95% CI [29,98; 39,20])."
+    )
+    add_para(
+        doc,
+        "Bảng 3A. Phân rã đầy đủ 154 dòng tập đánh giá book-challenge-v1 (116 dòng có sản phẩm thuộc danh mục + 38 dòng không thuộc danh mục / khác ấn bản)",
+        size_pt=10.5,
+        bold=True,
+        space_before=3,
+        space_after=2,
     )
     add_table(
         doc,
-        ["Cấu hình trên evaluation (154 dòng)", "TP", "FP", "FN", "TN", "Precision", "Recall", "F1", "Hàng đợi duyệt"],
+        ["Trạng thái đối chiếu trên 154 dòng kiểm thử", "Exact Matching (mã ISBN/SKU)", "Fuzzy (Token-Sort tên sách)", "HYBRID (trước duyệt HITL)", "HYBRID (sau duyệt HITL)"],
+        [
+            ["Nhóm A: Dòng thực tế CÓ sản phẩm tương ứng trong Danh mục chuẩn", "116", "116", "116", "116"],
+            ["  (1) Có SP trong danh mục, ghép đúng sản phẩm (TP)", "26", "58", "109", "115"],
+            ["  (2) Có SP trong danh mục, ghép nhầm sang SP khác (*)", "0", "0", "0", "1"],
+            ["  (3) Có SP trong danh mục, không ghép được: chờ duyệt / bỏ sót (FN)", "90 (0 duyệt, 90 sót)", "58 (6 duyệt, 52 sót)", "7 (7 duyệt, 0 sót)", "0"],
+            ["Nhóm B: Dòng KHÔNG có SP tương ứng (32 khác tập/bìa/Combo + 6 ngoài DM)", "38", "38", "38", "38"],
+            ["  (4) Không có SP tương ứng, nhưng ghép nhầm vào danh mục (FP)", "0", "12", "0", "0"],
+            ["  (5) Không có SP tương ứng, từ chối ghép đúng (TN: chờ duyệt / giữ riêng)", "38 (0 duyệt, 38 giữ)", "26 (20 duyệt, 6 giữ)", "38 (0 duyệt, 38 giữ)", "38 (0 duyệt, 38 giữ)"],
+            (["Tổng số dòng kiểm thử = (1) + (2) + (3) + (4) + (5)", "154", "154", "154", "154"], True),
+            ["Precision = TP / (TP + FP)", "100,00%", "82,86%", "100,00%", "99,14%"],
+            ["Recall = TP / (TP + FN)", "22,41%", "50,00%", "93,97%", "99,14%"],
+            (["F1-score = 2 * Precision * Recall / (Precision + Recall)", "36,62%", "62,37%", "96,89%", "99,14%"], True),
+        ],
+        [7.4, 2.4, 2.4, 2.4, 2.4],
+        right_align_cols=[1, 2, 3, 4],
+        font_size=9.2,
+    )
+    add_para(
+        doc,
+        "(*) Ghi chú công thức: Trong 5 nhóm loại trừ lẫn nhau cộng đúng bằng 154 dòng, TP = (1), FP = (2) + (4), FN = (2) + (3), TN = (5). Ca CHL-POS-0109 ở nhóm (2) sau HITL là ghép nhầm giữa bản thường và bản nâng cao của cùng đầu sách nên vừa tính 1 FP vừa tính 1 FN khi tính Precision và Recall.",
+        size_pt=9.5,
+        italic=True,
+        space_after=4,
+    )
+    add_para(
+        doc,
+        "Bảng 3B. So sánh mở rộng với phương pháp mờ TF-IDF và các thí nghiệm cắt bỏ thành phần (Ablation Study trên 154 dòng)",
+        size_pt=10.5,
+        bold=True,
+        space_before=2,
+        space_after=2,
+    )
+    add_table(
+        doc,
+        ["Cấu hình trên evaluation (154 dòng)", "TP", "FP", "FN", "TN", "Precision", "Recall", "F1-score", "Hàng đợi duyệt"],
         [
             ["EXACT_GUARDED (chỉ khớp mã chuẩn)", "26", "0", "90", "38", "100,00%", "22,41%", "36,62%", "0"],
-            ["TFIDF_DEV_TUNED (chỉnh ngưỡng trên dev)", "25", "16", "91", "22", "60,98%", "21,55%", "31,85%", "54"],
-            ["TOKEN_TITLE_ONLY (so tên không guard)", "58", "12", "58", "26", "82,86%", "50,00%", "62,37%", "26"],
-            ["TOKEN_GUARDED (so tên có Book Guards)", "57", "0", "59", "38", "100,00%", "49,14%", "65,90%", "7"],
+            ["TFIDF_DEV_TUNED (Word TF-IDF + Cosine, chỉnh trên dev)", "25", "16", "91", "22", "60,98%", "21,55%", "31,85%", "54"],
+            ["TOKEN_TITLE_ONLY (Token-Sort Ratio, không guard)", "58", "12", "58", "26", "82,86%", "50,00%", "62,37%", "26"],
+            ["TOKEN_GUARDED (Token-Sort Ratio có Book Guards)", "57", "0", "59", "38", "100,00%", "49,14%", "65,90%", "7"],
             ["HYBRID_NO_CROSSWALK (bỏ tầng Crosswalk)", "57", "0", "59", "38", "100,00%", "49,14%", "65,90%", "7"],
             ["HYBRID_NO_BOOK_GUARDS (bỏ luật sách)", "109", "12", "7", "26", "90,08%", "93,97%", "91,98%", "27"],
-            ["HYBRID_NO_MARGIN (bỏ ngưỡng cách biệt)", "111", "1", "5", "38", "99,11%", "95,69%", "97,37%", "4"],
+            ["HYBRID_NO_MARGIN (bỏ ngưỡng cách biệt > 5 điểm)", "111", "1", "5", "38", "99,11%", "95,69%", "97,37%", "4"],
             (["HYBRID đề xuất (trước duyệt HITL)", "109", "0", "7", "38", "100,00%", "93,97%", "96,89%", "7"], True),
             (["HYBRID đề xuất (sau duyệt HITL)", "115", "1", "1", "38", "99,14%", "99,14%", "99,14%", "0"], True),
         ],
-        [5.2, 0.9, 0.9, 0.9, 0.9, 1.8, 1.7, 1.7, 3.0],
+        [5.3, 0.85, 0.85, 0.85, 0.85, 1.8, 1.7, 1.7, 3.1],
         right_align_cols=[1, 2, 3, 4, 5, 6, 7, 8],
-        font_size=9.5,
+        font_size=9.2,
     )
     add_bullet(
         doc,
