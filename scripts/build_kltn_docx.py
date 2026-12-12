@@ -1,15 +1,17 @@
-"""Build UIT-compliant KLTN draft and midterm detailed progress Word documents.
+"""Build UIT-compliant KLTN per-chapter and merged Word documents.
 
 Generates:
   1. High-resolution Vietnamese diagrams & charts under docs/ban-thao-kltn/assets/figures/
-  2. docs/ban-thao-kltn/Bao_Cao_KLTN_23520649_23521307_Draft.docx
-  3. docs/tien-do-gk/Bao_Cao_Tien_Do_Giua_Ky_Chi_Tiet_23520649_23521307.docx
+  2. Standalone per-chapter .docx files under docs/ban-thao-kltn/tung-chuong/
+  3. Merged docs/ban-thao-kltn/Bao_Cao_KLTN_23520649_23521307_Draft.docx
+  4. Detailed midterm & advisor briefing docs under docs/tien-do-gk/
 
 Does NOT modify any original templates, sample data, or Ground Truth files.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 from pathlib import Path
@@ -30,6 +32,7 @@ from docx.shared import Cm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parent.parent
 DRAFT_DIR = ROOT / "docs" / "ban-thao-kltn"
+CHAPTERS_DIR = DRAFT_DIR / "tung-chuong"
 GK_DIR = ROOT / "docs" / "tien-do-gk"
 FIG_DIR = DRAFT_DIR / "assets" / "figures"
 
@@ -46,19 +49,19 @@ OFFICIAL_EN_TITLE = (
 
 TL_TO_IEEE = {
     "TL8": "[1]",
-    "TL12": "[4]",
-    "TL11": "[5]",
-    "TL13": "[6]",
-    "TL7": "[7]",
-    "TL14": "[8]",
-    "TL15": "[9]",
-    "TL16": "[10]",
-    "TL5": "[11]",
-    "TL17": "[12]",
-    "TL1": "[13]",
-    "TL6": "[14]",
-    "TL9": "[15]",
-    "TL18": "[16]",
+    "TL18": "[4]",
+    "TL12": "[5]",
+    "TL11": "[6]",
+    "TL13": "[7]",
+    "TL7": "[8]",
+    "TL14": "[9]",
+    "TL15": "[10]",
+    "TL16": "[11]",
+    "TL5": "[12]",
+    "TL17": "[13]",
+    "TL1": "[14]",
+    "TL6": "[15]",
+    "TL9": "[16]",
 }
 
 plt.rcParams["font.family"] = ["Times New Roman", "DejaVu Sans"]
@@ -415,11 +418,11 @@ def add_formatted_runs(
                 r = paragraph.add_run(tok[1:-1])
                 set_run_font(
                     r,
-                    "Consolas",
-                    max(9.0, size_pt - 1.5),
+                    "Times New Roman",
+                    size_pt,
                     bold=base_bold,
                     italic=base_italic,
-                    color_rgb=RGBColor(35, 35, 35),
+                    color_rgb=RGBColor(0, 0, 0),
                 )
             pos = m.end()
         if pos < len(line):
@@ -518,11 +521,11 @@ def generate_fig_4_1_use_case(out_path: Path):
     ax.text(0.12, 0.27, "Người dùng /\nChuyên viên đối soát", ha="center", va="center", fontsize=10.5, fontweight="bold", color="#1A1A1A")
 
     use_cases = [
-        (0.63, 0.77, 0.56, 0.115, "FR1: Nạp tối đa 10 tệp đơn hàng, Catalog và Crosswalk"),
+        (0.63, 0.77, 0.56, 0.115, "FR1: Nạp tối đa 10 tệp đơn hàng, Danh mục và Crosswalk"),
         (0.63, 0.61, 0.56, 0.115, "FR2: Xem/chỉnh ánh xạ cột & chọn gói cấu hình ngưỡng"),
-        (0.63, 0.45, 0.56, 0.115, "FR3–FR4: Chạy Pipeline đối chiếu & kiểm soát chất lượng"),
+        (0.63, 0.45, 0.56, 0.115, "FR3-FR4: Chạy Pipeline đối chiếu & kiểm soát chất lượng"),
         (0.63, 0.29, 0.56, 0.115, "FR5: Duyệt HITL (Chấp thuận / Từ chối / Đổi quyết định)"),
-        (0.63, 0.13, 0.56, 0.115, "FR6–FR8: Xem báo cáo RQ1–RQ3, tồn kho & xuất CSV/Excel"),
+        (0.63, 0.13, 0.56, 0.115, "FR6-FR8: Xem báo cáo RQ1-RQ3, tồn kho & xuất CSV/Excel"),
     ]
     for cx, cy, ew, eh, label in use_cases:
         ell = Ellipse((cx, cy), ew, eh, facecolor="#FFFFFF", edgecolor="#2F5496", linewidth=1.6, zorder=2)
@@ -551,7 +554,7 @@ def generate_fig_4_2_architecture(out_path: Path):
     # Layer 2: Core Logic
     ax.add_patch(FancyBboxPatch((0.03, 0.29), 0.94, 0.355, boxstyle="round,pad=0.008,rounding_size=0.015", facecolor="#F4F9F2", edgecolor="#38761D", lw=1.6, zorder=1))
     ax.text(0.05, 0.622, "Tầng Lõi Xử Lý Dữ Liệu Thuần JavaScript (src/logic/)", ha="left", va="center", fontsize=11, fontweight="bold", color="#274E13")
-    _draw_box(ax, 0.25, 0.50, 0.52, 0.092, "pipeline.js — Điều phối tuần tự & HITL", "runPipeline() · finalize() · applyManualDecisions()", fc="#FFFFFF", ec="#38761D")
+    _draw_box(ax, 0.25, 0.50, 0.52, 0.092, "pipeline.js: Điều phối tuần tự & HITL", "runPipeline() · finalize() · applyManualDecisions()", fc="#FFFFFF", ec="#38761D")
     _draw_box(ax, 0.05, 0.31, 0.20, 0.145, "RQ1: Chuẩn hóa & Mapping", "fieldMapping.js\nnormalize.js", fc="#FFFFFF", ec="#38761D", title_size=9.2, body_size=8.2)
     _draw_box(ax, 0.275, 0.31, 0.25, 0.145, "RQ2: Đối chiếu Thực thể", "strategies/* · entityResolution.js\nbookMatching.js · crosswalk.js", fc="#FFFFFF", ec="#38761D", title_size=9.2, body_size=8.2)
     _draw_box(ax, 0.55, 0.31, 0.225, 0.145, "RQ3: Chất lượng & Báo cáo", "qualityRules.js · dataQualityScorecard.js\nbusinessReports.js · inventory.js", fc="#FFFFFF", ec="#38761D", title_size=9.0, body_size=8.0)
@@ -626,7 +629,128 @@ def generate_fig_4_3_strategy_class(out_path: Path):
     plt.close(fig)
 
 
-def generate_fig_4_4_hitl_sequence(out_path: Path):
+def generate_fig_4_4_activity_flow(out_path: Path):
+    from matplotlib.patches import Polygon
+
+    fig, ax = plt.subplots(figsize=(11.4, 7.8), dpi=300)
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 10)
+    ax.axis("off")
+
+    def _diamond(cx, cy, dw, dh, text, fc="#FFFCEB", ec="#B45F06"):
+        pts = [(cx, cy + dh / 2), (cx + dw / 2, cy), (cx, cy - dh / 2), (cx - dw / 2, cy)]
+        poly = Polygon(pts, closed=True, facecolor=fc, edgecolor=ec, linewidth=1.6, zorder=2)
+        ax.add_patch(poly)
+        ax.text(cx, cy, text, ha="center", va="center", fontsize=8.4, fontweight="bold", color="#1A1A1A", zorder=3)
+
+    # Start node (UML solid circle)
+    ax.add_patch(Circle((5.0, 9.65), 0.16, facecolor="#1A1A1A", edgecolor="#1A1A1A", zorder=3))
+    _draw_arrow(ax, 5.0, 9.48, 5.0, 9.20, style="-|>", color="#2F5496", lw=1.6)
+
+    # Step 1: Upload
+    _draw_box(
+        ax, 2.25, 8.45, 5.5, 0.72,
+        "1. Nạp nguồn & Nhận diện lược đồ",
+        "Đọc tối đa 10 tệp đơn hàng (.xlsx/.xls/.csv), Danh mục chuẩn & Crosswalk",
+        fc="#EEF4FC", ec="#2F5496", title_size=9.5, body_size=8.2, radius=0.08,
+    )
+    _draw_arrow(ax, 5.0, 8.43, 5.0, 8.05, style="-|>", color="#2F5496", lw=1.6)
+
+    # Decision 1: Validation
+    _diamond(5.0, 7.45, 2.75, 1.15, "Hợp lệ tệp &\ntham số ngưỡng?")
+    _draw_arrow(ax, 3.60, 7.45, 2.88, 7.45, label="Không", lx=3.24, ly=7.67, style="-|>", color="#C00000", lw=1.5, fontsize=8.2)
+    _draw_box(
+        ax, 0.30, 7.05, 2.55, 0.80,
+        "Cảnh báo & Chặn chạy",
+        "Báo rõ tệp/ngưỡng lỗi;\ngiữ nguyên kết quả cũ",
+        fc="#FFF2F2", ec="#C00000", title_size=9.0, body_size=7.9, radius=0.08,
+    )
+    # Return loop from Error back to Step 1
+    ax.plot([1.55, 1.55, 2.22], [7.88, 8.82, 8.82], color="#C00000", lw=1.3, ls="--", zorder=2)
+    ax.add_patch(FancyArrowPatch((2.12, 8.82), (2.25, 8.82), arrowstyle="-|>", color="#C00000", lw=1.3, mutation_scale=12, zorder=4))
+
+    _draw_arrow(ax, 5.0, 6.86, 5.0, 6.48, label="Có", lx=5.25, ly=6.68, style="-|>", color="#38761D", lw=1.6, fontsize=8.2)
+
+    # Step 2: Normalization + Duplicate Check
+    _draw_box(
+        ax, 2.15, 5.72, 5.7, 0.74,
+        "2. Chuẩn hóa 7 nhóm & Kiểm tra trùng lặp",
+        "Xoay bảng ngang (nếu có), giữ giá trị gốc, gán cờ ngày & khóa mạnh/yếu",
+        fc="#FFFFFF", ec="#2F5496", title_size=9.5, body_size=8.2, radius=0.08,
+    )
+    _draw_arrow(ax, 5.0, 5.70, 5.0, 5.36, style="-|>", color="#2F5496", lw=1.6)
+
+    # Decision 2: Has Catalog?
+    _diamond(5.0, 4.78, 2.65, 1.12, "Có Danh mục\nsản phẩm chuẩn?")
+    # Left branch (Yes -> 3-tier Catalog)
+    ax.plot([3.66, 2.50, 2.50], [4.78, 4.78, 4.42], color="#38761D", lw=1.5, zorder=2)
+    ax.add_patch(FancyArrowPatch((2.50, 4.48), (2.50, 4.34), arrowstyle="-|>", color="#38761D", lw=1.5, mutation_scale=12, zorder=4))
+    ax.text(3.10, 4.98, "Có", ha="center", va="center", fontsize=8.3, fontweight="bold", color="#38761D", bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor="none"))
+    _draw_box(
+        ax, 0.40, 3.48, 4.20, 0.84,
+        "3a. Đối chiếu 3 tầng (Chính xác -> Crosswalk -> Mờ)",
+        "Áp hàng rào ngành sách & biên điểm Δ > 5",
+        fc="#F4F9F2", ec="#38761D", title_size=9.0, body_size=8.0, radius=0.08,
+    )
+
+    # Right branch (No -> Alternative Strategy)
+    ax.plot([6.34, 7.50, 7.50], [4.78, 4.78, 4.42], color="#2F5496", lw=1.5, zorder=2)
+    ax.add_patch(FancyArrowPatch((7.50, 4.48), (7.50, 4.34), arrowstyle="-|>", color="#2F5496", lw=1.5, mutation_scale=12, zorder=4))
+    ax.text(6.90, 4.98, "Không", ha="center", va="center", fontsize=8.3, fontweight="bold", color="#2F5496", bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor="none"))
+    _draw_box(
+        ax, 5.40, 3.48, 4.20, 0.84,
+        "3b. Chiến lược không có Danh mục",
+        "Nguồn chuẩn tạm / Ghép hai phía / Gom cụm",
+        fc="#EEF4FC", ec="#2F5496", title_size=9.0, body_size=8.0, radius=0.08,
+    )
+
+    # Converge to Step 4: Quality & Scoring
+    ax.plot([2.50, 2.50, 5.0], [3.46, 3.18, 3.18], color="#2F5496", lw=1.5, zorder=2)
+    ax.plot([7.50, 7.50, 5.0], [3.46, 3.18, 3.18], color="#2F5496", lw=1.5, zorder=2)
+    _draw_arrow(ax, 5.0, 3.18, 5.0, 2.94, style="-|>", color="#2F5496", lw=1.6)
+
+    _draw_box(
+        ax, 1.90, 2.20, 6.20, 0.72,
+        "4. Kiểm soát chất lượng & Bảng điểm DQ 5 chiều",
+        "Quét 16 luật (6 nhóm, 3 mức), chấm Q_val..Q_ready & phân loại hạch toán",
+        fc="#FFFFFF", ec="#2F5496", title_size=9.5, body_size=8.1, radius=0.08,
+    )
+    _draw_arrow(ax, 5.0, 2.18, 5.0, 1.92, style="-|>", color="#2F5496", lw=1.6)
+
+    # Decision 3: HITL Review
+    _diamond(5.0, 1.38, 2.75, 1.04, "Có ca chờ HITL &\ncần duyệt?")
+    _draw_arrow(ax, 6.40, 1.38, 7.05, 1.38, label="Có", lx=6.72, ly=1.58, style="-|>", color="#B45F06", lw=1.5, fontsize=8.2)
+    _draw_box(
+        ax, 7.08, 0.96, 2.62, 0.84,
+        "5. Duyệt HITL 2 cột",
+        "Chấp thuận / Từ chối\n-> Tái chạy finalize()",
+        fc="#FFF8EB", ec="#B45F06", title_size=9.0, body_size=7.9, radius=0.08,
+    )
+    # Output of HITL merges down into Step 6
+    ax.plot([8.39, 8.39, 7.35], [0.94, 0.42, 0.42], color="#B45F06", lw=1.4, zorder=2)
+    ax.add_patch(FancyArrowPatch((7.45, 0.42), (7.32, 0.42), arrowstyle="-|>", color="#B45F06", lw=1.4, mutation_scale=12, zorder=4))
+
+    _draw_arrow(ax, 5.0, 0.84, 5.0, 0.74, style="-|>", color="#38761D", lw=1.5)
+    ax.text(4.45, 0.80, "Không / Xong", ha="center", va="center", fontsize=8.0, fontweight="bold", color="#38761D", bbox=dict(boxstyle="round,pad=0.1", facecolor="white", edgecolor="none"))
+
+    # Step 6: Exports
+    _draw_box(
+        ax, 1.40, 0.08, 5.90, 0.64,
+        "6. Kết xuất đầu ra & Vòng lặp kỳ sau",
+        "CSV 41 cột, Excel 5 trang tính, Tồn kho 3 trang tính, JSON HITL & Crosswalk",
+        fc="#F4F9F2", ec="#38761D", title_size=9.3, body_size=8.0, radius=0.08,
+    )
+    _draw_arrow(ax, 1.38, 0.40, 0.82, 0.40, style="-|>", color="#1A1A1A", lw=1.5)
+    # UML End node (bullseye)
+    ax.add_patch(Circle((0.60, 0.40), 0.19, facecolor="#FFFFFF", edgecolor="#1A1A1A", linewidth=1.8, zorder=3))
+    ax.add_patch(Circle((0.60, 0.40), 0.11, facecolor="#1A1A1A", edgecolor="#1A1A1A", zorder=4))
+
+    fig.tight_layout(pad=0.25)
+    fig.savefig(out_path, dpi=300, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
+def generate_fig_4_5_hitl_sequence(out_path: Path):
     fig, ax = plt.subplots(figsize=(11.2, 6.8), dpi=300)
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 10)
@@ -672,6 +796,143 @@ def generate_fig_4_4_hitl_sequence(out_path: Path):
     plt.close(fig)
 
 
+def generate_fig_4_6_logical_data_model(out_path: Path):
+    fig, ax = plt.subplots(figsize=(11.6, 7.2), dpi=300)
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 10)
+    ax.axis("off")
+
+    def entity_card(x, y, w, h, title, fields, header_bg="#D9E2F3", ec="#2F5496"):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="square,pad=0", facecolor="#FFFFFF", edgecolor=ec, lw=1.6, zorder=2))
+        hh = 0.42
+        ax.add_patch(FancyBboxPatch((x, y + h - hh), w, hh, boxstyle="square,pad=0", facecolor=header_bg, edgecolor=ec, lw=1.4, zorder=2))
+        ax.text(x + w / 2, y + h - hh / 2, title, ha="center", va="center", fontsize=8.8, fontweight="bold", color="#111111", zorder=3)
+        body_top = y + h - hh - 0.14
+        step_y = (h - hh - 0.22) / max(1, len(fields))
+        for idx, line in enumerate(fields):
+            ax.text(x + 0.10, body_top - idx * step_y, line, ha="left", va="top", fontsize=7.6, color="#222222", zorder=3)
+
+    # Row 1: 3 Inputs (y=7.25..9.65)
+    entity_card(
+        0.25, 7.20, 3.00, 2.45,
+        "TỆP ĐƠN HÀNG NGUỒN",
+        [
+            "PK sourceFile, sourceRow",
+            "FK sourceSystem, shopId",
+            "   sourceOrderId, orderItemId",
+            "   sourceProductCode, rawDate",
+            "   quantity, unitPrice / lineTotal",
+            "   rawStatus, rawReturnStatus",
+        ],
+        header_bg="#D9E2F3", ec="#2F5496",
+    )
+    entity_card(
+        3.55, 7.20, 2.90, 2.45,
+        "DANH MỤC SÁCH CHUẨN",
+        [
+            "PK canonicalEntityId (ISBN-13)",
+            "   barcodeEan13, tenChuan",
+            "   nxbCapPhep, maNcc, tenNcc",
+            "   giaBia, giaChuan",
+            "   tonDauKy (khóa cột SL)",
+        ],
+        header_bg="#E2EFDA", ec="#38761D",
+    )
+    entity_card(
+        6.75, 7.20, 3.00, 2.45,
+        "BẢNG CROSSWALK",
+        [
+            "PK source + internal_code",
+            "FK standard_code",
+            "   source (phạm vi cửa hàng)",
+            "   nguonGoc (nạp / tích lũy)",
+        ],
+        header_bg="#FFF2CC", ec="#B45F06",
+    )
+
+    # Row 2: Core Hub & Governance (y=3.55..6.30)
+    entity_card(
+        3.15, 3.55, 3.70, 2.75,
+        "BẢN GHI TÍCH HỢP (41 CỘT)",
+        [
+            "PK recordId (datasetVersion + dòng)",
+            "FK sourceFile, sourceRow",
+            "FK canonicalEntityId (tùy chọn)",
+            "   maDon, ngayISO, dateValidity",
+            "   giaBan, giaTriDong, priceBasis",
+            "   matchStatus, matchTier, matchScore",
+            "   reportDisposition, eligibleAmount",
+        ],
+        header_bg="#BDD7EE", ec="#1F4E79",
+    )
+    entity_card(
+        0.25, 3.75, 2.55, 2.35,
+        "VẤN ĐỀ CHẤT LƯỢNG",
+        [
+            "PK issueId",
+            "FK recordId",
+            "   ruleId, nhom (1..6)",
+            "   mucXuLy (Tự sửa/Xem/Cờ)",
+            "   rawValue, normalizedValue",
+        ],
+        header_bg="#FCE4D6", ec="#C00000",
+    )
+    entity_card(
+        7.20, 3.75, 2.55, 2.35,
+        "BIÊN BẢN PHIÊN HITL",
+        [
+            "PK decisionId",
+            "FK recordId, candidateId",
+            "   decision (ACCEPT / REJECT)",
+            "   decisionTimeMs, revisions",
+            "   crosswalkEligible (1-1)",
+        ],
+        header_bg="#FFF2CC", ec="#B45F06",
+    )
+
+    # Row 3: Output Metrics & Business Reports (y=0.35..2.55)
+    entity_card(
+        1.10, 0.35, 3.50, 2.25,
+        "BẢNG ĐIỂM DQ 5 CHIỀU",
+        [
+            "PK scorecardId (run + version)",
+            "   Q_val, Q_temp, Q_sem",
+            "   Q_uniq, Q_ready (0%..100%)",
+            "   Q_overall & baselineOverall",
+            "   tongHop3Muc (Sửa / Xem / Cờ)",
+        ],
+        header_bg="#E2EFDA", ec="#38761D",
+    )
+    entity_card(
+        5.40, 0.35, 3.50, 2.25,
+        "BÁO CÁO & TỒN KHO ĐỀ XUẤT",
+        [
+            "PK reportKey (Kênh / SP / Tháng)",
+            "FK canonicalEntityId",
+            "   doanhThuDuDieuKien, chuaPhanBo",
+            "   slGiam, tonSauBanDeXuat",
+            "   trangThaiDoiSoatTon",
+        ],
+        header_bg="#D9E2F3", ec="#2F5496",
+    )
+
+    # Relationships & Cardinalities
+    _draw_arrow(ax, 1.75, 7.20, 3.80, 6.32, label="sinh 1..*", lx=2.55, ly=6.82, style="-|>", color="#2F5496", fontsize=8.0)
+    _draw_arrow(ax, 5.00, 7.20, 5.00, 6.32, label="1 : 0..*", lx=5.38, ly=6.78, style="-|>", color="#38761D", fontsize=8.0)
+    _draw_arrow(ax, 8.25, 7.20, 6.20, 6.32, label="tra Tầng 2 (0..*)", lx=7.55, ly=6.82, style="-|>", color="#B45F06", fontsize=8.0)
+
+    _draw_arrow(ax, 3.15, 4.92, 2.82, 4.92, label="1 : 0..*", lx=2.98, ly=5.20, style="-|>", color="#C00000", fontsize=7.9)
+    _draw_arrow(ax, 6.85, 4.92, 7.18, 4.92, label="1 : 0..1", lx=7.01, ly=5.20, style="-|>", color="#B45F06", fontsize=7.9)
+    _draw_arrow(ax, 8.75, 6.12, 8.75, 7.18, label="tích lũy CSV", lx=9.28, ly=6.66, style="-|>", ls="--", color="#B45F06", fontsize=7.8)
+
+    _draw_arrow(ax, 4.10, 3.55, 2.85, 2.62, label="N : 1 (đo 5D)", lx=3.15, ly=3.10, style="-|>", color="#38761D", fontsize=8.0)
+    _draw_arrow(ax, 5.90, 3.55, 7.15, 2.62, label="N : M (hạch toán)", lx=6.92, ly=3.10, style="-|>", color="#2F5496", fontsize=8.0)
+
+    fig.tight_layout(pad=0.25)
+    fig.savefig(out_path, dpi=300, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
 def generate_fig_5_1_rq2_challenge(out_path: Path, rq2_rows: list[tuple[str, float, float, float]]):
     # Reverse order so HYBRID sits cleanly at the top of the horizontal bar chart
     ordered = list(rq2_rows)
@@ -696,7 +957,7 @@ def generate_fig_5_1_rq2_challenge(out_path: Path, rq2_rows: list[tuple[str, flo
     ax.set_yticks(y)
     ax.set_yticklabels(labels, fontsize=9.8, fontweight="bold")
     ax.set_xlim(0, 114)
-    ax.set_xlabel("Tỷ lệ phần trăm (%) trên 154 truy vấn tập Eval (trước HITL)", fontsize=10.5, fontweight="bold")
+    ax.set_xlabel("Tỷ lệ phần trăm (%) trên 154 truy vấn đánh giá (trước duyệt HITL)", fontsize=10.5, fontweight="bold")
     ax.set_title("So sánh Precision, Recall và F1 trên benchmark mô phỏng book-challenge-v1", fontsize=11.5, fontweight="bold", pad=12, color="#1F3864")
     ax.grid(axis="x", linestyle="--", alpha=0.45)
     ax.set_axisbelow(True)
@@ -735,7 +996,9 @@ def generate_all_figures() -> None:
     generate_fig_4_1_use_case(FIG_DIR / "fig_4_1_use_case.png")
     generate_fig_4_2_architecture(FIG_DIR / "fig_4_2_architecture.png")
     generate_fig_4_3_strategy_class(FIG_DIR / "fig_4_3_strategy_class.png")
-    generate_fig_4_4_hitl_sequence(FIG_DIR / "fig_4_4_hitl_sequence.png")
+    generate_fig_4_4_activity_flow(FIG_DIR / "fig_4_4_activity_flow.png")
+    generate_fig_4_5_hitl_sequence(FIG_DIR / "fig_4_5_hitl_sequence.png")
+    generate_fig_4_6_logical_data_model(FIG_DIR / "fig_4_6_logical_data_model.png")
     rq2_rows = parse_challenge_rq2_for_chart(ROOT / "outputs" / "challenge-benchmark-2026-11-19" / "summary.md")
     generate_fig_5_1_rq2_challenge(FIG_DIR / "fig_5_1_rq2_challenge.png", rq2_rows)
 
@@ -914,7 +1177,7 @@ def add_code_box(doc: docx.Document, code_lines: list[str]):
     p.paragraph_format.space_before = Pt(0)
     p.paragraph_format.space_after = Pt(0)
     r = p.add_run("\n".join(code_lines))
-    set_run_font(r, "Consolas", 9.5, color_rgb=RGBColor(25, 25, 25))
+    set_run_font(r, "Times New Roman", 11.0, color_rgb=RGBColor(0, 0, 0))
 
     sp = doc.add_paragraph()
     sp.paragraph_format.space_before = Pt(0)
@@ -925,7 +1188,7 @@ def add_code_box(doc: docx.Document, code_lines: list[str]):
 def _compact_table_config(headers: list[str], rows: list[list[str]], chapter_prefix: str):
     """Adjust compact headers, widths, and font size for wide markdown tables."""
     # 13-column RQ2 challenge benchmark table
-    if len(headers) == 13 and headers[0] == "Method":
+    if len(headers) == 13 and headers[0] in ("Method", "Phương pháp"):
         new_headers = ["Phương pháp", "TP", "FP", "FN", "TN", "P%", "R%", "F1%", "Tự khớp", "Duyệt", "Chưa khớp", "Phép đo", "ms"]
         widths = [3.65, 0.72, 0.72, 0.72, 0.72, 1.15, 1.15, 1.15, 0.90, 0.85, 0.95, 0.92, 1.25]
         aligns = [WD_ALIGN_PARAGRAPH.LEFT] + [WD_ALIGN_PARAGRAPH.RIGHT] * 12
@@ -933,7 +1196,7 @@ def _compact_table_config(headers: list[str], rows: list[list[str]], chapter_pre
 
     # 11-column pilot table in Chapter 5
     if len(headers) == 11 and headers[0] == "Phương pháp":
-        new_headers = ["Phương pháp", "TP", "FP", "FN", "TN", "P%", "R%", "F1", "Duyệt", "Phép đo Fuzzy", "ms"]
+        new_headers = ["Phương pháp", "TP", "FP", "FN", "TN", "P%", "R%", "F1", "Duyệt", "Phép đo mờ", "ms"]
         widths = [3.4, 0.78, 0.70, 0.78, 0.70, 1.20, 1.25, 1.25, 1.15, 2.25, 1.54]
         aligns = [WD_ALIGN_PARAGRAPH.LEFT] + [WD_ALIGN_PARAGRAPH.RIGHT] * 10
         return new_headers, rows, widths, 9.5, aligns
@@ -941,20 +1204,31 @@ def _compact_table_config(headers: list[str], rows: list[list[str]], chapter_pre
     # Proportional heuristic widths summing to 15.5 cm (or 16.0 cm for midterm)
     ncols = len(headers)
     if ncols == 2:
-        widths = [5.0, 10.5]
+        if any("Thuộc tính đặc tả" in h for h in headers):
+            widths = [4.0, 11.5]
+        else:
+            widths = [5.0, 10.5]
     elif ncols == 3:
         widths = [3.8, 5.2, 6.5]
     elif ncols == 4:
         if any("Công trình" in h for h in headers):
             widths = [3.3, 4.0, 4.0, 4.2]
+        elif any("Thuộc tính trích xuất" in h for h in headers):
+            widths = [2.3, 4.4, 3.6, 5.2]
+        elif any("Bộ dữ liệu chốt" in h for h in headers):
+            widths = [2.7, 4.3, 4.2, 4.3]
         elif any("Số tests" in h or "Số dòng" in h or "Số nhóm" in h for h in headers):
             widths = [4.0, 4.5, 1.6, 5.4]
         else:
             widths = [3.5, 4.0, 4.0, 4.0]
     elif ncols == 5 and any("Công trình" in h for h in headers):
         widths = [2.8, 2.8, 3.1, 3.3, 3.5]
+    elif ncols == 5 and any("Tổng số cột thô" in h for h in headers):
+        widths = [2.9, 1.35, 1.35, 4.95, 4.95]
     elif ncols == 5 and any("Giai đoạn" in h for h in headers):
         widths = [2.4, 3.0, 2.3, 2.7, 5.6]
+    elif ncols == 6:
+        widths = [3.7, 2.36, 2.36, 2.36, 2.36, 2.36]
     elif ncols == 7:
         widths = [3.3, 1.3, 1.9, 2.2, 2.2, 2.3, 2.3]
     elif ncols == 9:
@@ -1036,7 +1310,7 @@ def render_markdown_content(
             add_figure_block(doc, img_file, caption_to_use, width_cm=15.0, state=state)
             continue
 
-        # Blockquote callout
+        # Blockquote -> render as standard academic paragraph (no callout styling)
         if stripped.startswith(">"):
             quote_parts = []
             while i < len(lines) and lines[i].strip().startswith(">"):
@@ -1044,15 +1318,13 @@ def render_markdown_content(
                 if qline:
                     quote_parts.append(qline)
                 i += 1
-            p = doc.add_paragraph()
-            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-            p.paragraph_format.left_indent = Cm(0.4)
-            p.paragraph_format.right_indent = Cm(0.2)
-            p.paragraph_format.line_spacing = 1.35
-            p.paragraph_format.space_before = Pt(4)
-            p.paragraph_format.space_after = Pt(6)
-            set_paragraph_callout_border(p)
-            add_formatted_runs(p, " ".join(quote_parts), size_pt=12.0)
+            add_body_paragraph(
+                doc,
+                " ".join(quote_parts),
+                align=WD_ALIGN_PARAGRAPH.JUSTIFY,
+                size_pt=font_size_pt,
+                line_spacing=line_spacing,
+            )
             continue
 
         # Headings
@@ -1187,8 +1459,8 @@ def _add_cover_frame(doc: docx.Document, is_subcover: bool):
     add_line("KHOA HỆ THỐNG THÔNG TIN", 16, space_after_pt=36)
 
     if is_subcover:
-        add_line("TRẦN THANH HUY – 23520649", 14, space_after_pt=4)
-        add_line("PHẠM ANH QUỐC – 23521307", 14, space_after_pt=36)
+        add_line("TRẦN THANH HUY - 23520649", 14, space_after_pt=4)
+        add_line("PHẠM ANH QUỐC - 23521307", 14, space_after_pt=36)
     else:
         add_line("TRẦN THANH HUY", 14, space_after_pt=4)
         add_line("PHẠM ANH QUỐC", 14, space_after_pt=36)
@@ -1214,14 +1486,67 @@ def _add_cover_frame(doc: docx.Document, is_subcover: bool):
     add_line("TP. HỒ CHÍ MINH, 2026", 13, space_after_pt=0)
 
 
+def _init_uit_docx() -> docx.Document:
+    doc = docx.Document()
+    enable_update_fields_on_open(doc)
+    configure_style_fonts(doc.styles["Normal"], "Times New Roman", 13, bold=False)
+    configure_style_fonts(doc.styles["Heading 1"], "Times New Roman", 14, bold=True)
+    configure_style_fonts(doc.styles["Heading 2"], "Times New Roman", 13, bold=True)
+    configure_style_fonts(doc.styles["Heading 3"], "Times New Roman", 13, bold=True)
+    return doc
+
+
+def _parse_front_matter_md() -> dict:
+    raw = (DRAFT_DIR / "00_PHAN_MO_DAU_VA_TOM_TAT.md").read_text(encoding="utf-8")
+    sections: dict[str, list[str]] = {}
+    current = None
+    for line in raw.splitlines():
+        if line.startswith("# "):
+            current = line[2:].strip()
+            sections[current] = []
+        elif current is not None:
+            sections[current].append(line)
+
+    def _paras(key: str) -> list[str]:
+        out, buf = [], []
+        for ln in sections.get(key, []):
+            st = ln.strip()
+            if not st:
+                if buf:
+                    out.append(" ".join(buf))
+                    buf = []
+            elif not st.startswith("|"):
+                buf.append(st)
+        if buf:
+            out.append(" ".join(buf))
+        return out
+
+    abbr_headers: list[str] = ["Từ viết tắt", "Thuật ngữ đầy đủ", "Giải nghĩa áp dụng trong khóa luận"]
+    abbr_rows: list[list[str]] = []
+    tbl_lines = [ln.strip() for ln in sections.get("Danh mục từ viết tắt", []) if ln.strip().startswith("|")]
+    if len(tbl_lines) >= 3:
+        abbr_headers = [c.strip() for c in tbl_lines[0].strip("|").split("|")]
+        for rline in tbl_lines[2:]:
+            abbr_rows.append([c.strip() for c in rline.strip("|").split("|")])
+
+    return {
+        "thanks_paras": _paras("Lời cảm ơn"),
+        "abbr_headers": abbr_headers,
+        "abbr_rows": abbr_rows,
+        "tom_tat_paras": _paras("Tóm tắt khóa luận"),
+        "abstract_paras": _paras("Abstract"),
+    }
+
+
 def _load_thesis_sources():
     c1 = (DRAFT_DIR / "01_CHUONG_1_MO_DAU.md").read_text(encoding="utf-8")
     c2 = (DRAFT_DIR / "02_CHUONG_2_CO_SO_VA_TAI_LIEU.md").read_text(encoding="utf-8")
     c3 = (DRAFT_DIR / "03_CHUONG_3_PHUONG_PHAP_VA_GROUND_TRUTH.md").read_text(encoding="utf-8")
     c4 = (DRAFT_DIR / "04_CHUONG_4_PHAN_TICH_VA_THIET_KE_HE_THONG.md").read_text(encoding="utf-8")
     c5 = (DRAFT_DIR / "07_CHUONG_5_THUC_NGHIEM_PILOT.md").read_text(encoding="utf-8")
+    c6 = (DRAFT_DIR / "09_CHUONG_6_KET_LUAN_VA_HUONG_PHAT_TRIEN.md").read_text(encoding="utf-8")
     app_a = (DRAFT_DIR / "08_PROTOCOL_VA_SO_TAY_GROUND_TRUTH_KLTN.md").read_text(encoding="utf-8")
-    return c1, c2, c3, c4, c5, app_a
+    return c1, c2, c3, c4, c5, c6, app_a
 
 
 def _transform_c4_heading(htext: str, level: int) -> str:
@@ -1242,37 +1567,66 @@ def _transform_appendix_heading(htext: str, level: int) -> str:
     return htext
 
 
-def _render_thesis_body_sections(doc: docx.Document, is_final_pass: bool = True) -> tuple[list[str], list[str]]:
-    c1, c2, c3, c4, c5, app_a = _load_thesis_sources()
-    all_figures: list[str] = []
-    all_tables: list[str] = []
+def _front_title(doc: docx.Document, text: str, page_break_before: bool = False):
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.line_spacing = 1.5
+    p.paragraph_format.space_before = Pt(6)
+    p.paragraph_format.space_after = Pt(12)
+    p.paragraph_format.page_break_before = page_break_before
+    r = p.add_run(text)
+    set_run_font(r, "Times New Roman", 14, bold=True)
+    return p
 
-    # ------------------------------------------------------------------
-    # TÓM TẮT KHÓA LUẬN (ABSTRACT) — page numbering starts at 1 here
-    # ------------------------------------------------------------------
-    add_heading_paragraph(doc, "TÓM TẮT KHÓA LUẬN (ABSTRACT)", level=1, page_break_before=False)
-    add_body_paragraph(
+
+def _render_council_info(doc: docx.Document, page_break_before: bool = False):
+    _front_title(doc, "THÔNG TIN HỘI ĐỒNG CHẤM KHÓA LUẬN TỐT NGHIỆP", page_break_before=page_break_before)
+    add_body_paragraph(doc, f"Đề tài: {OFFICIAL_VI_TITLE}", align=WD_ALIGN_PARAGRAPH.LEFT, bold=True)
+    add_body_paragraph(doc, "Sinh viên thực hiện: Trần Thanh Huy (MSSV: 23520649), Phạm Anh Quốc (MSSV: 23521307)", align=WD_ALIGN_PARAGRAPH.LEFT)
+    add_styled_table(
         doc,
-        "Hoạt động bán sách đa kênh (cửa hàng POS và các sàn thương mại điện tử Shopee, Lazada, TikTok Shop) tạo ra nhiều tệp đơn hàng có tên cột, định dạng ngày tháng, quy ước tiền tệ, trạng thái giao – hoàn và hệ thống mã sản phẩm không đồng nhất. Khi tổng hợp thủ công bằng bảng tính, việc nhầm lẫn cột tổng thanh toán đơn (có phí vận chuyển) với tiền hàng của dòng sản phẩm, gộp nhầm các ấn bản sách có tên gần giống (khác tập, bìa mềm/cứng, tái bản hoặc Combo), hoặc hạch toán cả đơn đã hoàn tiền và dòng nhập lặp gây sai lệch trực tiếp cho báo cáo doanh thu và tồn kho.",
-    )
-    add_body_paragraph(
-        doc,
-        "Khóa luận thiết kế, xây dựng và đánh giá hệ thống tích hợp và kiểm soát chất lượng dữ liệu bán hàng đa nguồn chạy hoàn toàn trên trình duyệt (React + Vite). Hệ thống thực hiện sáu bước xử lý khép kín gồm: nhận diện và ánh xạ cột đa kênh kết hợp chuẩn hóa bảy nhóm giá trị kèm bằng chứng độ tin cậy ngày tháng; kiểm soát chất lượng bằng 16 quy tắc thuộc 6 nhóm lỗi, tách rạch ròi 3 mức xử lý an toàn và chấm Mô hình Bảng điểm chất lượng dữ liệu đầu ra 5 chiều (DQ Scorecard: Hợp lệ, Thời gian, Ngữ nghĩa, Duy nhất, Sẵn sàng phân bổ sản phẩm trên thang 0–100%); đối chiếu thực thể theo bốn chiến lược (Strategy Pattern) với quy trình ba tầng (khớp mã định danh theo phạm vi nguồn, tra bảng quy đổi Crosswalk và so khớp tên mờ Token-Sort có hàng rào ràng buộc ngành sách); giao diện duyệt HITL hỗ trợ xuất biên bản JSON và xuất Crosswalk tích lũy CSV cho kỳ tiếp theo; cùng báo cáo doanh thu đủ điều kiện và đề xuất tồn sau bán.",
-    )
-    add_body_paragraph(
-        doc,
-        "Về kiểm chứng kỹ thuật, bộ kiểm thử tự động đạt 250/250 test cases trên 20 tệp kiểm thử với 0 lỗi và 0 cảnh báo phân tích tĩnh (oxlint trên 92 tệp nguồn). Trên benchmark mô phỏng có đối chứng book-challenge-v1 (KNOWN_BY_CONSTRUCTION, 154 truy vấn đánh giá thuộc 24 họ sách và 6 sách ngoài danh mục, tách hoàn toàn khỏi 12 họ sách phát triển), cấu hình Hybrid đạt F1 = 96,89% (Precision = 100,00%, Recall = 93,97%, FP = 0) trước HITL, vượt trội có ý nghĩa so với Exact-only (+60,27 điểm phần trăm, Bootstrap 95% [58,00; 62,32] pp) và chứng minh rõ đóng góp của Crosswalk (+30,99 pp) cùng ràng buộc miền sách (+4,91 pp). Khi thực hiện phiên duyệt HITL người thật trên 7 đề xuất chờ xác nhận trong 47,33 giây (6,76 giây/ca), F1 tăng lên 99,14%, sai số MAE phân bổ sản phẩm giảm thêm 61,2% (61.363,64 ₫ xuống 23.787,88 ₫) và Điểm chất lượng đầu ra 5 chiều tăng từ mức cơ sở 58,8% lên 90,7% (tương tự tăng từ 57,9% lên 96,4% trên bộ 266 dòng mô phỏng 4 sàn). Khóa luận nêu rõ phạm vi thực nghiệm hiện tại vẫn sử dụng dữ liệu mô phỏng và tổng hợp có kiểm soát do chưa thu thập được log giao dịch doanh nghiệp thật.",
-    )
-    add_body_paragraph(
-        doc,
-        "Abstract (English): Multi-channel retail operations generate heterogeneous sales exports whose schemas, date/numeric representations, order statuses, and product identifiers vary across POS and marketplaces. To address header mis-mapping, variant conflation in book retail, and revenue distortion from cancellations or duplicate imports, this thesis designs and evaluates a client-side multi-source sales data integration and quality management system. The pipeline combines six quality-rule groups, a 5-dimension output Data Quality Scorecard (0–100% across validity, timeliness, semantic consistency, uniqueness, and entity-allocation readiness grounded in Wang & Strong and ISO/IEC 25012), a Strategy-Pattern three-tier entity resolution engine with book-domain guards, Human-in-the-Loop (HITL) verification with closed-loop learned Crosswalk export, and contract-audited revenue/inventory reporting. Verification achieves 250/250 passing tests across 20 test suites with zero lint issues. On the held-out challenge benchmark book-challenge-v1 (154 evaluation queries from 24 held-out families plus 6 out-of-catalog titles), Hybrid reaches 100.00% precision and 96.89% F1 pre-HITL. In an operational HITL session resolving all 7 pending proposals in 47.33 s (6.76 s/decision), post-HITL F1 increases to 99.14%, product-level MAE drops by 61.2% (61,363.64 to 23,787.88 VND), and the 5-dimension Data Quality Scorecard improves from 58.8% raw baseline to 90.7% (and from 57.9% to 96.4% on the 266-row 4-channel audit dataset). Because real enterprise transaction logs remain unavailable, findings are explicitly scoped to controlled synthetic and simulated multi-channel datasets.",
-        italic=True,
+        headers=["STT", "Vai trò trong Hội đồng", "Họ và tên", "Học hàm / Học vị", "Đơn vị công tác"],
+        rows=[
+            ["1", "Chủ tịch Hội đồng", "[Cập nhật theo Quyết định Hội đồng]", "...", "Khoa HTTT, UIT"],
+            ["2", "Ủy viên, Thư ký", "[Cập nhật theo Quyết định Hội đồng]", "...", "Khoa HTTT, UIT"],
+            ["3", "Cán bộ phản biện", "[Cập nhật theo Quyết định Hội đồng]", "...", "Khoa HTTT, UIT"],
+            ["4", "Ủy viên", "[Cập nhật theo Quyết định Hội đồng]", "...", "..."],
+            ["5", "Giảng viên hướng dẫn", "Tạ Việt Phương", "Thạc sĩ", "Khoa HTTT, UIT"],
+        ],
+        col_widths_cm=[1.2, 4.0, 4.5, 2.8, 3.0],
+        font_size_pt=11.5,
     )
 
-    # ------------------------------------------------------------------
-    # CHƯƠNG 1
-    # ------------------------------------------------------------------
-    add_heading_paragraph(doc, "CHƯƠNG 1: MỞ ĐẦU", level=1, page_break_before=True)
+
+def _render_thanks(doc: docx.Document, front: dict, page_break_before: bool = True):
+    _front_title(doc, "LỜI CẢM ƠN", page_break_before=page_break_before)
+    for para in front["thanks_paras"]:
+        add_body_paragraph(doc, para)
+
+
+def _render_abbreviations(doc: docx.Document, front: dict, page_break_before: bool = True):
+    _front_title(doc, "DANH MỤC TỪ VIẾT TẮT", page_break_before=page_break_before)
+    add_styled_table(
+        doc,
+        headers=front["abbr_headers"],
+        rows=front["abbr_rows"],
+        col_widths_cm=[2.6, 5.2, 7.7],
+        font_size_pt=11.5,
+    )
+
+
+def _render_abstract_section(doc: docx.Document, front: dict, page_break_before: bool = False):
+    add_heading_paragraph(doc, "TÓM TẮT KHÓA LUẬN", level=1, page_break_before=page_break_before)
+    for para in front["tom_tat_paras"]:
+        add_body_paragraph(doc, para)
+    for idx, para in enumerate(front["abstract_paras"]):
+        prefix = "Abstract: " if idx == 0 else ""
+        add_body_paragraph(doc, prefix + para, italic=True)
+
+
+def _render_chapter_1(doc: docx.Document, page_break_before: bool = True) -> DocxRenderState:
+    c1 = (DRAFT_DIR / "01_CHUONG_1_MO_DAU.md").read_text(encoding="utf-8")
+    add_heading_paragraph(doc, "CHƯƠNG 1: MỞ ĐẦU", level=1, page_break_before=page_break_before)
     st1 = DocxRenderState("1")
     render_markdown_content(
         doc,
@@ -1282,11 +1636,12 @@ def _render_thesis_body_sections(doc: docx.Document, is_final_pass: bool = True)
             1: "Tổng hợp ba câu hỏi nghiên cứu, giải pháp kỹ thuật và thước đo đánh giá (Nguồn: Nhóm tác giả).",
         },
     )
+    return st1
 
-    # ------------------------------------------------------------------
-    # CHƯƠNG 2
-    # ------------------------------------------------------------------
-    add_heading_paragraph(doc, "CHƯƠNG 2: CƠ SỞ LÝ THUYẾT VÀ NGHIÊN CỨU LIÊN QUAN", level=1, page_break_before=True)
+
+def _render_chapter_2(doc: docx.Document, page_break_before: bool = True) -> DocxRenderState:
+    c2 = (DRAFT_DIR / "02_CHUONG_2_CO_SO_VA_TAI_LIEU.md").read_text(encoding="utf-8")
+    add_heading_paragraph(doc, "CHƯƠNG 2: CƠ SỞ LÝ THUYẾT VÀ NGHIÊN CỨU LIÊN QUAN", level=1, page_break_before=page_break_before)
     st2 = DocxRenderState("2")
     render_markdown_content(
         doc,
@@ -1295,33 +1650,38 @@ def _render_thesis_body_sections(doc: docx.Document, is_final_pass: bool = True)
         table_captions={
             1: "Ví dụ thiết kế kiểm tra quan hệ ánh xạ thuộc tính và bằng chứng cần xác minh (Nguồn: Nhóm tác giả).",
             2: "Tổng hợp các hướng đối chiếu thực thể và vấn đề cần kiểm tra trong đề tài (Nguồn: Nhóm tác giả).",
-            3: "Đối chiếu chín công trình nghiên cứu tiêu biểu (1996–2025) và định vị của khóa luận (Nguồn: Nhóm tác giả).",
+            3: "Đối chiếu chín công trình nghiên cứu tiêu biểu từ năm 1996 đến năm 2025 và định vị của khóa luận (Nguồn: Nhóm tác giả).",
         },
     )
+    return st2
 
-    # ------------------------------------------------------------------
-    # CHƯƠNG 3
-    # ------------------------------------------------------------------
-    add_heading_paragraph(doc, "CHƯƠNG 3: PHƯƠNG PHÁP TÍCH HỢP VÀ XÂY DỰNG GROUND TRUTH", level=1, page_break_before=True)
+
+def _render_chapter_3(doc: docx.Document, page_break_before: bool = True) -> DocxRenderState:
+    c3 = (DRAFT_DIR / "03_CHUONG_3_PHUONG_PHAP_VA_GROUND_TRUTH.md").read_text(encoding="utf-8")
+    add_heading_paragraph(doc, "CHƯƠNG 3: PHƯƠNG PHÁP TÍCH HỢP VÀ XÂY DỰNG GROUND TRUTH", level=1, page_break_before=page_break_before)
     st3 = DocxRenderState("3")
     render_markdown_content(
         doc,
         c3,
         st3,
         table_captions={
-            1: "Đặc tả mô hình dữ liệu chuẩn đích cho bài toán tích hợp đa nguồn (Nguồn: Nhóm tác giả).",
-            2: "Ma trận ánh xạ các trường trọng tâm từ 4 kênh bán hàng (Shopee, TikTok Shop, Lazada, POS) và Danh mục chuẩn (Nguồn: Nhóm tác giả).",
-            3: "Quy tắc chuẩn hóa bảy nhóm dữ liệu và xử lý các trường hợp biên (Nguồn: Nhóm tác giả).",
-            4: "Hệ thống 15 quy tắc nghiệp vụ cốt lõi cho đối chiếu sách, kiểm soát chất lượng và hạch toán báo cáo (Nguồn: Nhóm tác giả).",
-            5: "Mô hình định lượng Bảng điểm chất lượng dữ liệu đầu ra 5 chiều (DQ Scorecard) kế thừa chuẩn Wang & Strong và ISO/IEC 25012 (Nguồn: Nhóm tác giả).",
-            6: "Phân tầng ba lớp nhãn Ground Truth phục vụ đánh giá RQ1, RQ2 và RQ3 (Nguồn: Nhóm tác giả).",
+            1: "Tổng hợp chốt ba bộ dữ liệu thực nghiệm chính thức của khóa luận (Nguồn: Nhóm tác giả).",
+            2: "Thống kê cấu trúc cột thô, số thuộc tính trích xuất và các nhóm cột loại trừ theo từng nguồn dữ liệu (Nguồn: Nhóm tác giả).",
+            3: "Đặc tả ngữ nghĩa chi tiết các thuộc tính trích xuất trọng yếu trên từng nguồn bán hàng và dữ liệu chủ (Nguồn: Nhóm tác giả).",
+            4: "Đặc tả mô hình dữ liệu chuẩn đích cho bài toán tích hợp đa nguồn (Nguồn: Nhóm tác giả).",
+            5: "Ma trận ánh xạ các trường trọng tâm từ 4 kênh bán hàng (Shopee, TikTok Shop, Lazada, POS) và Danh mục chuẩn (Nguồn: Nhóm tác giả).",
+            6: "Quy tắc chuẩn hóa bảy nhóm dữ liệu và xử lý các trường hợp biên (Nguồn: Nhóm tác giả).",
+            7: "Hệ thống 15 quy tắc nghiệp vụ cốt lõi cho đối chiếu sách, kiểm soát chất lượng và hạch toán báo cáo (Nguồn: Nhóm tác giả).",
+            8: "Mô hình định lượng Bảng điểm chất lượng dữ liệu đầu ra 5 chiều kế thừa chuẩn Wang và Strong cùng ISO/IEC 25012 (Nguồn: Nhóm tác giả).",
+            9: "Phân tầng ba lớp nhãn Ground Truth phục vụ đánh giá RQ1, RQ2 và RQ3 (Nguồn: Nhóm tác giả).",
         },
     )
+    return st3
 
-    # ------------------------------------------------------------------
-    # CHƯƠNG 4
-    # ------------------------------------------------------------------
-    add_heading_paragraph(doc, "CHƯƠNG 4: PHÂN TÍCH, THIẾT KẾ VÀ TRIỂN KHAI HỆ THỐNG", level=1, page_break_before=True)
+
+def _render_chapter_4(doc: docx.Document, page_break_before: bool = True) -> DocxRenderState:
+    c4 = (DRAFT_DIR / "04_CHUONG_4_PHAN_TICH_VA_THIET_KE_HE_THONG.md").read_text(encoding="utf-8")
+    add_heading_paragraph(doc, "CHƯƠNG 4: PHÂN TÍCH, THIẾT KẾ VÀ TRIỂN KHAI HỆ THỐNG", level=1, page_break_before=page_break_before)
     st4 = DocxRenderState("4")
     render_markdown_content(
         doc,
@@ -1331,21 +1691,29 @@ def _render_thesis_body_sections(doc: docx.Document, is_final_pass: bool = True)
         mermaid_replacements=[
             (FIG_DIR / "fig_4_1_use_case.png", "Hình 4.1: Biểu đồ Use Case tổng quát mô tả các chức năng tương tác chính của hệ thống (Nguồn: Nhóm tác giả)."),
             (FIG_DIR / "fig_4_2_architecture.png", "Hình 4.2: Kiến trúc phân tầng và quan hệ phụ thuộc giữa giao diện, lõi xử lý và hạ tầng đánh giá (Nguồn: Nhóm tác giả)."),
-            (FIG_DIR / "fig_4_3_strategy_class.png", "Hình 4.3: Sơ đồ lớp minh họa mẫu Strategy Pattern cho 4 chiến lược đối chiếu thực thể (Nguồn: Nhóm tác giả)."),
-            (FIG_DIR / "fig_4_4_hitl_sequence.png", "Hình 4.4: Biểu đồ tuần tự mô tả luồng chạy Pipeline và cơ chế tái tính toán nhất quán sau mỗi quyết định HITL (Nguồn: Nhóm tác giả)."),
+            (FIG_DIR / "fig_4_3_strategy_class.png", "Hình 4.3: Sơ đồ lớp minh họa mẫu thiết kế chiến lược cho 4 cơ chế đối chiếu thực thể (Nguồn: Nhóm tác giả)."),
+            (FIG_DIR / "fig_4_4_activity_flow.png", "Hình 4.4: Biểu đồ hoạt động mô tả luồng xử lý dữ liệu và các nhánh rẽ quyết định đầu cuối của hệ thống (Nguồn: Nhóm tác giả)."),
+            (FIG_DIR / "fig_4_5_hitl_sequence.png", "Hình 4.5: Biểu đồ tuần tự mô tả luồng chạy Pipeline và cơ chế tái tính toán nhất quán sau mỗi quyết định HITL (Nguồn: Nhóm tác giả)."),
+            (FIG_DIR / "fig_4_6_logical_data_model.png", "Hình 4.6: Mô hình dữ liệu logic thể hiện các thực thể trung tâm và quan hệ khóa trong hệ thống tích hợp (Nguồn: Nhóm tác giả)."),
         ],
         table_captions={
-            1: "Đặc tả năm Use Case chính (UC-01 đến UC-05) của hệ thống tích hợp (Nguồn: Nhóm tác giả).",
-            2: "Phân vai các module xử lý cốt lõi trong thư mục src/logic/ (Nguồn: Nhóm tác giả).",
-            3: "Phân nhóm 41 cột dữ liệu đầu ra trong hợp đồng getExportData (Nguồn: Nhóm tác giả).",
-            4: "Thống kê phạm vi xác minh của 250 test cases trên 20 tệp kiểm thử tự động (Nguồn: Nhóm tác giả).",
+            1: "Tổng quan năm Use Case chính (UC-01 đến UC-05) của hệ thống tích hợp (Nguồn: Nhóm tác giả).",
+            2: "Đặc tả chi tiết Use Case UC-01 (Nạp tệp đa nguồn và nhận diện ánh xạ cột) (Nguồn: Nhóm tác giả).",
+            3: "Đặc tả chi tiết Use Case UC-02 (Cấu hình gói ngưỡng nghiệp vụ và chiến lược đối chiếu) (Nguồn: Nhóm tác giả).",
+            4: "Đặc tả chi tiết Use Case UC-03 (Thực thi quy trình tích hợp và kiểm soát chất lượng) (Nguồn: Nhóm tác giả).",
+            5: "Đặc tả chi tiết Use Case UC-04 (Duyệt đối chiếu thực thể HITL và tích lũy Crosswalk) (Nguồn: Nhóm tác giả).",
+            6: "Đặc tả chi tiết Use Case UC-05 (Đối soát tồn kho đề xuất và kết xuất báo cáo) (Nguồn: Nhóm tác giả).",
+            7: "Phân vai các module xử lý cốt lõi trong thư mục src/logic/ (Nguồn: Nhóm tác giả).",
+            8: "Phân nhóm 41 cột dữ liệu đầu ra trong hợp đồng getExportData (Nguồn: Nhóm tác giả).",
+            9: "Thống kê phạm vi xác minh của 250 test cases trên 20 tệp kiểm thử tự động (Nguồn: Nhóm tác giả).",
         },
     )
+    return st4
 
-    # ------------------------------------------------------------------
-    # CHƯƠNG 5
-    # ------------------------------------------------------------------
-    add_heading_paragraph(doc, "CHƯƠNG 5: THỰC NGHIỆM VÀ ĐÁNH GIÁ KẾT QUẢ", level=1, page_break_before=True)
+
+def _render_chapter_5(doc: docx.Document, page_break_before: bool = True) -> DocxRenderState:
+    c5 = (DRAFT_DIR / "07_CHUONG_5_THUC_NGHIEM_PILOT.md").read_text(encoding="utf-8")
+    add_heading_paragraph(doc, "CHƯƠNG 5: THỰC NGHIỆM VÀ ĐÁNH GIÁ KẾT QUẢ", level=1, page_break_before=page_break_before)
     st5 = DocxRenderState("5")
     c5_before_565, sep_565, c5_from_565 = c5.partition("### 5.6.5")
     render_markdown_content(
@@ -1353,18 +1721,18 @@ def _render_thesis_body_sections(doc: docx.Document, is_final_pass: bool = True)
         c5_before_565,
         st5,
         table_captions={
-            1: "Kết quả đối chiếu thực thể trên bộ mô phỏng pilot book-pilot-v1 (387 dòng đánh giá, Nguồn: Nhóm tác giả).",
-            2: "Sai lệch MAE báo cáo doanh thu trước và sau xử lý trên bộ pilot book-pilot-v1 (Nguồn: Nhóm tác giả).",
-            3: "Kết quả ánh xạ lược đồ đầu vào và chuẩn hóa (RQ1) trên tập đánh giá book-challenge-v1 (154 dòng, Nguồn: Nhóm tác giả).",
-            4: "So sánh hiệu năng 10 cấu hình đối chiếu thực thể (RQ2) trên tập đánh giá book-challenge-v1 trước HITL (Nguồn: Nhóm tác giả).",
-            5: "Kết quả Paired Cluster Bootstrap (1.000 lần lặp, 30 cụm) so sánh Hybrid với các baseline và ablation (Nguồn: Nhóm tác giả).",
-            6: "Phân tích kết quả (TP / FP / FN / Review) theo 12 kịch bản thử thách trên book-challenge-v1 (Nguồn: Nhóm tác giả).",
+            1: "Kết quả đối chiếu thực thể trên bộ dữ liệu thử nghiệm book-pilot-v1 (387 dòng đánh giá, Nguồn: Nhóm tác giả).",
+            2: "Sai lệch MAE báo cáo doanh thu trước và sau xử lý trên bộ book-pilot-v1 (Nguồn: Nhóm tác giả).",
+            3: "Kết quả ánh xạ lược đồ đầu vào và chuẩn hóa cho RQ1 trên tập đánh giá book-challenge-v1 (154 dòng, Nguồn: Nhóm tác giả).",
+            4: "So sánh hiệu năng 10 cấu hình đối chiếu thực thể cho RQ2 trên tập đánh giá book-challenge-v1 trước duyệt HITL (Nguồn: Nhóm tác giả).",
+            5: "Kết quả kiểm định Bootstrap phân tầng theo cụm (1.000 lần lặp, 30 cụm) so sánh cấu hình kết hợp nhiều tầng với các phương pháp đối chứng và cắt bỏ thành phần (Nguồn: Nhóm tác giả).",
+            6: "Phân tích kết quả theo 12 kịch bản thử thách trên book-challenge-v1 (Nguồn: Nhóm tác giả).",
         },
     )
     add_figure_block(
         doc,
         FIG_DIR / "fig_5_1_rq2_challenge.png",
-        "Hình 5.3: So sánh Precision, Recall và F1 giữa các phương pháp đối chiếu trên tập đánh giá book-challenge-v1 (154 truy vấn, trước HITL) (Nguồn: Nhóm tác giả).",
+        "Hình 5.3: So sánh Precision, Recall và F1 giữa các phương pháp đối chiếu trên tập đánh giá book-challenge-v1 (154 truy vấn, trước duyệt HITL) (Nguồn: Nhóm tác giả).",
         state=st5,
     )
     if sep_565:
@@ -1376,64 +1744,27 @@ def _render_thesis_body_sections(doc: docx.Document, is_final_pass: bool = True)
             table_captions={
                 1: "Sai lệch MAE báo cáo trước và sau xử lý trên tập đánh giá book-challenge-v1 (Nguồn: Nhóm tác giả).",
                 2: "So sánh hiệu năng đối chiếu thực thể (RQ2) và sai số phân bổ sản phẩm (RQ3) trước và sau phiên duyệt HITL người thật trên tập đánh giá book-challenge-v1 (Nguồn: Nhóm tác giả).",
-                3: "Đối chiếu Bảng điểm chất lượng dữ liệu đầu ra 5 chiều (DQ Scorecard) và 3 rổ hành động trên bộ 266 dòng đa sàn và tập đánh giá book-challenge-v1 (Nguồn: Nhóm tác giả).",
+                3: "Đối chiếu Bảng điểm chất lượng dữ liệu đầu ra 5 chiều và 3 nhóm mức xử lý trên bộ 266 dòng đa sàn và tập đánh giá book-challenge-v1 (Nguồn: Nhóm tác giả).",
             },
         )
+    return st5
 
-    p_honest = doc.add_paragraph()
-    p_honest.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-    p_honest.paragraph_format.left_indent = Cm(0.4)
-    p_honest.paragraph_format.right_indent = Cm(0.2)
-    p_honest.paragraph_format.line_spacing = 1.35
-    p_honest.paragraph_format.space_before = Pt(4)
-    p_honest.paragraph_format.space_after = Pt(6)
-    set_paragraph_callout_border(p_honest, accent_hex="B45F06", fill_hex="FFF8EB")
-    add_formatted_runs(
-        p_honest,
-        "**Ghi nhận trung thực về phạm vi thực nghiệm:** Các chỉ số F1, MAE và Bảng điểm chất lượng dữ liệu 5 chiều tại Mục 5.1–5.6 được đo trên hai tập dữ liệu tổng hợp có đối chứng (KNOWN_BY_CONSTRUCTION: book-pilot-v1 và book-challenge-v1), kết hợp kiểm toán cài lỗi biết trước trên bộ 266 dòng 4 sàn (auditHuyData.test.jsx) và hai phiên thao tác HITL người thật trên giao diện web (hitl-session-2026-12-01.json và hitl-session-2026-12-02-rerun.json). Do nhóm chưa tiếp cận được log giao dịch thực tế từ doanh nghiệp bên ngoài, chưa suy rộng các con số này cho dữ liệu thị trường ngoài phạm vi thí nghiệm.",
-        size_pt=12.0,
-    )
 
-    # ------------------------------------------------------------------
-    # CHƯƠNG 6
-    # ------------------------------------------------------------------
-    add_heading_paragraph(doc, "CHƯƠNG 6: KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN", level=1, page_break_before=True)
-    add_heading_paragraph(doc, "6.1 Kết luận theo câu hỏi nghiên cứu", level=2)
-    add_body_paragraph(
-        doc,
-        "Khóa luận đã hoàn thành phân tích bài toán bán sách đa kênh, thiết kế kiến trúc sáu bước chạy hoàn toàn trên trình duyệt, xây dựng mô hình Bảng điểm chất lượng dữ liệu đầu ra 5 chiều kết hợp cơ chế tích lũy Crosswalk từ vòng lặp HITL và vượt qua toàn bộ 250/250 test cases trên 20 tệp kiểm thử với 0 lỗi và 0 cảnh báo phân tích tĩnh (92 tệp nguồn). Các kết quả định lượng dưới đây được đo trên hai bộ dữ liệu tổng hợp có đối chứng (book-pilot-v1 và book-challenge-v1), bộ kiểm toán 266 dòng đa sàn và phiên duyệt HITL người thật trên giao diện web:",
-    )
-    add_body_paragraph(
-        doc,
-        "• Đối với RQ1 (ánh xạ lược đồ và chuẩn hóa): Trên bộ kiểm chứng chuẩn hóa và bộ thử thách book-challenge-v1 (42 quan hệ cột trên 3 nguồn đầu vào, 154 dòng đánh giá), cơ chế từ điển ưu tiên từ khóa tường minh kết hợp chuẩn hóa theo căn cứ ngày tháng đạt F1 ánh xạ 100,00% và tỷ lệ sửa sai giá trị vốn đúng bằng 0,00%. Tuy nhiên, thuật toán hiện dựa vào tên tiêu đề cột nên chưa tự suy luận được khi tiêu đề cột nguồn hoàn toàn xa lạ.",
-    )
-    add_body_paragraph(
-        doc,
-        "• Đối với RQ2 (đối chiếu thực thể nhiều tầng, HITL và vòng lặp Crosswalk): Kết quả từ book-challenge-v1 cho thấy kiến trúc Hybrid ba tầng đạt Precision = 100,00%, Recall = 93,97% và F1 = 96,89% trước HITL (FP = 0), cải thiện có ý nghĩa so với Exact-only (+60,27 pp) và Token-only (+34,52 pp). Phép cắt bỏ thành phần khẳng định Crosswalk giúp khắc phục khác biệt mã nội bộ kèm tên rút gọn (+30,99 pp), bộ ràng buộc ngành sách triệt tiêu toàn bộ 12 ca ghép sai về tập/bìa/ngôn ngữ (+4,91 pp), còn hai chốt chặn an toàn bảo toàn ngưỡng FP = 0 trước duyệt. Khi thực hiện phiên duyệt HITL người thật qua giao diện 2 cột trên 7 ca giữ chờ (47,33 giây, trung bình 6,76 giây/quyết định), Recall tăng lên 99,14% (+5,17 pp) và F1 đạt 99,14% (chỉ phát sinh 1 ca chọn nhầm ở CHL-POS-0109 do chưa hiển thị ứng viên cạnh tranh thứ hai và đơn giá nguồn). Cơ chế xuất Crosswalk tích lũy được kiểm chứng khép kín cho phép các cặp mã nội bộ đã duyệt ở Tầng 3 tự động nâng lên khớp Tầng 2 ở kỳ đối soát tiếp theo.",
-    )
-    add_body_paragraph(
-        doc,
-        "• Đối với RQ3 (mô hình kiểm soát chất lượng đầu ra 5 chiều và độ tin cậy báo cáo): Việc kết hợp 16 quy tắc kiểm soát 6 nhóm lỗi với Mô hình Bảng điểm chất lượng đầu ra 5 chiều (Q_val, Q_temp, Q_sem, Q_uniq, Q_ready) và phân rã 3 rổ hành động (Đã tự sửa / Cần bạn xem / Đã gắn cờ) đã nâng Điểm chất lượng tổng hợp từ mức cơ sở 57,9% lên 96,4% trên bộ 266 dòng đa sàn (tách đúng 221 lượt tự sửa và chỉ còn 1 cảnh báo cần xem) và từ 58,8% lên 90,7% trên tập Eval book-challenge-v1. Đồng thời, MAE phân bổ theo sản phẩm giảm từ 626.911,76 ₫ xuống 61.363,64 ₫ trước HITL và tiếp tục giảm thêm 61,2% xuống còn 23.787,88 ₫ sau HITL (tổng giảm 26,4 lần so với cộng gộp thô). Khoản chênh lệch còn lại trên kênh POS (175.000 ₫), Lazada (420.000 ₫) và báo cáo tháng (477.500 ₫) phản ánh đúng các bản ghi đang chờ chọn snapshot trùng hoặc bị khuyết giá, số lượng và ngày bất hợp lệ mà hệ thống không tự suy đoán thay con người.",
-    )
-    add_heading_paragraph(doc, "6.2 Hạn chế còn tồn tại và hướng phát triển", level=2)
-    add_body_paragraph(
-        doc,
-        "Về phạm vi thực nghiệm và vận hành trước khi triển khai rộng ngoài doanh nghiệp: (1) Cần thu thập thêm log đơn hàng đa kênh thực tế đã ẩn danh tại một nhà sách đối tác và áp dụng sổ tay GT-PROTOCOL-BOOK-V2 (Phụ lục A) để đánh giá mức độ khái quát hóa ngoài tập dữ liệu mô phỏng; (2) Thực hiện thêm phiên đánh giá HITL với người dùng ngoài nhóm trên bộ dữ liệu có cả ca phải từ chối để đo mức độ ổn định quyết định.",
-    )
-    add_body_paragraph(
-        doc,
-        "Về mặt kỹ thuật dài hạn, hệ thống có thể phát triển thêm: nâng cấp giao diện HITL để hiển thị song song Top-2/Top-3 ứng viên cạnh tranh kèm đơn giá bán của dòng đơn hàng (nhằm phòng ngừa sai sót automation bias như ở ca CHL-POS-0109); hỗ trợ bảng định mức thành phần Combo (BOM) kèm quy tắc phân bổ giá cho từng đầu sách con; nâng cấp cơ chế suy luận schema dựa trên mẫu giá trị cột; bổ sung thuật toán Hungarian tối ưu toàn cục cho trường hợp thiếu Catalog; và áp dụng kỹ thuật Blocking hoặc Web Worker khi quy mô danh mục vượt ngưỡng hàng chục nghìn mã.",
-    )
+def _render_chapter_6(doc: docx.Document, page_break_before: bool = True) -> DocxRenderState:
+    c6 = (DRAFT_DIR / "09_CHUONG_6_KET_LUAN_VA_HUONG_PHAT_TRIEN.md").read_text(encoding="utf-8")
+    add_heading_paragraph(doc, "CHƯƠNG 6: KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN", level=1, page_break_before=page_break_before)
+    st6 = DocxRenderState("6")
+    render_markdown_content(doc, c6, st6)
+    return st6
 
-    # ------------------------------------------------------------------
-    # TÀI LIỆU THAM KHẢO (Chuẩn IEEE, tách Tiếng Việt / Tiếng Anh, alphabet)
-    # ------------------------------------------------------------------
-    add_heading_paragraph(doc, "TÀI LIỆU THAM KHẢO", level=1, page_break_before=True)
+
+def _render_references(doc: docx.Document, page_break_before: bool = True):
+    add_heading_paragraph(doc, "TÀI LIỆU THAM KHẢO", level=1, page_break_before=page_break_before)
     add_body_paragraph(doc, "Tài liệu tiếng Việt", align=WD_ALIGN_PARAGRAPH.LEFT, bold=True, space_after_pt=6)
     vi_refs = [
-        "[1] Khoa Hệ thống Thông tin, Trường Đại học Công nghệ Thông tin – ĐHQG TP.HCM, “Mẫu mới biểu mẫu khóa luận tốt nghiệp,” ngày 06/04/2020. [Trực tuyến]. Địa chỉ: https://httt.uit.edu.vn/mau-moi-bieu-mau-khoa-luan-tot-nghiep/ [Truy cập: 20/11/2026].",
-        "[2] Khoa Hệ thống Thông tin, Trường Đại học Công nghệ Thông tin – ĐHQG TP.HCM, Phụ lục 2: Hình thức trình bày Khóa luận tốt nghiệp (tài liệu hướng dẫn HinhThucTrinhBayKLTN.docx), TP. Hồ Chí Minh, 2020.",
-        "[3] Trần Thanh Huy và Phạm Anh Quốc, Đề cương chi tiết KLTN và đặc tả hợp đồng dữ liệu bán hàng đa nguồn (sales-contract-v2-2026-10-26), Trường Đại học Công nghệ Thông tin – ĐHQG TP.HCM, tài liệu nội bộ, 2026.",
+        "[1] Khoa Hệ thống Thông tin, Trường Đại học Công nghệ Thông tin, ĐHQG-HCM, “Mẫu mới biểu mẫu khóa luận tốt nghiệp,” ngày 06/04/2020. [Trực tuyến]. Địa chỉ: https://httt.uit.edu.vn/mau-moi-bieu-mau-khoa-luan-tot-nghiep/ [Truy cập: 20/11/2026].",
+        "[2] Khoa Hệ thống Thông tin, Trường Đại học Công nghệ Thông tin, ĐHQG-HCM, Phụ lục 2: Hình thức trình bày Khóa luận tốt nghiệp (tài liệu hướng dẫn HinhThucTrinhBayKLTN.docx), TP. Hồ Chí Minh, 2020.",
+        "[3] Trần Thanh Huy và Phạm Anh Quốc, Đề cương chi tiết KLTN và đặc tả hợp đồng dữ liệu bán hàng đa nguồn (sales-contract-v2-2026-10-26), Trường Đại học Công nghệ Thông tin, ĐHQG-HCM, tài liệu nội bộ, 2026.",
     ]
     for ref in vi_refs:
         p = doc.add_paragraph()
@@ -1446,19 +1777,19 @@ def _render_thesis_body_sections(doc: docx.Document, is_final_pass: bool = True)
 
     add_body_paragraph(doc, "Tài liệu tiếng Anh", align=WD_ALIGN_PARAGRAPH.LEFT, bold=True, space_after_pt=6)
     en_refs = [
-        "[4] Konda, P., Das, S., Suganthan G. C., P., Doan, A., Ardalan, A., Ballard, J. R., Li, H., Panahi, F., Zhang, H., Naughton, J. F., Prasad, S., Krishnan, G., Deep, R., and Raghavendra, V., “Magellan: Toward Building Entity Matching Management Systems,” Proceedings of the VLDB Endowment, vol. 9, no. 12, pp. 1197–1208, 2016, doi: 10.14778/2994509.2994535. [Online]. Available: https://www.vldb.org/pvldb/vol9/p1197-konda.pdf",
-        "[5] Köpcke, H., Thor, A., and Rahm, E., “Evaluation of Entity Resolution Approaches on Real-World Match Problems,” Proceedings of the VLDB Endowment, vol. 3, no. 1–2, pp. 484–493, 2010, doi: 10.14778/1920841.1920904. [Online]. Available: https://vldb.org/pvldb/vol3/E04.pdf",
-        "[6] Koutras, C., Siachamis, G., Ionescu, A., Psarakis, K., Brons, J., Fragkoulis, M., Lofi, C., Bonifati, A., and Katsifodimos, A., “Valentine: Evaluating Matching Techniques for Dataset Discovery,” in Proceedings of the IEEE 37th International Conference on Data Engineering (ICDE), 2021, pp. 468–479, doi: 10.1109/ICDE51399.2021.00047.",
-        "[7] Lazada Seller Center, “GetOrderItems,” API v1.0 Documentation. [Online]. Available: https://lazada-sellercenter.readme.io/docs/getorderitems [Accessed: Nov. 20, 2026].",
-        "[8] Li, P., Rao, X., Blase, J., Zhang, Y., Chu, X., and Zhang, C., “CleanML: A Study for Evaluating the Impact of Data Cleaning on ML Classification Tasks,” in Proceedings of the IEEE 37th International Conference on Data Engineering (ICDE), 2021, pp. 13–24, doi: 10.1109/ICDE51399.2021.00009.",
-        "[9] Li, Y., Li, J., Suhara, Y., Doan, A., and Tan, W.-C., “Deep Entity Matching with Pre-Trained Language Models,” Proceedings of the VLDB Endowment, vol. 14, no. 1, pp. 50–60, 2020, doi: 10.14778/3421424.3421431.",
-        "[10] Mudgal, S., Li, H., Rekatsinas, T., Doan, A., Park, Y., Krishnan, G., Deep, R., Arcaute, E., and Raghavendra, V., “Deep Learning for Entity Matching: A Design Space Exploration,” in Proceedings of the 2018 International Conference on Management of Data (SIGMOD), 2018, pp. 19–34, doi: 10.1145/3183713.3196926.",
-        "[11] Open Library, “Developer Center / APIs / Books API.” [Online]. Available: https://openlibrary.org/dev/docs/api/books [Accessed: Nov. 20, 2026].",
-        "[12] Peeters, R., Steiner, A., and Bizer, C., “Entity Matching using Large Language Models,” in Proceedings of the 28th International Conference on Extending Database Technology (EDBT), 2025, pp. 529–541, doi: 10.48786/edbt.2025.42. [Online]. Available: https://openproceedings.org/2025/conf/edbt/paper-81.pdf",
-        "[13] Rahm, E. and Bernstein, P. A., “A Survey of Approaches to Automatic Schema Matching,” The VLDB Journal, vol. 10, no. 4, pp. 334–350, 2001, doi: 10.1007/s007780100057.",
-        "[14] TikTok Shop Academy, “Exporting Orders,” Seller Center Vietnam. [Online]. Available: https://seller-vn.tiktok.com/university/essay?default_language=vi-VN&knowledge_id=885076015728386 [Accessed: Nov. 20, 2026].",
-        "[15] Wang, R. Y. and Strong, D. M., “Beyond Accuracy: What Data Quality Means to Data Consumers,” Journal of Management Information Systems, vol. 12, no. 4, pp. 5–33, 1996, doi: 10.1080/07421222.1996.11518099.",
-        "[16] ISO/IEC, “ISO/IEC 25012:2008 Software engineering — Software product Quality Requirements and Evaluation (SQuaRE) — Data quality model,” International Organization for Standardization, Geneva, Switzerland, 2008.",
+        "[4] ISO/IEC, “ISO/IEC 25012:2008 Software engineering - Software product Quality Requirements and Evaluation (SQuaRE) - Data quality model,” International Organization for Standardization, Geneva, Switzerland, 2008.",
+        "[5] Konda, P., Das, S., Suganthan G. C., P., Doan, A., Ardalan, A., Ballard, J. R., Li, H., Panahi, F., Zhang, H., Naughton, J. F., Prasad, S., Krishnan, G., Deep, R., and Raghavendra, V., “Magellan: Toward Building Entity Matching Management Systems,” Proceedings of the VLDB Endowment, vol. 9, no. 12, pp. 1197-1208, 2016, doi: 10.14778/2994509.2994535. [Online]. Available: https://www.vldb.org/pvldb/vol9/p1197-konda.pdf",
+        "[6] Köpcke, H., Thor, A., and Rahm, E., “Evaluation of Entity Resolution Approaches on Real-World Match Problems,” Proceedings of the VLDB Endowment, vol. 3, no. 1-2, pp. 484-493, 2010, doi: 10.14778/1920841.1920904. [Online]. Available: https://vldb.org/pvldb/vol3/E04.pdf",
+        "[7] Koutras, C., Siachamis, G., Ionescu, A., Psarakis, K., Brons, J., Fragkoulis, M., Lofi, C., Bonifati, A., and Katsifodimos, A., “Valentine: Evaluating Matching Techniques for Dataset Discovery,” in Proceedings of the IEEE 37th International Conference on Data Engineering (ICDE), 2021, pp. 468-479, doi: 10.1109/ICDE51399.2021.00047.",
+        "[8] Lazada Seller Center, “GetOrderItems,” API v1.0 Documentation. [Online]. Available: https://lazada-sellercenter.readme.io/docs/getorderitems [Accessed: Nov. 20, 2026].",
+        "[9] Li, P., Rao, X., Blase, J., Zhang, Y., Chu, X., and Zhang, C., “CleanML: A Study for Evaluating the Impact of Data Cleaning on ML Classification Tasks,” in Proceedings of the IEEE 37th International Conference on Data Engineering (ICDE), 2021, pp. 13-24, doi: 10.1109/ICDE51399.2021.00009.",
+        "[10] Li, Y., Li, J., Suhara, Y., Doan, A., and Tan, W.-C., “Deep Entity Matching with Pre-Trained Language Models,” Proceedings of the VLDB Endowment, vol. 14, no. 1, pp. 50-60, 2020, doi: 10.14778/3421424.3421431.",
+        "[11] Mudgal, S., Li, H., Rekatsinas, T., Doan, A., Park, Y., Krishnan, G., Deep, R., Arcaute, E., and Raghavendra, V., “Deep Learning for Entity Matching: A Design Space Exploration,” in Proceedings of the 2018 International Conference on Management of Data (SIGMOD), 2018, pp. 19-34, doi: 10.1145/3183713.3196926.",
+        "[12] Open Library, “Developer Center / APIs / Books API.” [Online]. Available: https://openlibrary.org/dev/docs/api/books [Accessed: Nov. 20, 2026].",
+        "[13] Peeters, R., Steiner, A., and Bizer, C., “Entity Matching using Large Language Models,” in Proceedings of the 28th International Conference on Extending Database Technology (EDBT), 2025, pp. 529-541, doi: 10.48786/edbt.2025.42. [Online]. Available: https://openproceedings.org/2025/conf/edbt/paper-81.pdf",
+        "[14] Rahm, E. and Bernstein, P. A., “A Survey of Approaches to Automatic Schema Matching,” The VLDB Journal, vol. 10, no. 4, pp. 334-350, 2001, doi: 10.1007/s007780100057.",
+        "[15] TikTok Shop Academy, “Exporting Orders,” Seller Center Vietnam. [Online]. Available: https://seller-vn.tiktok.com/university/essay?default_language=vi-VN&knowledge_id=885076015728386 [Accessed: Nov. 20, 2026].",
+        "[16] Wang, R. Y. and Strong, D. M., “Beyond Accuracy: What Data Quality Means to Data Consumers,” Journal of Management Information Systems, vol. 12, no. 4, pp. 5-33, 1996, doi: 10.1080/07421222.1996.11518099.",
     ]
     for ref in en_refs:
         p = doc.add_paragraph()
@@ -1469,10 +1800,10 @@ def _render_thesis_body_sections(doc: docx.Document, is_final_pass: bool = True)
         p.paragraph_format.first_line_indent = Cm(-0.85)
         add_formatted_runs(p, ref, size_pt=13, keep_external_urls=True)
 
-    # ------------------------------------------------------------------
-    # PHỤ LỤC A
-    # ------------------------------------------------------------------
-    add_heading_paragraph(doc, "PHỤ LỤC A: GIAO THỨC VÀ SỔ TAY GÁN NHÃN GROUND TRUTH (GT-PROTOCOL-BOOK-V2)", level=1, page_break_before=True)
+
+def _render_appendix_a(doc: docx.Document, page_break_before: bool = True) -> DocxRenderState:
+    app_a = (DRAFT_DIR / "08_PROTOCOL_VA_SO_TAY_GROUND_TRUTH_KLTN.md").read_text(encoding="utf-8")
+    add_heading_paragraph(doc, "PHỤ LỤC A: GIAO THỨC VÀ SỔ TAY GÁN NHÃN GROUND TRUTH", level=1, page_break_before=page_break_before)
     st_a = DocxRenderState("A")
     render_markdown_content(
         doc,
@@ -1480,29 +1811,98 @@ def _render_thesis_body_sections(doc: docx.Document, is_final_pass: bool = True)
         st_a,
         heading_transform=_transform_appendix_heading,
         table_captions={
-            1: "Định nghĩa ba lớp nhãn RQ2 (MATCH, NO_MATCH, UNDETERMINED) và yêu cầu bằng chứng (Nguồn: Nhóm tác giả).",
+            1: "Định nghĩa ba lớp nhãn đối chiếu (MATCH, NO_MATCH, UNDETERMINED) và yêu cầu bằng chứng (Nguồn: Nhóm tác giả).",
             2: "Quy tắc phân xử năm trường hợp đặc thù của ngành sách (Nguồn: Nhóm tác giả).",
         },
     )
+    return st_a
 
-    for st in (st1, st2, st3, st4, st5, st_a):
+
+def _render_thesis_body_sections(doc: docx.Document, front: dict | None = None) -> tuple[list[str], list[str]]:
+    if front is None:
+        front = _parse_front_matter_md()
+    _render_abstract_section(doc, front, page_break_before=False)
+    states = [
+        _render_chapter_1(doc, page_break_before=True),
+        _render_chapter_2(doc, page_break_before=True),
+        _render_chapter_3(doc, page_break_before=True),
+        _render_chapter_4(doc, page_break_before=True),
+        _render_chapter_5(doc, page_break_before=True),
+        _render_chapter_6(doc, page_break_before=True),
+    ]
+    _render_references(doc, page_break_before=True)
+    states.append(_render_appendix_a(doc, page_break_before=True))
+
+    all_figures: list[str] = []
+    all_tables: list[str] = []
+    for st in states:
         all_figures.extend(st.figures_catalog)
         all_tables.extend(st.tables_catalog)
     return all_figures, all_tables
 
 
-def build_thesis_docx():
-    # Pass 1 on an in-memory doc to harvest exact Hình X.Y & Bảng X.Y captions
-    probe_doc = docx.Document()
-    figures_list, tables_list = _render_thesis_body_sections(probe_doc)
+def build_individual_chapter_docx_files() -> list[dict]:
+    """Generate 8 standalone chapter .docx files for sequential team review prior to merging."""
+    CHAPTERS_DIR.mkdir(parents=True, exist_ok=True)
+    front = _parse_front_matter_md()
+    outputs: list[dict] = []
 
-    # Pass 2: Build clean formatted Word document with Section 0 (Covers), Section 1 (Front matter), Section 2 (Main body)
-    doc = docx.Document()
-    enable_update_fields_on_open(doc)
-    configure_style_fonts(doc.styles["Normal"], "Times New Roman", 13, bold=False)
-    configure_style_fonts(doc.styles["Heading 1"], "Times New Roman", 14, bold=True)
-    configure_style_fonts(doc.styles["Heading 2"], "Times New Roman", 13, bold=True)
-    configure_style_fonts(doc.styles["Heading 3"], "Times New Roman", 13, bold=True)
+    # 00: Covers + Council Info + Thanks + Abbreviations + Abstract
+    doc0 = _init_uit_docx()
+    sec0 = doc0.sections[0]
+    set_section_page_setup(sec0, top_cm=2.0, bottom_cm=2.0, left_cm=2.0, right_cm=2.0, page_number_start=None)
+    _add_cover_frame(doc0, is_subcover=False)
+    doc0.add_page_break()
+    _add_cover_frame(doc0, is_subcover=True)
+    sec1 = doc0.add_section(WD_SECTION.NEW_PAGE)
+    set_section_page_setup(sec1, top_cm=3.0, bottom_cm=3.5, left_cm=3.5, right_cm=2.0, page_number_start=None)
+    _render_council_info(doc0, page_break_before=False)
+    _render_thanks(doc0, front, page_break_before=True)
+    _render_abbreviations(doc0, front, page_break_before=True)
+    sec2 = doc0.add_section(WD_SECTION.NEW_PAGE)
+    set_section_page_setup(sec2, top_cm=3.0, bottom_cm=3.5, left_cm=3.5, right_cm=2.0, page_number_start=1)
+    _render_abstract_section(doc0, front, page_break_before=False)
+    p0 = CHAPTERS_DIR / "00_Phan_Mo_Dau_Va_Tom_Tat.docx"
+    doc0.save(p0)
+    outputs.append({"path": str(p0), "figures": 0, "tables": 2, "paragraphs": len(doc0.paragraphs)})
+
+    # 01..06: Standalone chapters
+    chapter_specs = [
+        ("01_Chuong_1_Mo_Dau.docx", lambda d: _render_chapter_1(d, page_break_before=False)),
+        ("02_Chuong_2_Co_So_Ly_Thuyet.docx", lambda d: _render_chapter_2(d, page_break_before=False)),
+        ("03_Chuong_3_Phuong_Phap_Nghien_Cuu.docx", lambda d: _render_chapter_3(d, page_break_before=False)),
+        ("04_Chuong_4_Phan_Tich_Va_Thiet_Ke_He_Thong.docx", lambda d: _render_chapter_4(d, page_break_before=False)),
+        ("05_Chuong_5_Thuc_Nghiem_Va_Danh_Gia.docx", lambda d: _render_chapter_5(d, page_break_before=False)),
+        ("06_Chuong_6_Ket_Luan_Va_Huong_Phat_Trien.docx", lambda d: _render_chapter_6(d, page_break_before=False)),
+    ]
+    for fname, renderer in chapter_specs:
+        cdoc = _init_uit_docx()
+        set_section_page_setup(cdoc.sections[0], top_cm=3.0, bottom_cm=3.5, left_cm=3.5, right_cm=2.0, page_number_start=1)
+        st = renderer(cdoc)
+        out_path = CHAPTERS_DIR / fname
+        cdoc.save(out_path)
+        outputs.append({"path": str(out_path), "figures": st.figure_idx, "tables": st.table_idx, "paragraphs": len(cdoc.paragraphs)})
+
+    # 07: References + Appendix A
+    doc7 = _init_uit_docx()
+    set_section_page_setup(doc7.sections[0], top_cm=3.0, bottom_cm=3.5, left_cm=3.5, right_cm=2.0, page_number_start=1)
+    _render_references(doc7, page_break_before=False)
+    st_a = _render_appendix_a(doc7, page_break_before=True)
+    p7 = CHAPTERS_DIR / "07_Tai_Lieu_Tham_Khao_Va_Phu_Luc_A.docx"
+    doc7.save(p7)
+    outputs.append({"path": str(p7), "figures": st_a.figure_idx, "tables": st_a.table_idx, "paragraphs": len(doc7.paragraphs)})
+
+    return outputs
+
+
+def build_thesis_docx():
+    front = _parse_front_matter_md()
+    # Pass 1 on an in-memory doc to harvest exact Hình X.Y & Bảng X.Y captions
+    probe_doc = _init_uit_docx()
+    figures_list, tables_list = _render_thesis_body_sections(probe_doc, front=front)
+
+    # Pass 2: Build merged Word document with Section 0 (Covers), Section 1 (Front matter), Section 2 (Main body)
+    doc = _init_uit_docx()
 
     # Section 0: Cover & Sub-cover (NO page numbers)
     sec0 = doc.sections[0]
@@ -1515,105 +1915,28 @@ def build_thesis_docx():
     sec1 = doc.add_section(WD_SECTION.NEW_PAGE)
     set_section_page_setup(sec1, top_cm=3.0, bottom_cm=3.5, left_cm=3.5, right_cm=2.0, page_number_start=None)
 
-    def _front_title(text: str, page_break_before: bool = False):
-        p = doc.add_paragraph()
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p.paragraph_format.line_spacing = 1.5
-        p.paragraph_format.space_before = Pt(6)
-        p.paragraph_format.space_after = Pt(12)
-        p.paragraph_format.page_break_before = page_break_before
-        r = p.add_run(text)
-        set_run_font(r, "Times New Roman", 14, bold=True)
-        return p
+    _render_council_info(doc, page_break_before=False)
+    _render_thanks(doc, front, page_break_before=True)
 
-    # 1.1 Thông tin Hội đồng
-    _front_title("THÔNG TIN HỘI ĐỒNG CHẤM KHÓA LUẬN TỐT NGHIỆP", page_break_before=False)
-    add_body_paragraph(doc, f"Đề tài: {OFFICIAL_VI_TITLE}", align=WD_ALIGN_PARAGRAPH.LEFT, bold=True)
-    add_body_paragraph(doc, "Sinh viên thực hiện: Trần Thanh Huy (MSSV: 23520649) – Phạm Anh Quốc (MSSV: 23521307)", align=WD_ALIGN_PARAGRAPH.LEFT)
-    add_styled_table(
-        doc,
-        headers=["STT", "Vai trò trong Hội đồng", "Họ và tên", "Học hàm / Học vị", "Đơn vị công tác"],
-        rows=[
-            ["1", "Chủ tịch Hội đồng", "[Cập nhật theo Quyết định Hội đồng]", "...", "Khoa HTTT – UIT"],
-            ["2", "Ủy viên – Thư ký", "[Cập nhật theo Quyết định Hội đồng]", "...", "Khoa HTTT – UIT"],
-            ["3", "Cán bộ phản biện", "[Cập nhật theo Quyết định Hội đồng]", "...", "Khoa HTTT – UIT"],
-            ["4", "Ủy viên", "[Cập nhật theo Quyết định Hội đồng]", "...", "..."],
-            ["5", "Giảng viên hướng dẫn", "Tạ Việt Phương", "Thạc sĩ", "Khoa HTTT – UIT"],
-        ],
-        col_widths_cm=[1.2, 4.0, 4.5, 2.8, 3.0],
-        font_size_pt=11.5,
-    )
-
-    # 1.2 Lời cảm ơn
-    _front_title("LỜI CẢM ƠN", page_break_before=True)
-    add_body_paragraph(
-        doc,
-        "Nhóm thực hiện đề tài xin gửi lời cảm ơn chân thành đến Ban Giám hiệu Trường Đại học Công nghệ Thông tin – Đại học Quốc gia TP. Hồ Chí Minh và quý Thầy, Cô Khoa Hệ thống Thông tin đã tận tình giảng dạy, truyền đạt kiến thức chuyên môn và tạo điều kiện thuận lợi cho nhóm trong suốt thời gian học tập và nghiên cứu.",
-    )
-    add_body_paragraph(
-        doc,
-        "Đặc biệt, nhóm xin bày tỏ lòng biết ơn sâu sắc đến ThS. Tạ Việt Phương – giảng viên hướng dẫn trực tiếp đề tài – đã luôn theo sát, góp ý thẳng thắn về phương pháp thực nghiệm, thiết kế Ground Truth và cấu trúc khoa học của khóa luận.",
-    )
-
-    # 1.3 Mục lục
-    _front_title("MỤC LỤC", page_break_before=True)
+    _front_title(doc, "MỤC LỤC", page_break_before=True)
     toc_p = doc.add_paragraph()
     toc_p.paragraph_format.line_spacing = 1.5
     add_field(toc_p, r'TOC \o "1-3" \h \z \u', size_pt=13)
 
-    # 1.4 Danh mục hình
-    _front_title("DANH MỤC HÌNH", page_break_before=True)
+    _front_title(doc, "DANH MỤC HÌNH", page_break_before=True)
     for fig_cap in figures_list:
         add_body_paragraph(doc, fig_cap, align=WD_ALIGN_PARAGRAPH.LEFT, size_pt=12.5, space_after_pt=5)
 
-    # 1.5 Danh mục bảng
-    _front_title("DANH MỤC BẢNG", page_break_before=True)
+    _front_title(doc, "DANH MỤC BẢNG", page_break_before=True)
     for tbl_cap in tables_list:
         add_body_paragraph(doc, tbl_cap, align=WD_ALIGN_PARAGRAPH.LEFT, size_pt=12.5, space_after_pt=5)
 
-    # 1.6 Danh mục từ viết tắt (alphabet A-Z per HinhThucTrinhBayKLTN.docx; loại bỏ từ xuất hiện 0-2 lần)
-    _front_title("DANH MỤC TỪ VIẾT TẮT", page_break_before=True)
-    abbr_rows = [
-        ["API", "Application Programming Interface", "Giao diện lập trình ứng dụng"],
-        ["BOM", "Bill of Materials", "Bảng định mức thành phần cấu tạo Combo/Bộ sách"],
-        ["CSV", "Comma-Separated Values", "Định dạng tệp văn bản phân tách trường bằng dấu phẩy"],
-        ["DMY", "Day–Month–Year", "Định dạng ngày–tháng–năm"],
-        ["DQ", "Data Quality", "Chất lượng dữ liệu"],
-        ["FN", "False Negative", "Âm tính giả (bỏ sót liên kết đúng trong Catalog)"],
-        ["FP", "False Positive", "Dương tính giả (liên kết sai sản phẩm hoặc nhận nhầm sách ngoài danh mục)"],
-        ["FR1–FR8", "Functional Requirements 1–8", "Tám nhóm yêu cầu chức năng của hệ thống"],
-        ["GT", "Ground Truth", "Tập nhãn chuẩn độc lập dùng để đối chiếu và chấm điểm"],
-        ["HITL", "Human-in-the-Loop", "Cơ chế có con người xác nhận và phản hồi trong vòng lặp xử lý"],
-        ["ID", "Identifier", "Mã định danh"],
-        ["ISBN", "International Standard Book Number", "Mã số sách tiêu chuẩn quốc tế"],
-        ["ISO", "International Organization for Standardization", "Tổ chức Tiêu chuẩn hóa Quốc tế (chuẩn ngày giờ ISO 8601)"],
-        ["JSON", "JavaScript Object Notation", "Định dạng trao đổi dữ liệu có cấu trúc khóa–giá trị"],
-        ["KPI", "Key Performance Indicator", "Chỉ số đo lường hiệu quả hoạt động"],
-        ["MAE", "Mean Absolute Error", "Sai số tuyệt đối trung bình dùng đánh giá chênh lệch báo cáo (RQ3)"],
-        ["MDY", "Month–Day–Year", "Định dạng tháng–ngày–năm"],
-        ["NCC", "Nhà cung cấp", "Mã hoặc tên đơn vị cung cấp hàng hóa"],
-        ["NFC", "Normalization Form Canonical Composition", "Dạng chuẩn hóa dựng sẵn tổ hợp ký tự Unicode cho tiếng Việt"],
-        ["NXB", "Nhà xuất bản", "Đơn vị xuất bản ấn phẩm sách"],
-        ["POS", "Point of Sale", "Hệ thống quản lý bán hàng tại quầy / cửa hàng trực tiếp"],
-        ["RQ1–RQ3", "Research Questions 1–3", "Ba câu hỏi nghiên cứu trọng tâm của khóa luận"],
-        ["SKU", "Stock Keeping Unit", "Mã đơn vị quản lý tồn kho / mã hàng hóa nội bộ"],
-        ["TF-IDF", "Term Frequency – Inverse Document Frequency", "Phương pháp biểu diễn trọng số từ ngữ theo tần suất nghịch đảo tài liệu"],
-        ["TN", "True Negative", "Âm tính đúng (giữ đúng trạng thái không liên kết với sách ngoài danh mục)"],
-        ["TP", "True Positive", "Dương tính đúng (liên kết chính xác mã thực thể mục tiêu)"],
-        ["UTF-8", "8-bit Unicode Transformation Format", "Bảng mã hóa ký tự Unicode phổ biến hỗ trợ đầy đủ tiếng Việt"],
-    ]
-    add_styled_table(
-        doc,
-        headers=["Từ viết tắt", "Thuật ngữ đầy đủ", "Giải nghĩa áp dụng trong khóa luận"],
-        rows=abbr_rows,
-        col_widths_cm=[2.6, 5.2, 7.7],
-        font_size_pt=11.5,
-    )
+    _render_abbreviations(doc, front, page_break_before=True)
 
     # Section 2: Main Thesis Content (Page numbering starts at 1, Arabic centered; margins 3.0/3.5/3.5/2.0)
     sec2 = doc.add_section(WD_SECTION.NEW_PAGE)
     set_section_page_setup(sec2, top_cm=3.0, bottom_cm=3.5, left_cm=3.5, right_cm=2.0, page_number_start=1)
-    _render_thesis_body_sections(doc, is_final_pass=True)
+    _render_thesis_body_sections(doc, front=front)
 
     THESIS_DOCX.parent.mkdir(parents=True, exist_ok=True)
     doc.save(THESIS_DOCX)
@@ -1757,11 +2080,22 @@ def build_advisor_briefing_docx():
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Build UIT KLTN per-chapter and merged Word documents.")
+    parser.add_argument("--chapters-only", action="store_true", help="Only build per-chapter .docx files.")
+    parser.add_argument("--merged-only", action="store_true", help="Only build merged thesis .docx.")
+    parser.add_argument("--skip-support-docs", action="store_true", help="Skip midterm and advisor briefing .docx files.")
+    args = parser.parse_args()
+
     generate_all_figures()
-    thesis_meta = build_thesis_docx()
-    midterm_meta = build_midterm_docx()
-    briefing_meta = build_advisor_briefing_docx()
-    print(json.dumps({"status": "DOCX_BUILD_COMPLETED", "thesis": thesis_meta, "midterm": midterm_meta, "briefing": briefing_meta}, ensure_ascii=False, indent=2))
+    payload: dict = {"status": "DOCX_BUILD_COMPLETED"}
+    if not args.merged_only:
+        payload["chapters"] = build_individual_chapter_docx_files()
+    if not args.chapters_only:
+        payload["thesis"] = build_thesis_docx()
+    if not args.chapters_only and not args.merged_only and not args.skip_support_docs:
+        payload["midterm"] = build_midterm_docx()
+        payload["briefing"] = build_advisor_briefing_docx()
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

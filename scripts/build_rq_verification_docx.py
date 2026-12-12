@@ -1,200 +1,268 @@
 import os
-import zipfile
-from xml.sax.saxutils import escape
+from docx import Document
+from docx.enum.table import WD_ALIGN_VERTICAL, WD_TABLE_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement, parse_xml
+from docx.oxml.ns import nsdecls, qn
+from docx.shared import Cm, Pt, RGBColor
 
-OUT_PATH = os.path.join("docs", "Kiem_Chung_3_Cau_Hoi_Nghien_Cuu_RQ1_RQ2_RQ3.docx")
-
-
-def p(text, bold=False, italic=False, size=22, color="0F172A", space_after=100, space_before=0, align=None):
-    p_pr = []
-    if align:
-        p_pr.append(f'<w:jc w:val="{align}"/>')
-    p_pr.append(f'<w:spacing w:before="{space_before}" w:after="{space_after}" w:line="276" w:lineRule="auto"/>')
-
-    r_pr = ['<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>']
-    if bold:
-        r_pr.append("<w:b/>")
-    if italic:
-        r_pr.append("<w:i/>")
-    r_pr.append(f'<w:sz w:val="{size}"/><w:szCs w:val="{size}"/>')
-    if color:
-        r_pr.append(f'<w:color w:val="{color}"/>')
-
-    return (
-        f'<w:p><w:pPr>{"".join(p_pr)}</w:pPr>'
-        f'<w:r><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>'
-        f'{"".join(r_pr[1:])}<w:t xml:space="preserve">{escape(text)}</w:t></w:r></w:p>'
-    )
+OUT_PATH = os.path.join("docs", "Kiểm chứng 3 câu hỏi nghiên cứu.docx")
 
 
-def answer_box(label, text):
-    return (
-        '<w:p>'
-        '<w:pPr><w:shd w:val="clear" w:color="auto" w:fill="EFF6FF"/>'
-        '<w:ind w:left="140" w:right="140"/>'
-        '<w:spacing w:before="40" w:after="100" w:line="276" w:lineRule="auto"/></w:pPr>'
-        '<w:r><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>'
-        '<w:b/><w:sz w:val="22"/><w:szCs w:val="22"/><w:color w:val="1E3A8A"/>'
-        f'<w:t xml:space="preserve">{escape(label)}</w:t></w:r>'
-        '<w:r><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>'
-        '<w:sz w:val="22"/><w:szCs w:val="22"/><w:color w:val="0F172A"/>'
-        f'<w:t xml:space="preserve">{escape(text)}</w:t></w:r>'
-        '</w:p>'
-    )
+def set_run(run, size_pt=12, bold=False, italic=False, color=RGBColor(0, 0, 0)):
+    run.font.name = "Times New Roman"
+    run.font.size = Pt(size_pt)
+    run.bold = bold
+    run.italic = italic
+    run.font.color.rgb = color
+    r_pr = run._element.get_or_add_rPr()
+    r_fonts = r_pr.rFonts
+    if r_fonts is None:
+        r_fonts = OxmlElement("w:rFonts")
+        r_pr.insert(0, r_fonts)
+    for attr in ("ascii", "hAnsi", "cs", "eastAsia"):
+        r_fonts.set(qn(f"w:{attr}"), "Times New Roman")
 
 
-def bullet(lead, body):
-    return (
-        '<w:p>'
-        '<w:pPr><w:ind w:left="360" w:hanging="180"/>'
-        '<w:spacing w:before="0" w:after="70" w:line="276" w:lineRule="auto"/></w:pPr>'
-        '<w:r><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>'
-        '<w:sz w:val="22"/><w:szCs w:val="22"/><w:t xml:space="preserve">• </w:t></w:r>'
-        '<w:r><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>'
-        '<w:b/><w:sz w:val="22"/><w:szCs w:val="22"/>'
-        f'<w:t xml:space="preserve">{escape(lead)}</w:t></w:r>'
-        '<w:r><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>'
-        '<w:sz w:val="22"/><w:szCs w:val="22"/>'
-        f'<w:t xml:space="preserve">{escape(body)}</w:t></w:r>'
-        '</w:p>'
-    )
+def add_para(doc, text="", size_pt=12, bold=False, italic=False, align=WD_ALIGN_PARAGRAPH.JUSTIFY, space_before=0, space_after=4):
+    p = doc.add_paragraph()
+    p.alignment = align
+    pf = p.paragraph_format
+    pf.space_before = Pt(space_before)
+    pf.space_after = Pt(space_after)
+    pf.line_spacing = 1.2
+    if text:
+        r = p.add_run(text)
+        set_run(r, size_pt=size_pt, bold=bold, italic=italic)
+    return p
 
 
-def table(headers, rows, col_widths, right_align_cols=None):
-    right_align_cols = set(right_align_cols or [])
-    grid = "".join(f'<w:gridCol w:w="{w}"/>' for w in col_widths)
-    tbl_pr = (
-        '<w:tblPr><w:tblW w:w="9360" w:type="dxa"/>'
-        '<w:tblBorders>'
-        '<w:top w:val="single" w:sz="6" w:space="0" w:color="94A3B8"/>'
-        '<w:left w:val="single" w:sz="6" w:space="0" w:color="94A3B8"/>'
-        '<w:bottom w:val="single" w:sz="6" w:space="0" w:color="94A3B8"/>'
-        '<w:right w:val="single" w:sz="6" w:space="0" w:color="94A3B8"/>'
-        '<w:insideH w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>'
-        '<w:insideV w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>'
+def add_bullet(doc, lead, body, size_pt=11.5):
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    pf = p.paragraph_format
+    pf.left_indent = Cm(0.6)
+    pf.first_line_indent = Cm(-0.35)
+    pf.space_before = Pt(0)
+    pf.space_after = Pt(3.5)
+    pf.line_spacing = 1.18
+    set_run(p.add_run("- "), size_pt=size_pt)
+    set_run(p.add_run(lead), size_pt=size_pt, bold=True)
+    set_run(p.add_run(body), size_pt=size_pt)
+    return p
+
+
+def style_table_borders(table):
+    tbl_pr = table._tbl.tblPr
+    borders = parse_xml(
+        f'<w:tblBorders {nsdecls("w")}>'
+        '<w:top w:val="single" w:sz="6" w:space="0" w:color="334155"/>'
+        '<w:left w:val="single" w:sz="6" w:space="0" w:color="334155"/>'
+        '<w:bottom w:val="single" w:sz="6" w:space="0" w:color="334155"/>'
+        '<w:right w:val="single" w:sz="6" w:space="0" w:color="334155"/>'
+        '<w:insideH w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/>'
+        '<w:insideV w:val="single" w:sz="4" w:space="0" w:color="94A3B8"/>'
         '</w:tblBorders>'
-        '<w:tblCellMar><w:top w:w="70" w:type="dxa"/><w:left w:w="100" w:type="dxa"/>'
-        '<w:bottom w:w="70" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar>'
-        '</w:tblPr>'
+    )
+    tbl_pr.append(borders)
+
+
+def shade_cell(cell, hex_fill):
+    cell._tc.get_or_add_tcPr().append(
+        parse_xml(f'<w:shd {nsdecls("w")} w:fill="{hex_fill}"/>')
     )
 
-    def make_row(cells, is_header=False, highlight=False):
-        tr_pr = "<w:trPr><w:tblHeader/></w:trPr>" if is_header else ""
-        tcs = []
+
+def set_cell_margins(cell, top=55, bottom=55, left=90, right=90):
+    tc_pr = cell._tc.get_or_add_tcPr()
+    tc_pr.append(
+        parse_xml(
+            f'<w:tcMar {nsdecls("w")}>'
+            f'<w:top w:w="{top}" w:type="dxa"/>'
+            f'<w:bottom w:w="{bottom}" w:type="dxa"/>'
+            f'<w:left w:w="{left}" w:type="dxa"/>'
+            f'<w:right w:w="{right}" w:type="dxa"/>'
+            '</w:tcMar>'
+        )
+    )
+
+
+def add_table(doc, headers, rows, col_widths_cm, right_align_cols=None, font_size=10):
+    right_align_cols = set(right_align_cols or [])
+    tbl = doc.add_table(rows=1 + len(rows), cols=len(headers))
+    tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+    tbl.autofit = False
+    style_table_borders(tbl)
+
+    def fill_row(row_obj, cells, is_header=False, highlight=False):
+        tr_pr = row_obj._tr.get_or_add_trPr()
+        tr_pr.append(parse_xml(f'<w:cantSplit {nsdecls("w")}/>'))
+        if is_header:
+            tr_pr.append(parse_xml(f'<w:tblHeader {nsdecls("w")}/>'))
         for idx, val in enumerate(cells):
-            shd = '<w:shd w:val="clear" w:color="auto" w:fill="1E3A8A"/>' if is_header else (
-                '<w:shd w:val="clear" w:color="auto" w:fill="EFF6FF"/>' if highlight else ""
+            c = row_obj.cells[idx]
+            c.width = Cm(col_widths_cm[idx])
+            c.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+            set_cell_margins(c)
+            if is_header:
+                shade_cell(c, "E2E8F0")
+            elif highlight:
+                shade_cell(c, "F1F5F9")
+            p = c.paragraphs[0]
+            p.alignment = (
+                WD_ALIGN_PARAGRAPH.CENTER if is_header else (
+                    WD_ALIGN_PARAGRAPH.RIGHT if idx in right_align_cols else WD_ALIGN_PARAGRAPH.LEFT
+                )
             )
-            jc = "center" if is_header else ("right" if idx in right_align_cols else "left")
-            color = "FFFFFF" if is_header else "0F172A"
-            bold = is_header or highlight
-            tcs.append(
-                f'<w:tc><w:tcPr><w:tcW w:w="{col_widths[idx]}" w:type="dxa"/>{shd}<w:vAlign w:val="center"/></w:tcPr>'
-                f'<w:p><w:pPr><w:jc w:val="{jc}"/><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/></w:pPr>'
-                f'<w:r><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>'
-                f'{"<w:b/>" if bold else ""}<w:sz w:val="20"/><w:szCs w:val="20"/><w:color w:val="{color}"/>'
-                f'<w:t xml:space="preserve">{escape(str(val))}</w:t></w:r></w:p></w:tc>'
-            )
-        return f"<w:tr>{tr_pr}{''.join(tcs)}</w:tr>"
+            pf = p.paragraph_format
+            pf.space_before = Pt(0)
+            pf.space_after = Pt(0)
+            pf.line_spacing = 1.1
+            r = p.add_run(str(val))
+            set_run(r, size_pt=font_size, bold=is_header or (highlight and idx == 0))
 
-    tr_xml = [make_row(headers, is_header=True)]
-    for r in rows:
-        is_hl = isinstance(r, tuple)
-        tr_xml.append(make_row(r[0] if is_hl else r, highlight=is_hl))
-    return f'<w:tbl>{tbl_pr}<w:tblGrid>{grid}</w:tblGrid>{"".join(tr_xml)}</w:tbl>' + p("", space_after=60)
+    fill_row(tbl.rows[0], headers, is_header=True)
+    for r_idx, r_data in enumerate(rows):
+        is_hl = isinstance(r_data, tuple)
+        fill_row(tbl.rows[r_idx + 1], r_data[0] if is_hl else r_data, highlight=is_hl)
 
-
-def build_body():
-    parts = []
-    parts.append(p("TÓM TẮT KIỂM CHỨNG 3 CÂU HỎI NGHIÊN CỨU", bold=True, size=30, color="1E3A8A", align="center", space_after=60))
-    parts.append(p("Hệ thống Tích hợp & Kiểm soát Chất lượng Dữ liệu Bán hàng Đa kênh (Ngành Sách)", italic=True, size=22, color="475569", align="center", space_after=160))
-
-    parts.append(p("Nguồn dữ liệu kiểm chứng:", bold=True, size=23, color="1E3A8A", space_after=60))
-    parts.append(bullet("Bộ chuẩn kiểm soát (book-challenge-v1): ", "154 dòng kiểm thử độc lập (biết trước đáp án đúng) để đo chính xác độ khớp và sai số."))
-    parts.append(bullet("Bộ 5 file mẫu mới (sample-data/): ", "266 dòng đơn hàng từ POS, Shopee, Lazada, TikTok Shop + 57 sách chuẩn (đã đối khớp 100% với Ground Truth)."))
-
-    # RQ1
-    parts.append(p("1. RQ1: Hệ thống ánh xạ và chuẩn hóa dữ liệu không đồng nhất hiệu quả ra sao?", bold=True, size=25, color="1E3A8A", space_before=140, space_after=60))
-    parts.append(answer_box("Kết luận nhanh: ", "Đạt 100% ánh xạ cột và chuẩn hóa trên bộ chuẩn (0% sửa sai dữ liệu đúng); nâng điểm chất lượng dữ liệu mẫu từ 59% lên 97.7%."))
-    parts.append(table(
-        ["Tiêu chí đánh giá", "Kết quả", "Giải thích ngắn gọn"],
-        [
-            ["Nhận diện cột từ nhiều file khác cấu trúc", "100% (42/42 cột)", "Tự động gom các file 10–44 cột về cùng 1 bảng chuẩn 38 cột."],
-            ["Chuẩn hóa Mã đơn, Ngày, Kênh, Trạng thái", "100% (154/154)", "Xử lý ngày lệch định dạng, giữ nguyên mã TikTok 18 số, không sửa nhầm (0%)."],
-            ["Phát hiện ngày mơ hồ trên dữ liệu mẫu", "17/266 dòng", "Gắn cờ ngày nhập nhằng (DD/MM vs MM/DD) để tránh ép sai tháng."],
-            (["Điểm chất lượng dữ liệu tổng hợp (5 chiều)", "59% → 97.7%", "Tăng +38.7 điểm % sau khi chuẩn hóa và kiểm tra hợp lệ."], True),
-        ],
-        col_widths=[3200, 1700, 4460],
-        right_align_cols=[1],
-    ))
-
-    # RQ2
-    parts.append(p("2. RQ2: Đối chiếu nhiều tầng (HYBRID) có tốt hơn Exact Matching không?", bold=True, size=25, color="1E3A8A", space_before=120, space_after=60))
-    parts.append(answer_box("Kết luận nhanh: ", "Tốt hơn vượt trội: F1 tăng từ 36.62% lên 96.89% (+60.27 điểm %), không ghép nhầm ca nào (0 lỗi sai)."))
-    parts.append(table(
-        ["Phương pháp", "Khớp đúng (TP)", "Ghép nhầm (FP)", "Bỏ sót (FN)", "Độ chính xác (F1)"],
-        [
-            ["Exact Matching (Chỉ khớp mã)", "26", "0", "90", "36.62%"],
-            ["So tên sách thông thường", "58", "12", "58", "62.37%"],
-            (["HYBRID nhiều tầng (Đề xuất)", "109", "0", "7", "96.89%"], True),
-        ],
-        col_widths=[3160, 1500, 1500, 1400, 1800],
-        right_align_cols=[1, 2, 3, 4],
-    ))
-    parts.append(bullet("Chặn ghép nhầm hoàn toàn: ", "Các quy tắc ngành sách (tập, bìa, ngôn ngữ) loại bỏ toàn bộ 12 lỗi ghép nhầm của so tên thông thường."))
-    parts.append(bullet("Kiểm duyệt HITL & dữ liệu mẫu: ", "7 ca nghi ngờ được người dùng duyệt xong trong 20,75 giây; trên 266 dòng mẫu khớp đúng 255/266 (95.86%) và giữ an toàn 11 dòng Combo không ghép bừa vào sách lẻ."))
-
-    # RQ3
-    parts.append(p("3. RQ3: Kiểm soát chất lượng có giảm sai lệch báo cáo quản trị không?", bold=True, size=25, color="1E3A8A", space_before=120, space_after=60))
-    parts.append(answer_box("Kết luận nhanh: ", "Có: giảm 49.8% sai số báo cáo theo Kênh, giảm 90.2% theo Sản phẩm, và ngăn chặn báo cáo vống +28.19% doanh thu từ đơn hủy/chờ xử lý."))
-    parts.append(table(
-        ["Hạng mục báo cáo", "Trước xử lý", "Sau xử lý", "Hiệu quả đạt được"],
-        [
-            ["Sai số trung bình theo Kênh (MAE)", "395.000 đ", "198.333 đ", "Giảm 49.8% sai lệch"],
-            (["Sai số trung bình theo Sản phẩm (MAE)", "626.912 đ", "61.364 đ", "Giảm 90.2% sai lệch"], True),
-            ["Tổng doanh thu bộ mẫu (266 dòng)", "37.485.412 đ (cộng thô)", "29.240.860 đ (chuẩn)", "Loại 8.244.552 đ đơn hủy/chờ (tránh vống +28.19%)"],
-            ["Đối soát tồn kho & báo cáo", "Không đồng bộ", "Khớp 100%", "Giảm 288 cuốn từ đơn hoàn thành, không âm kho"],
-        ],
-        col_widths=[2900, 1900, 1900, 2660],
-        right_align_cols=[1, 2],
-    ))
-
-    # Verification commands
-    parts.append(p("4. Tái lập kết quả kiểm chứng", bold=True, size=24, color="1E3A8A", space_before=120, space_after=60))
-    parts.append(bullet("Benchmark RQ1–RQ3: ", "node scripts/runChallengeBenchmark.mjs  →  outputs/challenge-benchmark-2026-11-19/summary.md"))
-    parts.append(bullet("Kiểm thử tự động RQ2: ", "npm.cmd test -- --run src/research/__tests__/challengeDataset.test.js  (2/2 passed)"))
-    parts.append(bullet("Đối soát bộ mẫu mới: ", "node scripts/generateGroundTruth.mjs  →  Ground Truth/Ground_Truth_Master_All_Channels.xlsx"))
-
-    return "".join(parts)
-
-
-CONTENT_TYPES_XML = '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
-  <Default Extension="xml" ContentType="application/xml"/>
-  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
-</Types>'''
-
-RELS_XML = '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
-</Relationships>'''
+    spacer = doc.add_paragraph()
+    spacer.paragraph_format.space_before = Pt(0)
+    spacer.paragraph_format.space_after = Pt(3)
 
 
 def main():
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
-    doc_xml = (
-        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-        '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
-        f'<w:body>{build_body()}'
-        '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>'
-        '<w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1200" w:header="708" w:footer="708" w:gutter="0"/>'
-        '</w:sectPr></w:body></w:document>'
+    doc = Document()
+
+    sec = doc.sections[0]
+    sec.page_width = Cm(21.0)
+    sec.page_height = Cm(29.7)
+    sec.top_margin = Cm(2.0)
+    sec.bottom_margin = Cm(2.0)
+    sec.left_margin = Cm(2.2)
+    sec.right_margin = Cm(1.8)
+
+    normal = doc.styles["Normal"]
+    normal.font.name = "Times New Roman"
+    normal.font.size = Pt(12)
+
+    add_para(doc, "ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH", size_pt=11, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=1)
+    add_para(doc, "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN - KHOA HỆ THỐNG THÔNG TIN", size_pt=11, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=6)
+    add_para(doc, "TÓM TẮT KIỂM CHỨNG 3 CÂU HỎI NGHIÊN CỨU KHÓA LUẬN TỐT NGHIỆP", size_pt=14, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=3)
+    add_para(doc, "Đề tài (QĐ 1264/QĐ-ĐHCNTT): Thiết kế và đánh giá hệ thống tích hợp và kiểm soát chất lượng dữ liệu bán hàng đa nguồn", size_pt=11.5, italic=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=2)
+    add_para(doc, "SVTH: Trần Thanh Huy (23520649), Phạm Anh Quốc (23521307) | GVHD: ThS. Tạ Việt Phương", size_pt=11, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=8)
+
+    add_para(doc, "1. Phạm vi và bộ dữ liệu kiểm chứng", size_pt=12.5, bold=True, space_before=4, space_after=3)
+    add_bullet(
+        doc,
+        "Bộ thử thách book-challenge-v1 (dữ liệu tổng hợp có đáp án gốc trước khi chèn nhiễu): ",
+        "Tách rời tuyệt đối theo họ sách giữa 12 họ tập phát triển (77 dòng) và 24 họ cùng 6 sách ngoài danh mục thuộc tập đánh giá (154 dòng, 30 cụm), kèm 2 biên bản duyệt HITL người thật trên giao diện web (hitl-session-2026-12-01.json và hitl-session-2026-12-02-rerun.json)."
     )
-    with zipfile.ZipFile(OUT_PATH, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr("[Content_Types].xml", CONTENT_TYPES_XML)
-        zf.writestr("_rels/.rels", RELS_XML)
-        zf.writestr("word/document.xml", doc_xml.encode("utf-8"))
+    add_bullet(
+        doc,
+        "Bộ 5 tệp mô phỏng đa sàn (sample-data/): ",
+        "Gồm 266 dòng đơn hàng từ Don_Hang_Shopee.xlsx (100 dòng, 44 cột), Don_Hang_TikTok_Shop.xlsx (33 dòng, 38 cột), Don_Hang_Lazada.xlsx (33 dòng, 34 cột), Hoa_Don_Cua_Hang.xlsx (100 dòng, 10 cột) và Danh_Muc_Sach_Chuan.xlsx (57 đầu sách, 9 cột). Các kịch bản lỗi trong Ground Truth/ (405 kịch bản) được rút trích độc lập từ ô Excel thô và quy tắc hợp đồng BR-01..BR-15, không dùng đầu ra của hệ thống để tự chấm chính mình."
+    )
+    add_bullet(
+        doc,
+        "Bộ dữ liệu thử nghiệm bước đầu book-pilot-v1: ",
+        "Gồm 570 dòng dùng để kiểm chứng khả năng vận hành đầu cuối và tính toàn vẹn hợp đồng hạch toán trước khi thiết kế book-challenge-v1."
+    )
+
+    add_para(doc, "2. RQ1: Hiệu quả ánh xạ lược đồ và chuẩn hóa dữ liệu không đồng nhất", size_pt=12.5, bold=True, space_before=6, space_after=3)
+    add_bullet(
+        doc,
+        "Kết luận tổng hợp RQ1: ",
+        "Hệ thống ánh xạ đạt F1 = 100,00% trên toàn bộ cấu trúc cột khai báo (42/42 cột trên book-challenge-v1; 40/40 trường đơn hàng và 8/8 trường Danh mục chuẩn từ các tệp 9 đến 44 cột về cùng lược đồ đích 41 cột sales-contract-v2-2026-10-26) và chuẩn hóa đạt 100,00% với tỷ lệ sửa nhầm giá trị vốn đúng bằng 0,00%."
+    )
+    add_table(
+        doc,
+        ["Hạng mục kiểm chứng RQ1", "Tập dữ liệu", "Kết quả đo được", "Ghi chú kỹ thuật"],
+        [
+            ["Nhận diện và ánh xạ cột đa nguồn", "book-challenge-v1 (3 nguồn)", "F1 = 100,00% (42/42 cột)", "Precision = 100,00%, Recall = 100,00%"],
+            ["Gom cấu trúc về lược đồ đích chuẩn", "5 tệp mẫu (9 đến 44 cột)", "41 cột đích (khớp 100%)", "Ánh xạ 12 trường Shopee, 11 TikTok, 10 Lazada, 7 POS, 8 Danh mục"],
+            ["Chuẩn hóa Mã đơn, Ngày ISO, Kênh, Trạng thái", "book-challenge-v1 (154 dòng)", "100,00% (154/154 dòng)", "Tỷ lệ sửa nhầm ô vốn đúng = 0,00% (0 ca); giữ rỗng ngày sai lịch 31/02/2026"],
+            ["Bảo toàn định danh dài và phát hiện ngày mơ hồ", "5 tệp mẫu (266 dòng)", "17/266 ngày mơ hồ; 0 mất số", "Giữ nguyên chuỗi 18 chữ số TikTok vượt 53-bit; gắn cờ DD/MM so với MM/DD"],
+        ],
+        [4.5, 3.5, 3.6, 5.4],
+    )
+
+    add_para(doc, "3. RQ2: Hiệu quả đối chiếu thực thể nhiều tầng, ràng buộc sách và HITL", size_pt=12.5, bold=True, space_before=6, space_after=3)
+    add_bullet(
+        doc,
+        "Kết luận tổng hợp RQ2: ",
+        "Cấu hình HYBRID đạt F1 = 96,89% (Precision = 100,00%, Recall = 93,97%, FP = 0) trước duyệt HITL và đạt F1 = 99,14% sau phiên duyệt HITL 7 đề xuất, vượt trội có ý nghĩa thống kê so với đối chiếu mã chính xác (+60,27 điểm phần trăm, khoảng tin cậy Bootstrap 95% [58,00; 62,32]) và so khớp tên sách đơn lẻ (+34,52 điểm phần trăm, 95% CI [29,98; 39,20])."
+    )
+    add_table(
+        doc,
+        ["Cấu hình trên evaluation (154 dòng)", "TP", "FP", "FN", "TN", "Precision", "Recall", "F1", "Hàng đợi duyệt"],
+        [
+            ["EXACT_GUARDED (chỉ khớp mã chuẩn)", "26", "0", "90", "38", "100,00%", "22,41%", "36,62%", "0"],
+            ["TFIDF_DEV_TUNED (chỉnh ngưỡng trên dev)", "25", "16", "91", "22", "60,98%", "21,55%", "31,85%", "54"],
+            ["TOKEN_TITLE_ONLY (so tên không guard)", "58", "12", "58", "26", "82,86%", "50,00%", "62,37%", "26"],
+            ["TOKEN_GUARDED (so tên có Book Guards)", "57", "0", "59", "38", "100,00%", "49,14%", "65,90%", "7"],
+            ["HYBRID_NO_CROSSWALK (bỏ tầng Crosswalk)", "57", "0", "59", "38", "100,00%", "49,14%", "65,90%", "7"],
+            ["HYBRID_NO_BOOK_GUARDS (bỏ luật sách)", "109", "12", "7", "26", "90,08%", "93,97%", "91,98%", "27"],
+            ["HYBRID_NO_MARGIN (bỏ ngưỡng cách biệt)", "111", "1", "5", "38", "99,11%", "95,69%", "97,37%", "4"],
+            (["HYBRID đề xuất (trước duyệt HITL)", "109", "0", "7", "38", "100,00%", "93,97%", "96,89%", "7"], True),
+            (["HYBRID đề xuất (sau duyệt HITL)", "115", "1", "1", "38", "99,14%", "99,14%", "99,14%", "0"], True),
+        ],
+        [5.2, 0.9, 0.9, 0.9, 0.9, 1.8, 1.7, 1.7, 3.0],
+        right_align_cols=[1, 2, 3, 4, 5, 6, 7, 8],
+        font_size=9.5,
+    )
+    add_bullet(
+        doc,
+        "Đóng góp từng thành phần và kiểm định Bootstrap (30 cụm, 1.000 lần lặp): ",
+        "Bỏ bảng quy đổi Crosswalk làm F1 giảm 30,99 điểm phần trăm; bỏ bộ ràng buộc ngành sách (tập, kiểu bìa, ngôn ngữ, Combo) phát sinh 12 lỗi ghép sai (Precision giảm còn 90,08%); bỏ ngưỡng cách biệt giữa 2 ứng viên đứng đầu phát sinh 1 lỗi ghép sai."
+    )
+    add_bullet(
+        doc,
+        "Vận hành hậu kiểm HITL và kiểm chứng trên 266 dòng mẫu: ",
+        "Phiên duyệt 7 đề xuất hoàn tất trong 47,33 giây (trung bình 6,76 giây/ca) ở phiên đầu và 20,75 giây (2,96 giây/ca) ở phiên lặp lại, giữ nguyên 38 dòng ngoài danh mục không ép ghép. Trên bộ 5 tệp mẫu 266 dòng, hệ thống liên kết chính xác 255/266 dòng (95,86%) ở Tầng 1 và giữ an toàn 11 dòng Combo ở trạng thái UNRESOLVED vì danh mục chuẩn chỉ quản lý sách lẻ."
+    )
+
+    add_para(doc, "4. RQ3: Tác động kiểm soát chất lượng đa chiều đến báo cáo quản trị và tồn kho", size_pt=12.5, bold=True, space_before=6, space_after=3)
+    add_bullet(
+        doc,
+        "Kết luận tổng hợp RQ3: ",
+        "Trên book-challenge-v1, sai số tuyệt đối trung bình (MAE) giảm 49,8% ở báo cáo theo kênh và giảm 90,2% ở báo cáo theo sản phẩm trước HITL, tiếp tục giảm xuống còn 23.787,88 đồng sau HITL (tổng giảm 96,2%). Trên 266 dòng mẫu đa sàn, Bảng điểm chất lượng đầu ra 5 chiều tăng từ 59,0% lên 97,7% (+38,7 điểm phần trăm), kiểm toán chặt giá trị bán đủ điều kiện và đối soát giảm 288 cuốn tồn kho."
+    )
+    add_table(
+        doc,
+        ["Phép kiểm chứng báo cáo quản trị (book-challenge-v1)", "MAE trước xử lý", "MAE sau xử lý (trước HITL)", "Sau duyệt HITL"],
+        [
+            ["Báo cáo theo Kênh (Bao_Cao_Kenh, 3 kênh)", "395.000,00 đồng", "198.333,33 đồng (-49,8%)", "198.333,33 đồng (-49,8%)"],
+            (["Báo cáo theo Sản phẩm (Bao_Cao_San_Pham, 33 nhóm)", "626.911,76 đồng", "61.363,64 đồng (-90,2%)", "23.787,88 đồng (-96,2%)"], True),
+            ["Báo cáo theo Tháng (tách bảo thủ ngày lỗi 31/02/2026)", "Không xác định", "477.500,00 đồng (bảo thủ)", "477.500,00 đồng (bảo thủ)"],
+            ["Sai lệch đối soát hợp đồng trên dữ liệu quan sát", "Không áp dụng", "0 đồng (khớp 100%)", "0 đồng (khớp 100%)"],
+        ],
+        [6.1, 3.2, 3.9, 3.8],
+        right_align_cols=[1, 2, 3],
+        font_size=9.5,
+    )
+    add_table(
+        doc,
+        ["Chỉ tiêu kiểm toán trên bộ 5 tệp mẫu (266 dòng)", "Cơ sở thô", "Sau xử lý hệ thống", "Giải trình cân đối và kiểm soát"],
+        [
+            (["Bảng điểm chất lượng đầu ra 5 chiều (DQ Scorecard)", "59,0%", "97,7% (+38,7 điểm %)", "Q_val 100%, Q_temp 93,6%, Q_sem 100%, Q_uniq 100%, Q_ready 94,8%"], True),
+            ["Phân rã cảnh báo chất lượng (3 nhóm xử lý)", "Không áp dụng", "608 lượt trên 260 dòng", "233 Đã tự sửa, 1 Cần bạn xem (nghi trùng khóa yếu POS), 374 Đã gắn cờ"],
+            ["Giá trị bán đủ điều kiện (khớp 3 chiều báo cáo)", "37.485.412 đồng", "29.240.860 đồng", "Loại 8.244.552 đồng (21,99% giá trị thô; tránh báo cáo vống +28,19%), gồm 6.139.112 đồng hủy/hoàn (35 dòng) và 2.105.440 đồng chờ trạng thái (14 dòng)"],
+            ["Tách khoản chưa phân bổ sản phẩm và kỳ tháng", "Trộn lẫn", "1.509.400 đồng SP; 2.114.756 đồng kỳ", "Tách riêng 11 dòng Combo và 17 dòng ngày mơ hồ; tổng 3 báo cáo cùng bằng 29.240.860 đồng"],
+            ["Đối soát đề xuất tồn kho (từ mốc tồn đầu kỳ)", "Chưa đối soát", "Giảm 288 cuốn; 0 âm kho", "Chỉ trừ đơn Hoàn thành đủ căn cứ ngày; giữ chờ đối soát 58 dòng thiếu chứng từ hoặc ngày mơ hồ"],
+        ],
+        [4.5, 2.5, 3.5, 6.5],
+        right_align_cols=[1, 2],
+        font_size=9.5,
+    )
+
+    add_para(doc, "5. Lệnh tái lập và xác minh toàn bộ kết quả", size_pt=12.5, bold=True, space_before=4, space_after=3)
+    add_bullet(doc, "Kiểm thử tự động và phân tích tĩnh: ", "npx vitest run (20/20 tệp, 250/250 ca kiểm thử đạt) và npm run lint (0 cảnh báo, 0 lỗi trên 93 tệp nguồn).")
+    add_bullet(doc, "Thực nghiệm chuẩn book-challenge-v1 (RQ1, RQ2, RQ3): ", "npm run evaluate:challenge (tạo outputs/challenge-benchmark-2026-11-19/summary.md).")
+    add_bullet(doc, "Kiểm toán bộ 5 tệp mẫu và Ground Truth độc lập: ", "node scripts/verifyHuyPipeline.mjs và npm run audit:gt (405 kịch bản độc lập trên 266 dòng, 0 tự chấm).")
+
+    doc.save(OUT_PATH)
     print(f"Updated {OUT_PATH} ({os.path.getsize(OUT_PATH)} bytes)")
 
 

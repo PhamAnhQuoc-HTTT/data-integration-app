@@ -13,7 +13,9 @@ import XLSX from 'xlsx';
 import { compareIndependentReviews, computeInterAnnotatorAgreement } from '../src/research/reviewPackets.js';
 
 const GT_DIR = 'outputs/paper-gt-2026-10-28';
-const MASTER_PATH = 'sample-data/Danh_Muc_Sach_Master.xlsx';
+const MASTER_PATH = fs.existsSync('sample-data/Danh_Muc_Sach_Chuan.xlsx')
+  ? 'sample-data/Danh_Muc_Sach_Chuan.xlsx'
+  : 'sample-data/Danh_Muc_Sach_Master.xlsx';
 const REVIEWER_FILES = {
   A: {
     json: path.join(GT_DIR, 'reviewer-A.json'),
@@ -114,7 +116,7 @@ function buildInstructionSheet() {
     [''],
     ['1. Mục đích của 2 file Excel này là gì?'],
     ['   - Hệ thống nghiên cứu yêu cầu 2 thành viên (Phạm Anh Quốc và Trần Thanh Huy) đánh giá ĐỘC LẬP 266 dòng đơn hàng đối chiếu với Danh mục chuẩn 57 sách.'],
-    ['   - Kết quả của 2 người được dùng để đo Hệ số đồng thuận Cohen\'s kappa và tạo Ground Truth chuẩn (approvedLabels = 266) cho Chương 5, tuyệt đối không lấy kết quả tự động của web để làm nhãn đúng.'],
+    ['   - Kết quả của 2 người được dùng để đo tỷ lệ đồng thuận (Percent Agreement kèm khoảng tin cậy Wilson 95%) và tạo Ground Truth chuẩn (approvedLabels = 266) cho Chương 5, tuyệt đối không lấy kết quả tự động của web để làm nhãn đúng.'],
     ['   - Hai file Excel này chuyển toàn bộ dữ liệu từ reviewer-A.json và reviewer-B.json sang dạng bảng trực quan để dễ tra cứu, lọc và điền nhãn.'],
     [''],
     ['2. Nguyên tắc làm việc độc lập (Blind Annotation):'],
@@ -138,7 +140,7 @@ function buildInstructionSheet() {
     ['   - Chạy lần lượt 2 lệnh tại thư mục data-integration-app:'],
     ['       npm run gt:import-excel'],
     ['       npm run gt:compare'],
-    ['   - Hệ thống sẽ tự động cập nhật reviewer-A.json / reviewer-B.json, tính Cohen\'s kappa và xuất danh sách các ca 2 bạn chọn khác nhau để họp phân xử.'],
+    ['   - Hệ thống sẽ tự động cập nhật reviewer-A.json / reviewer-B.json, tính tỷ lệ đồng thuận liên người đánh giá và xuất danh sách các ca 2 bạn chọn khác nhau để họp phân xử.'],
   ]);
 }
 

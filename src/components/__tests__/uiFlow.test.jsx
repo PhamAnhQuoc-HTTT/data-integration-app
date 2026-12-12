@@ -205,9 +205,9 @@ describe('Upload batch and safe reset', () => {
 });
 
 describe('Ten-source UI and exported results', () => {
-  it.skipIf(!fs.existsSync('sample-data/Danh_Muc_Sach_Master.xlsx'))('keeps the Huy dataset totals when its four order exports are split into ten workbooks', async () => {
+  it.skipIf(!fs.existsSync('sample-data/Danh_Muc_Sach_Chuan.xlsx'))('keeps the Huy dataset totals when its four order exports are split into ten workbooks', async () => {
     await render(<App />);
-    const sourceNames = fs.readdirSync('sample-data').filter(name => name.startsWith('Don_Hang_') && name.endsWith('.xlsx'));
+    const sourceNames = ['Don_Hang_Lazada.xlsx', 'Don_Hang_Shopee.xlsx', 'Don_Hang_TikTok_Shop.xlsx', 'Hoa_Don_Cua_Hang.xlsx'];
     const splitFiles = sourceNames.flatMap(name => {
       const workbook = XLSX.read(fs.readFileSync('sample-data/' + name), { type: 'buffer', cellDates: true });
       const [headers, ...rows] = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]], { header: 1, defval: '' });
@@ -225,7 +225,7 @@ describe('Ten-source UI and exported results', () => {
     expect(splitFiles).toHaveLength(10);
     await uploadBatch(splitFiles);
     expect(document.body.textContent).toContain('10/10 tệp');
-    const bytes = fs.readFileSync('sample-data/Danh_Muc_Sach_Master.xlsx');
+    const bytes = fs.readFileSync('sample-data/Danh_Muc_Sach_Chuan.xlsx');
     const master = new File([], 'Master.xlsx');
     Object.defineProperty(master, 'arrayBuffer', { value: async () => Uint8Array.from(bytes).buffer });
     await act(async () => {
@@ -241,9 +241,9 @@ describe('Ten-source UI and exported results', () => {
     expect(result.stats.matchedCount).toBe(255);
     expect(result.pendingConfirmations.filter(row => row.matchStatus === 'NEEDS_CONFIRMATION')).toHaveLength(0);
     expect(result.integrated.filter(row => row.matchStatus === 'UNRESOLVED')).toHaveLength(11);
-    expect(result.revenueTotal).toBe(26644760);
-    expect(result.businessReports.unallocatedProduct).toBe(1281700);
-    expect(result.businessReports.unallocatedPeriod).toBe(3115196);
+    expect(result.revenueTotal).toBe(29240860);
+    expect(result.businessReports.unallocatedProduct).toBe(1509400);
+    expect(result.businessReports.unallocatedPeriod).toBe(2114756);
     vi.mocked(XLSX.writeFile).mockClear();
     await click(button('Xuất Excel'));
     const workbook = vi.mocked(XLSX.writeFile).mock.calls[0][0];
@@ -254,14 +254,14 @@ describe('Ten-source UI and exported results', () => {
     expect(rows.slice(1).map(row => row[1])).toEqual(result.integrated.map(row => row.ma_don));
     expect(new Set(rows.slice(1).map(row => row[0])).size).toBe(10);
     for (const [sheet, column] of [['Bao_Cao_Kenh', 1], ['Bao_Cao_San_Pham', 3], ['Bao_Cao_Thang', 1]]) {
-      expect(XLSX.utils.sheet_to_json(reread.Sheets[sheet], { header: 1 }).slice(1).reduce((sum, row) => sum + Number(row[column]), 0)).toBe(26644760);
+      expect(XLSX.utils.sheet_to_json(reread.Sheets[sheet], { header: 1 }).slice(1).reduce((sum, row) => sum + Number(row[column]), 0)).toBe(29240860);
     }
     await click(button('Tồn kho master'));
     await act(async () => {
       const select = document.querySelector('select[aria-label="Cột tồn đầu kỳ trong master"]');
       select.value = '8'; select.dispatchEvent(new Event('change', { bubbles: true }));
     });
-    expect(document.body.textContent).toContain('SL giảm: 271');
+    expect(document.body.textContent).toContain('SL giảm: 288');
     expect(document.querySelectorAll('tbody tr')).toHaveLength(57);
   });
   it('processes ten files plus a separate catalog/crosswalk and preserves rows, IDs and totals in Excel and CSV', async () => {
@@ -326,12 +326,12 @@ describe('Ten-source UI and exported results', () => {
 });
 
 describe('Inventory UI', () => {
-  it.skipIf(!fs.existsSync('sample-data/new/Danh_Muc_Sach_Master_Chuan_Hoa_inventory.xlsx'))('runs the current five Huy workbooks through upload, linking, reporting and inventory export preparation', async () => {
+  it.skipIf(!fs.existsSync('sample-data/Danh_Muc_Sach_Chuan.xlsx'))('runs the current five Huy workbooks through upload, linking, reporting and inventory export preparation', async () => {
     await render(<App />);
-    const files = fs.readdirSync('sample-data/new').filter(name => name.startsWith('Don_Hang_') && name.endsWith('_final.xlsx'));
+    const files = ['Don_Hang_Lazada.xlsx', 'Don_Hang_Shopee.xlsx', 'Don_Hang_TikTok_Shop.xlsx', 'Hoa_Don_Cua_Hang.xlsx'];
     expect(files).toHaveLength(4);
     const workbookFile = name => {
-      const bytes = fs.readFileSync('sample-data/new/' + name);
+      const bytes = fs.readFileSync('sample-data/' + name);
       const buffer = new ArrayBuffer(bytes.length);
       new Uint8Array(buffer).set(bytes);
       const file = new File([], name);
@@ -341,7 +341,7 @@ describe('Inventory UI', () => {
     await uploadBatch(files.map(workbookFile));
     const input = document.getElementById('bsi-file-catalog');
     await act(async () => {
-      Object.defineProperty(input, 'files', { configurable: true, value: [workbookFile('Danh_Muc_Sach_Master_Chuan_Hoa_inventory.xlsx')] });
+      Object.defineProperty(input, 'files', { configurable: true, value: [workbookFile('Danh_Muc_Sach_Chuan.xlsx')] });
       input.dispatchEvent(new Event('change', { bubbles: true }));
     });
     await click(button('Bắt đầu'));
@@ -351,13 +351,14 @@ describe('Inventory UI', () => {
     expect(document.body.textContent).toContain('0 dòng cần duyệt');
     expect(document.body.textContent).toContain('11 dòng chưa có liên kết');
     await click(button('Báo Cáo Học Thuật'));
-    expect(document.body.textContent).toContain('26.644.760');
+    expect(document.body.textContent).toContain('29.240.860');
     await click(button('Tồn kho master'));
     const select = document.querySelector('select[aria-label="Cột tồn đầu kỳ trong master"]');
     // SL has no unambiguous stock meaning until the user selects it in a master.
     expect(select.value).toBe('-1');
     await act(async () => { select.value = '8'; select.dispatchEvent(new Event('change', { bubbles: true })); });
     expect(document.body.textContent).not.toContain('Cột tồn kho không được');
+    expect(document.body.textContent).toContain('SL giảm: 288');
     expect(document.querySelectorAll('tbody tr')).toHaveLength(57);
     expect(button('Xuất master &').disabled).toBe(true);
     await click(document.querySelector('input[type="checkbox"]'));

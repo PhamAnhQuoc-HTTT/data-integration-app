@@ -3,15 +3,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-export const sourceDir = path.resolve('sample-data/new');
+export const sourceDir = path.resolve('sample-data');
 export const auditDir = path.resolve('outputs/audit-huy-2026-10-10');
 // Explicit column semantics for this dataset, not inferred from the application's mapper.
 export const schemas = {
-  'Danh_Muc_Sach_Master_Chuan_Hoa_inventory.xlsx': { id: 'ISBN-13', title: 'Tên sản phẩm', publisher: 'NXB cấp phép', supplierId: 'Mã NCC chuẩn', supplier: 'Tên NCC / Đơn vị phát hành', listPrice: 'Giá bìa' },
-  'Don_Hang_Lazada_final.xlsx': { channel: 'Lazada', order: 'orderNumber', id: 'sellerSku', title: 'itemName', qty: 'Qty', amount: 'itemSubtotal', date: 'createTime', status: 'status', variant: 'variation', supplier: 'Vendor' },
-  'Don_Hang_POS_final.xlsx': { channel: 'POS', order: 'Invoice ID', id: 'Item Code', title: 'Item Name', qty: 'Quantity', price: 'Unit Price', date: 'Sale Date', status: 'Status' },
-  'Don_Hang_Shopee_final.xlsx': { channel: 'Shopee', order: 'Mã đơn hàng', id: 'SKU sản phẩm', title: 'Tên Sản phẩm', qty: 'Số lượng', price: 'Giá ưu đãi', date: 'Thời gian đặt hàng', status: 'Trạng thái đơn hàng', refund: 'Trạng thái Trả hàng/Hoàn tiền', variant: 'Tên phân loại hàng', publisher: 'Publisher' },
-  'Don_Hang_TikTok_Shop_final.xlsx': { channel: 'TikTok Shop', order: 'Order ID', id: 'Seller SKU', title: 'Product Name', qty: 'Quantity', amount: 'SKU Subtotal After Discount', date: 'Created Time', status: 'Order Status', refund: 'Cancelation/Return Status', variant: 'Variation', publisher: 'Publisher' },
+  'Danh_Muc_Sach_Chuan.xlsx': { id: 'ISBN-13', title: 'Tên sản phẩm', publisher: 'NXB cấp phép', supplierId: 'Mã NCC chuẩn', supplier: 'Tên NCC / Đơn vị phát hành', listPrice: 'Giá bìa' },
+  'Don_Hang_Lazada.xlsx': { channel: 'Lazada', order: 'orderNumber', id: 'sellerSku', title: 'itemName', qty: 'Qty', amount: 'itemSubtotal', date: 'createTime', status: 'status', variant: 'variation', supplier: 'Vendor' },
+  'Hoa_Don_Cua_Hang.xlsx': { channel: 'POS', order: 'Invoice ID', id: 'Item Code', title: 'Item Name', qty: 'Quantity', price: 'Unit Price', date: 'Sale Date', status: 'Status' },
+  'Don_Hang_Shopee.xlsx': { channel: 'Shopee', order: 'Mã đơn hàng', id: 'SKU sản phẩm', title: 'Tên Sản phẩm', qty: 'Số lượng', price: 'Giá ưu đãi', date: 'Thời gian đặt hàng', status: 'Trạng thái đơn hàng', refund: 'Trạng thái Trả hàng/Hoàn tiền', variant: 'Tên phân loại hàng', publisher: 'Publisher' },
+  'Don_Hang_TikTok_Shop.xlsx': { channel: 'TikTok Shop', order: 'Order ID', id: 'Seller SKU', title: 'Product Name', qty: 'Quantity', amount: 'SKU Subtotal After Discount', date: 'Created Time', status: 'Order Status', refund: 'Cancelation/Return Status', variant: 'Variation', publisher: 'Publisher' },
 };
 export const cleanId = value => String(value ?? '').replace(/[\s-]/g, '').toUpperCase() || null;
 const text = value => String(value ?? '').normalize('NFC').trim().replace(/\s+/g, ' ') || null;
@@ -36,7 +36,7 @@ export function dateOracle(value) {
   else if ((match = raw.match(/^ngày (\d+) tháng (\d+) năm (\d+)/))) [, d, m, y] = match.map(Number);
   else if ((match = raw.match(/^(\d{1,2})([/.-])(\d{1,2})\2(\d{4})/))) {
     d = Number(match[1]); m = Number(match[3]); y = Number(match[4]);
-    ambiguous = match[2] === '/' && d <= 12 && m <= 12 && d !== m;
+    ambiguous = (match[2] === '/' || match[2] === '-') && d <= 12 && m <= 12 && d !== m;
     // Independent contract: DD/MM by default, unambiguous MM/DD only if second part > 12.
     if (match[2] === '/' && m > 12) [d, m] = [m, d];
   }
@@ -158,17 +158,94 @@ export function diagnoseSources(files, expected) {
     unlinkedIncludedValue:expected.rows.filter(r=>!r.catalogId&&r.disposition==='INCLUDED').reduce((s,r)=>s+r.lineAmount,0),
   };
 }
-export function readSources() {
-  const originals = {
-    'Danh_Muc_Sach_Master_Chuan_Hoa_inventory.xlsx': 'Danh_Muc_Sach_Master.xlsx',
-    'Don_Hang_Lazada_final.xlsx': 'Don_Hang_Lazada.xlsx',
-    'Don_Hang_POS_final.xlsx': 'Don_Hang_POS.xlsx',
-    'Don_Hang_Shopee_final.xlsx': 'Don_Hang_Shopee.xlsx',
-    'Don_Hang_TikTok_Shop_final.xlsx': 'Don_Hang_TikTok_Shop.xlsx',
+export function isValidIsbn13(code) {
+  const digits = String(code ?? '').replace(/[\s-]/g, '');
+  if (!/^\d{13}$/.test(digits)) return false;
+  let sum = 0;
+  for (let i = 0; i < 12; i++) sum += Number(digits[i]) * (i % 2 === 0 ? 1 : 3);
+  return (10 - (sum % 10)) % 10 === Number(digits[12]);
+}
+
+export function extractIndependentScenarios(files, expected, diagnosis) {
+  const channelByFile = Object.fromEntries(
+    Object.entries(schemas).filter(([, s]) => s.channel).map(([fn, s]) => [fn, s.channel])
+  );
+  const catalogById = new Map(expected.catalog.map(c => [c.id, c]));
+  const orderCounts = new Map();
+  for (const r of expected.rows) {
+    const ch = channelByFile[r.fileName];
+    const key = `${ch}::${r.order}`;
+    orderCounts.set(key, (orderCounts.get(key) || 0) + 1);
+  }
+  const dupSet = new Set();
+  for (const d of diagnosis.duplicateSignatures) {
+    dupSet.add(`${d.fileName}:${d.firstRow}`);
+    dupSet.add(`${d.fileName}:${d.sourceRow}`);
+  }
+  const annotations = [];
+  const seen = new Set();
+  const pushAnn = (kenh, sourceFile, maDon, sourceRow, code, category, detail) => {
+    const k = `${kenh}::${maDon}::${sourceRow}::${code}`;
+    if (seen.has(k)) return;
+    seen.add(k);
+    annotations.push({ kenh, sourceFile, maDon: String(maDon), sourceRow, code, category, detail });
   };
-  return Object.keys(originals).sort().map(fileName => {
-    const originalPath = path.join(sourceDir, fileName);
-    const resolvedPath = fs.existsSync(originalPath) ? originalPath : path.resolve('sample-data', originals[fileName]);
+  for (const r of expected.rows) {
+    const ch = channelByFile[r.fileName];
+    if (/^\d{16,}$/.test(r.order) && !Number.isSafeInteger(Number(r.order))) {
+      pushAnn(ch, r.fileName, r.order, r.sourceRow, 'unsafe_numeric_order_id',
+        'Mã đơn dài vượt 53-bit IEEE 754',
+        `Mã đơn ${r.order} (${r.order.length} chữ số) phải giữ dạng chuỗi văn bản để tránh mất chữ số cuối`);
+    }
+    if ((orderCounts.get(`${ch}::${r.order}`) || 0) > 1) {
+      pushAnn(ch, r.fileName, r.order, r.sourceRow, 'duplicate_order_id',
+        'Đơn nhiều dòng / lặp mã đơn',
+        `Mã đơn xuất hiện ${orderCounts.get(`${ch}::${r.order}`)} dòng trong nguồn ${ch}`);
+    }
+    if (dupSet.has(`${r.fileName}:${r.sourceRow}`)) {
+      pushAnn(ch, r.fileName, r.order, r.sourceRow, 'possible_duplicate',
+        'Nghi trùng lặp khóa yếu',
+        'Trùng chữ ký (Mã đơn, Sản phẩm, Ngày, SL, Đơn giá, Trạng thái) khi thiếu khóa dòng mạnh');
+    }
+    if (r.expectedMatchStatus === 'UNRESOLVED') {
+      pushAnn(ch, r.fileName, r.order, r.sourceRow, 'combo_variant_unresolved',
+        'Biến thể Combo chưa liên kết',
+        'Biến thể Combo không tương thích danh mục sách lẻ; giữ UNRESOLVED theo quy tắc hợp đồng');
+    }
+    if (r.disposition === 'CANCELLED' || r.disposition === 'UNCONFIRMED_STATUS') {
+      pushAnn(ch, r.fileName, r.order, r.sourceRow, 'special_order_status',
+        'Nghiệp vụ trạng thái đơn hàng',
+        `Trạng thái "${r.status}" (${r.disposition}), không cộng vào giá trị bán đủ điều kiện`);
+    }
+    if (r.ambiguousDate) {
+      pushAnn(ch, r.fileName, r.order, r.sourceRow, 'ambiguous_date',
+        'Ngày mơ hồ định dạng DD/MM vs MM/DD',
+        `Ngày nguồn "${r.rawDate}" có ngày <= 12 và tháng <= 12, khác nhau`);
+    }
+    if (r.id && /^\d{13}$/.test(r.id) && !isValidIsbn13(r.id)) {
+      pushAnn(ch, r.fileName, r.order, r.sourceRow, 'invalid_isbn_checksum',
+        'Mã định danh sai checksum',
+        `ISBN-13 "${r.id}" không thỏa mãn chữ số kiểm tra mod-10`);
+    }
+    const cat = r.catalogId ? catalogById.get(r.catalogId) : null;
+    const listPrice = cat ? numeric(cat.listPrice) : null;
+    if (r.price === 0) {
+      pushAnn(ch, r.fileName, r.order, r.sourceRow, 'price_anomaly',
+        'Bất thường giá bán (0 đồng)',
+        listPrice ? `Đơn giá 0 đ so với giá bìa ${listPrice.toLocaleString('en-US')} đ` : 'Đơn giá bằng 0');
+    } else if (listPrice > 0 && r.price !== null && Math.abs(r.price - listPrice) / listPrice > 0.3) {
+      const pct = Math.round(((r.price - listPrice) / listPrice) * 100);
+      pushAnn(ch, r.fileName, r.order, r.sourceRow, 'price_anomaly',
+        'Chênh lệch giá so với giá bìa',
+        `Giá bán ${r.price.toLocaleString('en-US')} đ lệch ${pct > 0 ? '+' : ''}${pct}% so với giá bìa ${listPrice.toLocaleString('en-US')} đ`);
+    }
+  }
+  return annotations;
+}
+
+export function readSources(customDir = sourceDir) {
+  return Object.keys(schemas).sort().map(fileName => {
+    const resolvedPath = path.resolve(customDir, fileName);
     const data = fs.readFileSync(resolvedPath);
     const wb = XLSX.read(data, { type: 'buffer', cellDates: false });
     const sheet = wb.Sheets[wb.SheetNames[0]];

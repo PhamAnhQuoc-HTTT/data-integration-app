@@ -2,49 +2,49 @@
   "policyVersion": "sales-contract-v2-2026-10-26",
   "sourceHashes": [
     {
-      "file": "Danh_Muc_Sach_Master_Chuan_Hoa_inventory.xlsx",
-      "sha256": "3a88336cd353a29573950e2bb37401072615c0c39385c908765ccb3b42f72d86"
+      "file": "Danh_Muc_Sach_Chuan.xlsx",
+      "sha256": "91f6383f47ca9addd0d63bb74c1a5dd4fdb038e3683d982d25e1c09716e11b7c"
     },
     {
-      "file": "Don_Hang_Lazada_final.xlsx",
-      "sha256": "619350a798e7e27fbd1b98c62e25bc20b2d4a706169b02073422787bfc42872c"
+      "file": "Don_Hang_Lazada.xlsx",
+      "sha256": "1d122bd08effeda1e439999962b7e585a67c18be8b82042261b659348d214f83"
     },
     {
-      "file": "Don_Hang_POS_final.xlsx",
-      "sha256": "0ad6e7739af0697a415f53271e26d249c3ea125d4cef8c71d22e015e9c4f3288"
+      "file": "Don_Hang_Shopee.xlsx",
+      "sha256": "0b16019970cae9c972dd791e861dfc9e56d34f2acfa1c99a03650cb0be41a0de"
     },
     {
-      "file": "Don_Hang_Shopee_final.xlsx",
-      "sha256": "2b20ea3065d995059ecb566c434127e674a55bcf32d7fd4bb791bf7a08f18fec"
+      "file": "Don_Hang_TikTok_Shop.xlsx",
+      "sha256": "5cc87ad3d7479025811185659ee1640714d232432bfff755529404ff45dff206"
     },
     {
-      "file": "Don_Hang_TikTok_Shop_final.xlsx",
-      "sha256": "62d67b3dfedeaa2f57116c0e16d2411157810f0f5bb9cf2d235f462d9c9551cb"
+      "file": "Hoa_Don_Cua_Hang.xlsx",
+      "sha256": "8c3d2e19cf214bdda595960c617ed3d887200432b0c4c5e89d4e80fe4d1531d3"
     }
   ],
   "rows": 266,
   "linked": 255,
   "pending": 0,
   "unlinked": 11,
-  "revenueTotal": 26644760,
+  "revenueTotal": 29240860,
   "businessReports": {
-    "total": 26644760,
+    "total": 29240860,
     "byChannel": [
       {
         "channel": "Lazada",
-        "amount": 3380120
+        "amount": 4279440
+      },
+      {
+        "channel": "Shopee",
+        "amount": 11985852
+      },
+      {
+        "channel": "TikTok Shop",
+        "amount": 3954469
       },
       {
         "channel": "POS",
         "amount": 9021099
-      },
-      {
-        "channel": "Shopee",
-        "amount": 10689572
-      },
-      {
-        "channel": "TikTok Shop",
-        "amount": 3553969
       }
     ],
     "byProduct": [
@@ -52,7 +52,7 @@
         "canonicalEntityId": "ID:9786041200186",
         "title": "Cà Phê Cùng Tony (Bản thường)",
         "quantity": 10,
-        "amount": 572400
+        "amount": 829360
       },
       {
         "canonicalEntityId": "ID:9786043950557",
@@ -64,13 +64,13 @@
         "canonicalEntityId": "ID:9786043950458",
         "title": "Re:Zero - Bắt Đầu Lại Ở Thế Giới Khác - Tập 1 (Bản thường)",
         "quantity": 6,
-        "amount": 364160
+        "amount": 565760
       },
       {
         "canonicalEntityId": "ID:9786047200285",
         "title": "Quốc Gia Khởi Nghiệp (Bản thường)",
-        "quantity": 3,
-        "amount": 290400
+        "quantity": 4,
+        "amount": 341000
       },
       {
         "canonicalEntityId": "ID:9786045200322",
@@ -88,7 +88,7 @@
         "canonicalEntityId": "ID:9786045200261",
         "title": "Vợ Nhặt (Bản thường)",
         "quantity": 13,
-        "amount": 889200
+        "amount": 1007640
       },
       {
         "canonicalEntityId": "ID:9786041200155",
@@ -100,7 +100,7 @@
         "canonicalEntityId": "ID:9786042005269",
         "title": "Spy x Family - Tập 1 (Bản thường)",
         "quantity": 16,
-        "amount": 1089140
+        "amount": 1146740
       },
       {
         "canonicalEntityId": "ID:9786042001995",
@@ -129,14 +129,14 @@
       {
         "canonicalEntityId": "ID:9786045200537",
         "title": "Tắt Đèn (Bản thường)",
-        "quantity": 13,
-        "amount": 973300
+        "quantity": 14,
+        "amount": 1052420
       },
       {
         "canonicalEntityId": "ID:9786045200315",
         "title": "Điểm Đến Của Cuộc Đời (Bản thường)",
         "quantity": 9,
-        "amount": 803240
+        "amount": 976040
       },
       {
         "canonicalEntityId": "ID:9786043950410",
@@ -154,7 +154,7 @@
         "canonicalEntityId": "ID:9786045200353",
         "title": "Bài Học Diệu Kỳ Từ Cây Táo (Bản thường)",
         "quantity": 16,
-        "amount": 1244520
+        "amount": 1432200
       },
       {
         "canonicalEntityId": "ID:9786041273955",
@@ -175,10 +175,16 @@
         "amount": 616930
       },
       {
+        "canonicalEntityId": "ID:9786045200049",
+        "title": "Chiếc Thuyền Ngoài Xa (Bản thường)",
+        "quantity": 7,
+        "amount": 497600
+      },
+      {
         "canonicalEntityId": "ID:9786042003045",
         "title": "Dragon Ball Super - Tập 1 (Tái bản)",
         "quantity": 13,
-        "amount": 1064845
+        "amount": 1147645
       },
       {
         "canonicalEntityId": "ID:9786045200131",
@@ -189,26 +195,80 @@
       {
         "canonicalEntityId": "ID:9786045200476",
         "title": "Nghĩ Giàu Làm Giàu (Bản thường)",
+        "quantity": 6,
+        "amount": 379160
+      },
+      {
+        "canonicalEntityId": "ID:9786045200384",
+        "title": "Đắc Nhân Tâm (Tái bản 2025)",
+        "quantity": 4,
+        "amount": 340400
+      },
+      {
+        "canonicalEntityId": "ID:9786041000702",
+        "title": "Kinh Tế Học Hài Hước (Bản thường)",
+        "quantity": 9,
+        "amount": 650430
+      },
+      {
+        "canonicalEntityId": "ID:9786043950090",
+        "title": "Overlord - Tập 1: Bất Tử Vương (Bản thường)",
+        "quantity": 6,
+        "amount": 759920
+      },
+      {
+        "canonicalEntityId": "ID:9786045200483",
+        "title": "Sức Mạnh Của Hiện Tại (Bản thường)",
+        "quantity": 9,
+        "amount": 901400
+      },
+      {
+        "canonicalEntityId": "ID:9786045200254",
+        "title": "Số Đỏ (Bản thường)",
         "quantity": 5,
-        "amount": 335000
+        "amount": 496680
       },
       {
-        "canonicalEntityId": "ID:9786041200179",
-        "title": "Cha Giàu Cha Nghèo (Bản thường)",
-        "quantity": 3,
-        "amount": 363520
-      },
-      {
-        "canonicalEntityId": "ID:9786045200445",
-        "title": "Muôn Kiếp Nhân Sinh (Bản thường)",
-        "quantity": 3,
-        "amount": 163000
+        "canonicalEntityId": "ID:9786045200360",
+        "title": "Bước Chậm Lại Giữa Thế Gian Vội Vã (Bản thường)",
+        "quantity": 7,
+        "amount": 826000
       },
       {
         "canonicalEntityId": "ID:9786045200278",
         "title": "Bố Già (Bản thường)",
         "quantity": 7,
         "amount": 530030
+      },
+      {
+        "canonicalEntityId": "ID:9786045200124",
+        "title": "Tuổi Trẻ Đáng Giá Bao Nhiêu (Bản thường)",
+        "quantity": 6,
+        "amount": 676440
+      },
+      {
+        "canonicalEntityId": "ID:9786045200209",
+        "title": "Kafka Bên Bờ Biển (Bản thường)",
+        "quantity": 3,
+        "amount": 239800
+      },
+      {
+        "canonicalEntityId": "ID:9786045200506",
+        "title": "Sapiens - Lược Sử Loài Người (Bản thường)",
+        "quantity": 5,
+        "amount": 392520
+      },
+      {
+        "canonicalEntityId": "ID:9786045200056",
+        "title": "Người Giàu Có Nhất Thành Babylon (Bản thường)",
+        "quantity": 3,
+        "amount": 186760
+      },
+      {
+        "canonicalEntityId": "ID:9786045200438",
+        "title": "Totto-chan Bên Cửa Sổ (Bản thường)",
+        "quantity": 4,
+        "amount": 392560
       },
       {
         "canonicalEntityId": "ID:9786042001063",
@@ -223,28 +283,10 @@
         "amount": 386520
       },
       {
-        "canonicalEntityId": "ID:9786045200438",
-        "title": "Totto-chan Bên Cửa Sổ (Bản thường)",
+        "canonicalEntityId": "ID:9786045200513",
+        "title": "Đọc Vị Bất Kỳ Ai (Bản thường)",
         "quantity": 4,
-        "amount": 392560
-      },
-      {
-        "canonicalEntityId": "ID:9786045200506",
-        "title": "Sapiens - Lược Sử Loài Người (Bản thường)",
-        "quantity": 5,
-        "amount": 392520
-      },
-      {
-        "canonicalEntityId": "ID:9786045200124",
-        "title": "Tuổi Trẻ Đáng Giá Bao Nhiêu (Bản thường)",
-        "quantity": 6,
-        "amount": 676440
-      },
-      {
-        "canonicalEntityId": "ID:9786045200407",
-        "title": "Nhà Giả Kim (Bản thường)",
-        "quantity": 3,
-        "amount": 298560
+        "amount": 425200
       },
       {
         "canonicalEntityId": "ID:9786047200568",
@@ -253,16 +295,58 @@
         "amount": 417756
       },
       {
-        "canonicalEntityId": "ID:9786045200049",
-        "title": "Chiếc Th thuyền Ngoài Xa (Bản thường)",
-        "quantity": 6,
-        "amount": 286000
-      },
-      {
         "canonicalEntityId": "ID:9786049500141",
         "title": "Mãi Mãi Tuổi Hai Mươi (Bản đặc biệt)",
         "quantity": 7,
         "amount": 709780
+      },
+      {
+        "canonicalEntityId": "ID:9786041200391",
+        "title": "Cho Tôi Xin Một Vé Đi Tuổi Thơ (Bản thường)",
+        "quantity": 3,
+        "amount": 115920
+      },
+      {
+        "canonicalEntityId": "ID:9786045200445",
+        "title": "Muôn Kiếp Nhân Sinh (Bản thường)",
+        "quantity": 4,
+        "amount": 422200
+      },
+      {
+        "canonicalEntityId": "ID:9786045200407",
+        "title": "Nhà Giả Kim (Bản thường)",
+        "quantity": 3,
+        "amount": 298560
+      },
+      {
+        "canonicalEntityId": "ID:9786041200179",
+        "title": "Cha Giàu Cha Nghèo (Bản thường)",
+        "quantity": 3,
+        "amount": 363520
+      },
+      {
+        "canonicalEntityId": "ID:9786041200339",
+        "title": "Trên Đường Băng (Bản thường)",
+        "quantity": 5,
+        "amount": 421520
+      },
+      {
+        "canonicalEntityId": "ID:9786042003731",
+        "title": "Chú Thuật Hồi Chiến - Jujutsu Kaisen - Tập 1 (Bản thường)",
+        "quantity": 1,
+        "amount": 49500
+      },
+      {
+        "canonicalEntityId": "ID:9786045200247",
+        "title": "Lão Hạc (Bản thường)",
+        "quantity": 2,
+        "amount": 123500
+      },
+      {
+        "canonicalEntityId": "ID:9786047200469",
+        "title": "Tư Duy Nhanh Và Chậm (Bản thường)",
+        "quantity": 3,
+        "amount": 299000
       },
       {
         "canonicalEntityId": "ID:9786045200544",
@@ -277,28 +361,10 @@
         "amount": 167000
       },
       {
-        "canonicalEntityId": "ID:9786041200339",
-        "title": "Trên Đường Băng (Bản thường)",
-        "quantity": 5,
-        "amount": 421520
-      },
-      {
-        "canonicalEntityId": "ID:9786045200360",
-        "title": "Bước Chậm Lại Giữa Thế Gian Vội Vã (Bản thường)",
-        "quantity": 7,
-        "amount": 826000
-      },
-      {
         "canonicalEntityId": "ID:9786041200346",
         "title": "Fire Force - Biệt Đội Lính Cứu Hỏa - Tập 1 (Bản thường)",
         "quantity": 3,
         "amount": 273000
-      },
-      {
-        "canonicalEntityId": "ID:9786045200483",
-        "title": "Sức Mạnh Của Hiện Tại (Bản thường)",
-        "quantity": 9,
-        "amount": 528800
       },
       {
         "canonicalEntityId": "ID:9786045200162",
@@ -307,108 +373,41 @@
         "amount": 115000
       },
       {
-        "canonicalEntityId": "ID:9786045200513",
-        "title": "Đọc Vị Bất Kỳ Ai (Bản thường)",
-        "quantity": 4,
-        "amount": 425200
-      },
-      {
         "canonicalEntityId": "ID:9786042000691",
         "title": "Naruto - Tập 1: Uzumaki Naruto (Bản thường)",
         "quantity": 1,
         "amount": 110000
-      },
-      {
-        "canonicalEntityId": "ID:9786045200209",
-        "title": "Kafka Bên Bờ Biển (Bản thường)",
-        "quantity": 3,
-        "amount": 239800
-      },
-      {
-        "canonicalEntityId": "ID:9786047200469",
-        "title": "Tư Duy Nhanh Và Chậm (Bản thường)",
-        "quantity": 3,
-        "amount": 299000
-      },
-      {
-        "canonicalEntityId": "ID:9786045200384",
-        "title": "Đắc Nhân Tâm (Tái bản 2025)",
-        "quantity": 4,
-        "amount": 340400
-      },
-      {
-        "canonicalEntityId": "ID:9786041000702",
-        "title": "Kinh Tế Học Hài Hước (Bản thường)",
-        "quantity": 9,
-        "amount": 377190
-      },
-      {
-        "canonicalEntityId": "ID:9786043950090",
-        "title": "Overlord - Tập 1: Bất Tử Vương (Bản thường)",
-        "quantity": 6,
-        "amount": 759920
-      },
-      {
-        "canonicalEntityId": "ID:9786045200254",
-        "title": "Số Đỏ (Bản thường)",
-        "quantity": 5,
-        "amount": 496680
-      },
-      {
-        "canonicalEntityId": "ID:9786045200056",
-        "title": "Người Giàu Có Nhất Thành Babylon (Bản thường)",
-        "quantity": 3,
-        "amount": 186760
-      },
-      {
-        "canonicalEntityId": "ID:9786041200391",
-        "title": "Cho Tôi Xin Một Vé Đi Tuổi Thơ (Bản thường)",
-        "quantity": 3,
-        "amount": 115920
-      },
-      {
-        "canonicalEntityId": "ID:9786042003731",
-        "title": "Chú Thuật Hồi Chiến - Jujutsu Kaisen - Tập 1 (Bản thường)",
-        "quantity": 1,
-        "amount": 49500
-      },
-      {
-        "canonicalEntityId": "ID:9786045200247",
-        "title": "Lão Hạc (Bản thường)",
-        "quantity": 2,
-        "amount": 123500
       }
     ],
     "byMonth": [
       {
         "month": "2025-07",
-        "amount": 23529564
+        "amount": 27126104
       }
     ],
-    "unallocatedProduct": 1281700,
-    "unallocatedPeriod": 3115196
+    "unallocatedProduct": 1509400,
+    "unallocatedPeriod": 2114756
   },
   "governanceAudit": {
-    "rawRevenueTotal": 34266412,
-    "cleanRevenueTotal": 26644760,
-    "cancelledRevenuePrevented": 5711312,
-    "revenueDiscrepancyPrevented": 7621652,
-    "unconfirmedRevenue": 1910340,
+    "rawRevenueTotal": 37485412,
+    "cleanRevenueTotal": 29240860,
+    "cancelledRevenuePrevented": 6139112,
+    "revenueDiscrepancyPrevented": 8244552,
+    "unconfirmedRevenue": 2105440,
     "duplicateReviewRevenue": 0,
     "duplicateRevenueDiscrepancy": 245640,
-    "excludedRowsCount": 55,
+    "excludedRowsCount": 49,
     "rawUniqueTitlesCount": 55,
     "cleanUniqueProductsCount": 64,
     "productFragmentationReduced": 0
   },
   "dateValidity": {
-    "VALID_CONFIRMED": 238,
-    "AMBIGUOUS_LOCALE": 17,
-    "INVALID": 11
+    "VALID_CONFIRMED": 249,
+    "AMBIGUOUS_LOCALE": 17
   },
   "inventory": {
-    "deductedQuantity": 271,
-    "pendingCount": 72,
+    "deductedQuantity": 288,
+    "pendingCount": 58,
     "negativeCount": 0
   },
   "export": {

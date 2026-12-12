@@ -46,7 +46,7 @@ def bullet(title, desc):
 def build_body():
     parts = [
         p("GIẢI THÍCH CÁC PHƯƠNG PHÁP ĐỐI CHIẾU THỰC THỂ (RQ2)", bold=True, size=28, color="1E3A8A", align="center", space_after=60),
-        p("Tóm tắt ngắn gọn 10 phương pháp trong benchmark book-challenge-v1 (154 queries, tiền HITL)", italic=True, size=22, color="475569", align="center", space_after=160),
+        p("Tóm tắt ngắn gọn 10 phương pháp trong benchmark book-challenge-v1 (154 queries, trước HITL) và kết quả sau HITL", italic=True, size=22, color="475569", align="center", space_after=160),
 
         p("1. Nhóm phương pháp đối sánh (Baseline & Đề xuất)", bold=True, size=24, color="1E3A8A", space_after=80),
         bullet("EXACT_GUARDED (F1 = 36.62%, P = 100%, FP = 0): ",
@@ -59,10 +59,10 @@ def build_body():
                "So sánh tên sách bằng độ tương đồng Cosine trên vector TF-IDF với ngưỡng mặc định (70/90), không dùng mã hay guard nên bị nhiều ghép nhầm."),
         bullet("TFIDF_DEV_TUNED (F1 = 31.85%, P = 60.98%, FP = 16): ",
                "Giống TFIDF_TITLE_ONLY nhưng ngưỡng (95/95) được tinh chỉnh khách quan trên tập development trước khi chấm trên tập evaluation."),
-        bullet("HYBRID — Phương pháp đề xuất (F1 = 96.89%, P = 100%, FP = 0): ",
-               "Kết hợp 3 tầng tuần tự (Khớp mã chuẩn → Crosswalk → Fuzzy Token-Sort) cùng 3 lớp bảo vệ (Book Guards, Margin Guard > 5 điểm, Identity Review) và đẩy ca nghi ngờ sang HITL."),
+        bullet("HYBRID (Phương pháp đề xuất): ",
+               "Trước HITL đạt F1 = 96.89%, P = 100%, FP = 0; kết hợp 3 tầng tuần tự (Khớp mã chuẩn, Crosswalk, Fuzzy Token-Sort) cùng 3 lớp bảo vệ (Book Guards, Margin Guard > 5 điểm, Identity Review). Sau khi duyệt 7 ca HITL, F1 đạt 99.14% (P = 99.14%, R = 99.14%)."),
 
-        p("2. Nhóm thí nghiệm bóc tách (Ablation Study — tắt từng thành phần của HYBRID)", bold=True, size=24, color="1E3A8A", space_before=120, space_after=80),
+        p("2. Nhóm thí nghiệm bóc tách (Ablation Study: tắt từng thành phần của HYBRID)", bold=True, size=24, color="1E3A8A", space_before=120, space_after=80),
         bullet("HYBRID_NO_CROSSWALK (F1 = 65.90%, P = 100%, FP = 0): ",
                "Giữ nguyên HYBRID nhưng tắt tầng Crosswalk; chứng minh thiếu bảng ánh xạ mã nội bộ khiến F1 giảm 30.99 điểm %."),
         bullet("HYBRID_NO_BOOK_GUARDS (F1 = 91.98%, P = 90.08%, FP = 12): ",

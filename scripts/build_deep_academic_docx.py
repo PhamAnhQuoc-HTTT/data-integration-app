@@ -98,21 +98,21 @@ def build_body():
     parts.append(bullet("Tinh chỉnh tham số khách quan cho Baseline: ", "Tham số của TFIDF_DEV_TUNED (fuzzyHighThreshold = 95, fuzzyConfirmThreshold = 95) được chọn riêng trên tập development (Dev F1 = 32.50%, Dev FP = 8) trước khi đánh giá trên tập evaluation."))
 
     # Section 2: Ablation
-    parts.append(p("2. Thí nghiệm bóc tách thành phần (Ablation Study — RQ2)", bold=True, size=25, color="1E3A8A", space_before=140, space_after=80))
-    parts.append(p("Bảng 1. Đánh giá đầy đủ 10 phương pháp (Baseline, HYBRID và các biến thể Ablation) trên 154 queries (tiền HITL)", bold=True, size=20, space_after=60))
+    parts.append(p("2. Thí nghiệm bóc tách thành phần (Ablation Study - RQ2)", bold=True, size=25, color="000000", space_before=140, space_after=80))
+    parts.append(p("Bảng 1. Đánh giá đầy đủ 10 phương pháp (Baseline, HYBRID và các biến thể Ablation) trên 154 queries (trước HITL)", bold=True, size=20, space_after=60))
     parts.append(table(
         ["Phương pháp", "TP", "FP", "FN", "TN", "Prec %", "Rec %", "F1 %", "Auto", "Rev", "Unres", "Calls", "ms"],
         [
-            ["EXACT_GUARDED", "26", "0", "90", "38", "100.00", "22.41", "36.62", "26", "0", "128", "0", "1.86"],
-            ["TOKEN_TITLE_ONLY", "58", "12", "58", "26", "82.86", "50.00", "62.37", "70", "26", "58", "9240", "1258.48"],
-            ["TOKEN_GUARDED", "57", "0", "59", "38", "100.00", "49.14", "65.90", "57", "7", "90", "4670", "916.02"],
-            ["TFIDF_TITLE_ONLY", "25", "16", "91", "22", "60.98", "21.55", "31.85", "41", "55", "58", "9240", "28.18"],
-            ["TFIDF_DEV_TUNED", "25", "16", "91", "22", "60.98", "21.55", "31.85", "41", "54", "59", "9240", "17.62"],
-            (["HYBRID (Đề xuất)", "109", "0", "7", "38", "100.00", "93.97", "96.89", "109", "7", "38", "2556", "576.72"], True),
-            ["HYBRID_NO_CROSSWALK", "57", "0", "59", "38", "100.00", "49.14", "65.90", "57", "7", "90", "4644", "845.84"],
-            ["HYBRID_NO_BOOK_GUARDS", "109", "12", "7", "26", "90.08", "93.97", "91.98", "121", "27", "6", "4560", "650.90"],
-            ["HYBRID_NO_IDENTITY_REVIEW", "110", "0", "6", "38", "100.00", "94.83", "97.35", "110", "6", "38", "2556", "498.39"],
-            ["HYBRID_NO_MARGIN", "111", "1", "5", "38", "99.11", "95.69", "97.37", "112", "4", "38", "2556", "521.70"],
+            ["EXACT_GUARDED", "26", "0", "90", "38", "100.00", "22.41", "36.62", "26", "0", "128", "0", "7.89"],
+            ["TOKEN_TITLE_ONLY", "58", "12", "58", "26", "82.86", "50.00", "62.37", "70", "26", "58", "9240", "1595.74"],
+            ["TOKEN_GUARDED", "57", "0", "59", "38", "100.00", "49.14", "65.90", "57", "7", "90", "4670", "1245.46"],
+            ["TFIDF_TITLE_ONLY", "25", "16", "91", "22", "60.98", "21.55", "31.85", "41", "55", "58", "9240", "23.85"],
+            ["TFIDF_DEV_TUNED", "25", "16", "91", "22", "60.98", "21.55", "31.85", "41", "54", "59", "9240", "24.79"],
+            (["HYBRID (Đề xuất)", "109", "0", "7", "38", "100.00", "93.97", "96.89", "109", "7", "38", "2556", "817.54"], True),
+            ["HYBRID_NO_CROSSWALK", "57", "0", "59", "38", "100.00", "49.14", "65.90", "57", "7", "90", "4644", "1201.91"],
+            ["HYBRID_NO_BOOK_GUARDS", "109", "12", "7", "26", "90.08", "93.97", "91.98", "121", "27", "6", "4560", "973.60"],
+            ["HYBRID_NO_IDENTITY_REVIEW", "110", "0", "6", "38", "100.00", "94.83", "97.35", "110", "6", "38", "2556", "697.85"],
+            ["HYBRID_NO_MARGIN", "111", "1", "5", "38", "99.11", "95.69", "97.37", "112", "4", "38", "2556", "682.09"],
         ],
         col_widths=[2260, 420, 420, 420, 420, 740, 700, 700, 520, 500, 580, 680, 1000],
         right_align_cols=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
@@ -167,9 +167,9 @@ def build_body():
     ))
 
     # Section 5: HITL & RQ3 detail
-    parts.append(p("5. Nhật ký hậu kiểm HITL & Đối soát hợp đồng RQ3", bold=True, size=25, color="1E3A8A", space_before=140, space_after=80))
-    parts.append(bullet("Phiên HITL trên book-challenge-v1 (hitl-session-2026-12-02-rerun.json): ", "7/7 đề xuất NEEDS_CONFIRMATION được xử lý hoàn tất trong 20,75 giây (trung bình 2,96 giây/quyết định), giữ nguyên 38 dòng ngoài Catalog không ép ghép."))
-    parts.append(bullet("Chi tiết MAE trên book-challenge-v1 (RQ3): ", "Bao_Cao_Kenh giảm từ 395.000 đ xuống 198.333,33 đ (3 kênh); Bao_Cao_San_Pham giảm từ 626.911,76 đ xuống 61.363,64 đ (33 nhóm); sai lệch đối soát hợp đồng quan sát (observedContract) = 0 đ; phần chưa phân bổ tháng (Bao_Cao_Thang) = 477.500 đ (2 nhóm)."))
+    parts.append(p("5. Nhật ký hậu kiểm HITL và Đối soát hợp đồng RQ3", bold=True, size=25, color="000000", space_before=140, space_after=80))
+    parts.append(bullet("Phiên HITL trên book-challenge-v1 (hitl-session-2026-12-01.json và bản lặp 12-02-rerun): ", "7/7 đề xuất NEEDS_CONFIRMATION được xử lý hoàn tất trong 47,33 giây (phiên đầu, 6,76 giây/ca) và 20,75 giây (phiên lặp lại, 2,96 giây/ca), nâng F1 từ 96,89% lên 99,14% (TP = 115, FP = 1, FN = 1, TN = 38) và giữ nguyên 38 dòng ngoài Catalog không ép ghép."))
+    parts.append(bullet("Chi tiết MAE trên book-challenge-v1 (RQ3): ", "Bao_Cao_Kenh giảm từ 395.000 đ xuống 198.333,33 đ (3 kênh); Bao_Cao_San_Pham giảm từ 626.911,76 đ xuống 61.363,64 đ trước HITL (-90,2%) và tiếp tục giảm xuống 23.787,88 đ sau HITL (-96,2%); sai lệch đối soát hợp đồng quan sát (observedContract) = 0 đ; phần chưa phân bổ tháng (Bao_Cao_Thang) = 477.500 đ (2 nhóm)."))
 
     # Section 6: Limitations
     parts.append(p("6. Giới hạn phạm vi & Đe dọa tính hợp lệ (Threats to Validity)", bold=True, size=25, color="1E3A8A", space_before=140, space_after=80))

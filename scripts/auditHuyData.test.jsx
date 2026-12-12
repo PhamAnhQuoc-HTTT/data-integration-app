@@ -104,7 +104,7 @@ describe('Huy data audit against an independent contract oracle (not Ground Trut
     for(const run of alternateRuns){expect(run.error).toBeUndefined();expect(run.rows).toBe(266);expect(run.revenue).toBe(expected.summary.eligibleValue);expect(run.invalidProductKey).toBe(false);}
   });
   it('supports actual Huy-data HITL proposals when Shopee is the master without a separate catalog',()=>{
-    const sho=orders.findIndex(f=>f.fileName==='Don_Hang_Shopee_final.xlsx');
+    const sho=orders.findIndex(f=>f.fileName==='Don_Hang_Shopee.xlsx');
     const initial=runPipeline(orders,null,{resolutionStrategy:'MASTER_SOURCE',masterSourceIndex:sho});
     expect(reconciliationCounts(initial.pendingConfirmations,new Map()).pending).toBe(71);
     const candidate=initial.integrated.find(r=>r.matchStatus==='NEEDS_CONFIRMATION');
@@ -116,7 +116,7 @@ describe('Huy data audit against an independent contract oracle (not Ground Trut
     const no=applyManualDecisions(yes,new Map([[candidate.rowIndex,{decision:'REJECT'}]]));
     expect(no.integrated[candidate.rowIndex].matchStatus).toBe('REJECTED_USER');
     expect(no.stats.matchedCount).toBe(initial.stats.matchedCount);
-    for(const r of [yes,no])expect(r.revenueTotal).toBe(26644760);
+    for(const r of [yes,no])expect(r.revenueTotal).toBe(29240860);
   });
   it('retains catalog metadata and separates source original prices from catalog list prices',()=>{
     expect(result.synthesizedCatalog.filter(c=>c.ma_ncc&&c.ten_ncc)).toHaveLength(57);
@@ -125,8 +125,8 @@ describe('Huy data audit against an independent contract oracle (not Ground Trut
     expect(result.issues.filter(i=>i.detail.includes('không tồn tại trong danh mục'))).toHaveLength(0);
     expect(result.issues.filter(i=>i.detail.includes('vẫn ghi nhận doanh thu'))).toHaveLength(0);
     expect(result.issues.filter(i=>i.detail.startsWith('Giá bán')&&i.detail.includes('ở kênh')&&result.integrated[i.rowIndex].phan_loai==='Combo')).toHaveLength(0);
-    expect(result.normStats).toMatchObject({idCount:8,orderIdCount:8,productIdCount:0});
-    const sho=prepared.find(f=>f.fileName==='Don_Hang_Shopee_final.xlsx');
+    expect(result.normStats).toMatchObject({idCount:0,orderIdCount:0,productIdCount:0,textCount:86,dateCount:266,statusCount:84});
+    const sho=prepared.find(f=>f.fileName==='Don_Hang_Shopee.xlsx');
     expect(sho.headers[sho.mapping.gia_goc]).toBe('Giá gốc');
     expect(sho.mapping.gia_bia).toBe(-1);
     expect(result.integrated.filter(r=>r.phan_loai==='Combo').every(r=>r.matchReason==='VARIANT_CONFLICT')).toBe(true);
