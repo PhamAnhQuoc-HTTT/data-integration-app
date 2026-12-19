@@ -102,7 +102,7 @@ export function checkMatchStatus(rows) {
   return issues;
 }
 
-export function checkManyToOne(rows) {
+function checkManyToOne(rows) {
   const issues = [];
   const productCodes = Object.create(null);
   const sampleIndices = Object.create(null);
@@ -131,7 +131,7 @@ export function checkManyToOne(rows) {
 // Group III — Data Value Conflicts (Xung đột giá trị)
 // ============================================================================
 
-export function checkMissing(rows) {
+function checkMissing(rows) {
   const issues = [];
   rows.forEach((row, i) => {
     const missing = [];
@@ -145,7 +145,7 @@ export function checkMissing(rows) {
   return issues;
 }
 
-export function checkMalformed(rows) {
+function checkMalformed(rows) {
   const issues = [];
   rows.forEach((row, i) => {
     const qty = normalizeNumber(row.so_luong);
@@ -249,7 +249,7 @@ export function checkNullVsZero(rows) {
 // Group IV — Temporal Conflicts (Xung đột thời gian)
 // ============================================================================
 
-export function checkTimingMismatch(rows) {
+function checkTimingMismatch(rows) {
   const issues = [];
   const orderDates = Object.create(null);
 

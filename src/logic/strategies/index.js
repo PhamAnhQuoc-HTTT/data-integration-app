@@ -7,7 +7,7 @@ import { executeMasterSourceStrategy } from "./masterSourceStrategy";
 import { executeClusteringStrategy } from "./clusteringStrategy";
 import { executeBipartiteStrategy } from "./bipartiteStrategy";
 
-export const RESOLUTION_STRATEGIES = {
+const RESOLUTION_STRATEGIES = {
   CATALOG: {
     id: "CATALOG",
     name: "Có sẵn Master Catalog (Chuẩn)",

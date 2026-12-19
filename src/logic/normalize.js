@@ -220,15 +220,6 @@ export function validateISBN13(code) {
 }
 
 /**
- * Kiểm tra mã EAN-13 (Cùng thuật toán checksum với ISBN-13).
- * @param {string} code - Mã cần kiểm tra
- * @returns {{valid: boolean, cleaned: string}} Kết quả kiểm tra và mã đã chuẩn hóa
- */
-export function validateEAN13(code) {
-  return validateISBN13(code);
-}
-
-/**
  * Chuẩn hóa kênh bán hàng: Ánh xạ các biến thể về dạng chuẩn.
  * @param {string|null|undefined} value - Giá trị cần chuẩn hóa
  * @returns {string|null} Tên kênh đã chuẩn hóa

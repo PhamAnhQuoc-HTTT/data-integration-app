@@ -1,7 +1,7 @@
 import { removeDiacritics, normalizeIdCode } from './normalize';
 
 // Identity retains edition/binding notes; fuzzy search may discard annotations separately.
-export function bookTitleKey(value) {
+function bookTitleKey(value) {
   return removeDiacritics(value || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 

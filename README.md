@@ -5,7 +5,7 @@ Multi-source Sales Data Integration and Data Quality Management System
 Khóa luận tốt nghiệp ngành Hệ thống Thông tin, Trường Đại học Công nghệ Thông tin — ĐHQG-HCM.
 Sinh viên thực hiện: Phạm Anh Quốc & Trần Thanh Huy.
 
-[Demo](https://data-integration-app-phamanhquoc-httts-projects.vercel.app/) · [Quy tắc triển khai](docs/IMPLEMENTATION_NOTES.md) · [Dữ liệu mẫu](sample-data/README.md)
+[Demo](https://data-integration-app-phamanhquoc-httts-projects.vercel.app/) · [Dữ liệu mẫu](sample-data/README.md)
 
 ## Phạm vi và ba câu hỏi nghiên cứu
 
@@ -66,7 +66,7 @@ Tự động ghép còn phụ thuộc ràng buộc thực thể và khoảng cá
 - Lặp khóa mạnh hệ thống/shop/đơn/dòng giữ tất cả bản ghi chờ đối soát. Nghi trùng thiếu khóa mạnh chỉ cảnh báo, chưa tự trừ tiền. Không tự xóa mọi dòng cùng mã đơn.
 - Xuất master tồn kho cần chọn cột **tồn đầu kỳ chưa trừ các đơn nạp** và xác nhận trên giao diện. Kết quả là đề xuất đối soát; chưa tự cộng hàng trả hoặc tự tách Combo thiếu danh sách thành phần.
 
-Các profile nguồn (`shopId`, `sourceCodeType`, `dateLocale`, `noReturnMarkers`) hiện khai báo qua API pipeline; chưa có màn hình cấu hình profile riêng. Xem ví dụ và các giả định tại [ghi chú triển khai](docs/IMPLEMENTATION_NOTES.md).
+Các profile nguồn (`shopId`, `sourceCodeType`, `dateLocale`, `noReturnMarkers`) hiện khai báo qua API pipeline; chưa có màn hình cấu hình profile riêng.
 
 ## Đánh giá nghiên cứu
 
@@ -85,7 +85,7 @@ Kết quả script sinh dưới `outputs/research-2026-10-26/`; thư mục này 
 
 ## Các thành phần chính
 
-Các công cụ nghiên cứu paper bổ sung chạy bằng `npm run paper:pilot` và `npm run paper:review-packets`. Pilot mở rộng là **exploratory trên dữ liệu tổng hợp đã xem trước**, chưa phải kết quả xác nhận của paper. Công cụ tạo packet GT giữ trống đáp án cho hai người, lưu bằng chứng Catalog và dừng khi file đã tồn tại để không ghi đè nhãn. Các cờ ablation chỉ dùng trong benchmark, không bật trên giao diện ứng dụng.
+Công cụ thí nghiệm pilot mở rộng chạy bằng `npm run paper:pilot`. Pilot mở rộng là **exploratory trên dữ liệu tổng hợp đã xem trước**, chưa phải kết quả xác nhận chính thức. Các cờ ablation chỉ dùng trong benchmark, không bật trên giao diện ứng dụng.
 
 | Thành phần | Vai trò |
 | --- | --- |
